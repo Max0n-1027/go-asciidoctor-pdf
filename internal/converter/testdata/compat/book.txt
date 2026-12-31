@@ -1,0 +1,122 @@
+page 1 595.28 841.89
+text 427.4 361.7 119.64 27 666666 NotoSerif "The Book"
+text 457.65 335.94 89.39 18 000000 NotoSerif-BoldItalic "A Subtitle"
+text 478.8 302.74 68.24 13 181818 NotoSerif "Doc Writer"
+page 2 595.28 841.89
+page 3 595.28 841.89
+text 54 782.39 193.69 22 000000 NotoSerif-Bold "Table of Contents"
+text 54 751.86 37.46 10.5 000000 NotoSerif "Preface"
+text 91.97 751.86 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 751.86 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 751.86 5.87 10.5 000000 NotoSerif "1"
+text 54 733.38 53.36 10.5 000000 NotoSerif "I: Part One"
+text 108 733.38 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 733.38 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 733.38 5.87 10.5 000000 NotoSerif "3"
+text 66 714.9 76.53 10.5 000000 NotoSerif "1. First Chapter"
+text 145.41 714.9 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 714.9 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 714.9 5.87 10.5 000000 NotoSerif "5"
+text 78 696.42 66.19 10.5 000000 NotoSerif "1.1. A Section"
+text 145.41 696.42 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 696.42 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 696.42 5.87 10.5 000000 NotoSerif "5"
+text 90 677.94 64.07 10.5 000000 NotoSerif "1.1.1. Deeper"
+text 156.1 677.94 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 677.94 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 677.94 5.87 10.5 000000 NotoSerif "6"
+text 78 659.46 99.94 10.5 000000 NotoSerif "1.2. Another Section"
+text 182.82 659.46 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 659.46 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 659.46 5.87 10.5 000000 NotoSerif "6"
+text 54 640.98 58.56 10.5 000000 NotoSerif "II: Part Two"
+text 113.35 640.98 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 640.98 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 640.98 5.87 10.5 000000 NotoSerif "7"
+text 66 622.5 89.38 10.5 000000 NotoSerif "2. Second Chapter"
+text 156.1 622.5 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 546.25 622.5 0.68 2.63 - NotoSerif "\u00a0"
+text 546.93 622.5 5.87 10.5 000000 NotoSerif "9"
+text 66 604.02 91.31 10.5 000000 NotoSerif "Appendix A: Extra"
+text 160.92 604.02 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 540.38 604.02 0.68 2.63 - NotoSerif "\u00a0"
+text 541.06 604.02 11.74 10.5 000000 NotoSerif "11"
+text 66 585.54 28.75 10.5 000000 NotoSerif "Index"
+text 96.79 585.54 0 10.5 000000 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 540.38 585.54 0.68 2.63 - NotoSerif "\u00a0"
+text 541.06 585.54 11.74 10.5 000000 NotoSerif "13"
+page 4 595.28 841.89
+page 5 595.28 841.89
+text 54 782.39 84.3 22 000000 NotoSerif-Bold "Preface"
+text 54 753.21 0 10.5 000000 NotoSerif "Before the first part. See Chapter 1, "
+text 231.3 753.21 64.67 10.5 000000 NotoSerif-Italic "First Chapter"
+text 295.97 753.21 112.91 10.5 000000 NotoSerif " and Table 1, “A table”."
+stroke 54 30 498.8 0 CCCCCC 0.25
+text 546.77 14.26 5.03 9 000000 NotoSerif "1"
+page 6 595.28 841.89
+stroke 42.48 30 498.8 0 CCCCCC 0.25
+text 43.48 14.26 5.03 9 000000 NotoSerif "2"
+page 7 595.28 841.89
+text 54 777.05 211.41 27 000000 NotoSerif-Bold "Part I: Part One"
+text 54 746.41 137.34 10.5 000000 NotoSerif "An introduction to the part."
+stroke 54 30 498.8 0 CCCCCC 0.25
+text 546.77 14.26 5.03 9 000000 NotoSerif "3"
+page 8 595.28 841.89
+stroke 42.48 30 498.8 0 CCCCCC 0.25
+text 43.48 14.26 5.03 9 000000 NotoSerif "4"
+page 9 595.28 841.89
+text 54 782.39 267.54 22 000000 NotoSerif-Bold "Chapter 1. First Chapter"
+text 54 753.21 220.11 10.5 000000 NotoSerif "Text with an index term apple and another ."
+text 274.11 758.76 7.82 6.12 000000 NotoSerif "[1]"
+text 54 713.37 120.4 18 000000 NotoSerif-Bold "1.1. A Section"
+stroke 54 30 498.8 0 CCCCCC 0.25
+text 546.77 14.26 5.03 9 000000 NotoSerif "5"
+page 10 595.28 841.89
+text 42.48 792.01 83.97 13 000000 NotoSerif-Bold "1.1.1. Deeper"
+text 42.48 765.45 90.92 10.5 000000 NotoSerif "More about apple."
+text 42.48 725.61 182.32 18 000000 NotoSerif-Bold "1.2. Another Section"
+text 42.48 698.18 70.99 9.98 000000 NotoSerif-Italic "Table 1. A table"
+fill 42.48 668.78 498.8 21.78 FFFFFF
+stroke 42.48 690.56 498.8 0 DDDDDD 0.5
+stroke 42.48 668.78 498.8 0 DDDDDD 0.5
+stroke 42.48 668.53 0 22.28 DDDDDD 0.5
+stroke 541.28 668.53 0 22.28 DDDDDD 0.5
+text 45.48 675.6 17.29 10.5 000000 NotoSerif "cell"
+text 42.48 54.15 6.82 8 000000 NotoSerif-Bold "1."
+text 49.3 54.15 57.75 8 000000 NotoSerif " In the chapter."
+stroke 42.48 30 498.8 0 CCCCCC 0.25
+text 43.48 14.26 5.03 9 000000 NotoSerif "6"
+page 11 595.28 841.89
+text 54 777.05 224.8 27 000000 NotoSerif-Bold "Part II: Part Two"
+stroke 54 30 498.8 0 CCCCCC 0.25
+text 546.77 14.26 5.03 9 000000 NotoSerif "7"
+page 12 595.28 841.89
+stroke 42.48 30 498.8 0 CCCCCC 0.25
+text 43.48 14.26 5.03 9 000000 NotoSerif "8"
+page 13 595.28 841.89
+text 54 782.39 294.4 22 000000 NotoSerif-Bold "Chapter 2. Second Chapter"
+text 54 753.21 0 10.5 000000 NotoSerif "Refers to Chapter 1, "
+text 154.49 753.21 64.67 10.5 000000 NotoSerif-Italic "First Chapter"
+text 219.15 753.21 175.64 10.5 000000 NotoSerif " and Section 1.2, “Another Section”."
+stroke 54 30 498.8 0 CCCCCC 0.25
+text 546.77 14.26 5.03 9 000000 NotoSerif "9"
+page 14 595.28 841.89
+stroke 42.48 30 498.8 0 CCCCCC 0.25
+text 43.48 14.26 10.06 9 000000 NotoSerif "10"
+page 15 595.28 841.89
+text 54 782.39 204.58 22 000000 NotoSerif-Bold "Appendix A: Extra"
+text 54 753.21 72.94 10.5 000000 NotoSerif "Appendix text."
+stroke 54 30 498.8 0 CCCCCC 0.25
+text 541.74 14.26 10.06 9 000000 NotoSerif "11"
+page 16 595.28 841.89
+stroke 42.48 30 498.8 0 CCCCCC 0.25
+text 43.48 14.26 10.06 9 000000 NotoSerif "12"
+page 17 595.28 841.89
+text 54 782.39 64.44 22 000000 NotoSerif-Bold "Index"
+text 54 753.21 7.9 10.5 000000 NotoSerif-Bold "A"
+text 54 734.43 47.99 10.5 000000 NotoSerif "apple, 5-6"
+text 54 706.65 7.05 10.5 000000 NotoSerif-Bold "B"
+text 54 687.87 37.68 10.5 000000 NotoSerif "banana"
+text 69 672.09 43.63 10.5 000000 NotoSerif "yellow, 5"
+stroke 54 30 498.8 0 CCCCCC 0.25
+text 541.74 14.26 10.06 9 000000 NotoSerif "13"

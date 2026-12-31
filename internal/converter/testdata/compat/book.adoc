@@ -1,0 +1,55 @@
+= The Book: A Subtitle
+Doc Writer
+:doctype: book
+:toc:
+:toclevels: 3
+:sectnums:
+:partnums:
+:xrefstyle: full
+:media: prepress
+:idprefix:
+:idseparator: -
+
+[preface]
+== Preface
+
+Before the first part. See <<first>> and <<table>>.
+
+= Part One
+
+An introduction to the part.
+
+[#first]
+== First Chapter
+
+Text with an index term ((apple)) and another (((banana, yellow))).footnote:[In the chapter.]
+
+=== A Section
+
+<<<
+
+==== Deeper
+
+More about ((apple)).
+
+=== Another Section
+
+.A table
+[#table]
+|===
+|cell
+|===
+
+= Part Two
+
+== Second Chapter
+
+Refers to <<first>> and <<another-section>>.
+
+[appendix]
+== Extra
+
+Appendix text.
+
+[index]
+== Index

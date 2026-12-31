@@ -1,0 +1,1633 @@
+{
+  "version": "4.7.0",
+  "registry": {
+    "Containerfile": "Docker",
+    "Dockerfile": "Docker",
+    "HAML": "Haml",
+    "Isabelle": "Isabelle",
+    "LaTeX": "TeX",
+    "OCL": "OCL",
+    "R": "R",
+    "S": "R",
+    "TeX": "TeX",
+    "abap": "ABAP",
+    "abl": "OpenEdge",
+    "actionscript": "Actionscript",
+    "ada": "Ada",
+    "apache": "Apache",
+    "apex": "Apex",
+    "apib": "APIBlueprint",
+    "apiblueprint": "APIBlueprint",
+    "applescript": "AppleScript",
+    "armasm": "ArmAsm",
+    "as": "Actionscript",
+    "as3": "Actionscript",
+    "aug": "Augeas",
+    "augeas": "Augeas",
+    "awk": "Awk",
+    "bash": "Shell",
+    "bat": "Batchfile",
+    "batch": "Batchfile",
+    "batchfile": "Batchfile",
+    "bbcbasic": "BBCBASIC",
+    "behat": "Gherkin",
+    "bf": "Brainfuck",
+    "bib": "BibTeX",
+    "bibtex": "BibTeX",
+    "bicep": "Bicep",
+    "biml": "BIML",
+    "bpf": "BPF",
+    "brainfuck": "Brainfuck",
+    "brightscript": "Brightscript",
+    "brs": "Brightscript",
+    "bs": "Brightscript",
+    "bsdmake": "Make",
+    "bsl": "Bsl",
+    "c": "C",
+    "c#": "CSharp",
+    "c++": "Cpp",
+    "ceylon": "Ceylon",
+    "cfc": "Cfscript",
+    "cfscript": "Cfscript",
+    "cisco_ios": "CiscoIos",
+    "cl": "CommonLisp",
+    "clean": "Clean",
+    "clj": "Clojure",
+    "cljs": "Clojure",
+    "clojure": "Clojure",
+    "cmake": "CMake",
+    "cmhg": "CMHG",
+    "cmm": "GHCCmm",
+    "cobol": "COBOL",
+    "codeowners": "Codeowners",
+    "coffee": "Coffeescript",
+    "coffee-script": "Coffeescript",
+    "coffeescript": "Coffeescript",
+    "common-lisp": "CommonLisp",
+    "common_lisp": "CommonLisp",
+    "conf": "Conf",
+    "config": "Conf",
+    "configuration": "Conf",
+    "console": "ConsoleLexer",
+    "containerfile": "Docker",
+    "coq": "Coq",
+    "cpp": "Cpp",
+    "cr": "Crystal",
+    "crystal": "Crystal",
+    "cs": "CSharp",
+    "csharp": "CSharp",
+    "css": "CSS",
+    "csvs": "CSVS",
+    "cucumber": "Gherkin",
+    "cuda": "CUDA",
+    "cypher": "Cypher",
+    "cython": "Cython",
+    "d": "D",
+    "dafny": "Dafny",
+    "dart": "Dart",
+    "datastudio": "Datastudio",
+    "diff": "Diff",
+    "digdag": "Digdag",
+    "django": "Jinja",
+    "dlang": "D",
+    "docker": "Docker",
+    "dockerfile": "Docker",
+    "dosbatch": "Batchfile",
+    "dot": "Dot",
+    "e-mail": "Email",
+    "ecl": "ECL",
+    "eex": "EEX",
+    "eiffel": "Eiffel",
+    "elisp": "CommonLisp",
+    "elixir": "Elixir",
+    "elm": "Elm",
+    "emacs-lisp": "CommonLisp",
+    "email": "Email",
+    "eml": "Email",
+    "epp": "EPP",
+    "eps": "PostScript",
+    "erb": "ERB",
+    "erl": "Erlang",
+    "erlang": "Erlang",
+    "eruby": "ERB",
+    "esc": "Escape",
+    "escape": "Escape",
+    "ex": "VimL",
+    "exs": "Elixir",
+    "factor": "Factor",
+    "fea": "OpenTypeFeatureFile",
+    "ff": "FreeFEM",
+    "fluent": "Fluent",
+    "fortran": "Fortran",
+    "freefem": "FreeFEM",
+    "fsharp": "FSharp",
+    "ftl": "Fluent",
+    "gd": "GDScript",
+    "gdscript": "GDScript",
+    "ghc-cmm": "GHCCmm",
+    "ghc-core": "GHCCore",
+    "gherkin": "Gherkin",
+    "gjs": "Gjs",
+    "glsl": "Glsl",
+    "gnumake": "Make",
+    "go": "Go",
+    "golang": "Go",
+    "gradle": "Gradle",
+    "graphql": "GraphQL",
+    "graphviz": "Dot",
+    "groovy": "Groovy",
+    "gts": "Gts",
+    "hack": "Hack",
+    "haml": "Haml",
+    "handlebars": "Handlebars",
+    "haskell": "Haskell",
+    "haxe": "Haxe",
+    "hbs": "Handlebars",
+    "hcl": "Hcl",
+    "heex": "EEX",
+    "hh": "Hack",
+    "hlsl": "HLSL",
+    "hocon": "HOCON",
+    "hql": "HQL",
+    "hs": "Haskell",
+    "html": "HTML",
+    "http": "HTTP",
+    "hx": "Haxe",
+    "hy": "HyLang",
+    "hylang": "HyLang",
+    "idlang": "IDLang",
+    "idr": "Idris",
+    "idris": "Idris",
+    "iecst": "IecST",
+    "igorpro": "IgorPro",
+    "ini": "INI",
+    "io": "IO",
+    "irb": "IRBLexer",
+    "irb_output": "IRBOutputLexer",
+    "isa": "Isabelle",
+    "isabelle": "Isabelle",
+    "isbl": "ISBL",
+    "j": "J",
+    "janet": "Janet",
+    "java": "Java",
+    "javascript": "Javascript",
+    "jdn": "Janet",
+    "jinja": "Jinja",
+    "jl": "Julia",
+    "js": "Javascript",
+    "jsl": "JSL",
+    "json": "JSON",
+    "json-doc": "JSONDOC",
+    "json5": "JSON5",
+    "jsonc": "JSONDOC",
+    "jsonnet": "Jsonnet",
+    "jsp": "JSP",
+    "jsx": "JSX",
+    "julia": "Julia",
+    "kdb+": "Q",
+    "kotlin": "Kotlin",
+    "ksh": "Shell",
+    "lasso": "Lasso",
+    "lassoscript": "Lasso",
+    "latex": "TeX",
+    "lean": "Lean",
+    "leex": "EEX",
+    "lhaskell": "LiterateHaskell",
+    "lhs": "LiterateHaskell",
+    "liquid": "Liquid",
+    "lisp": "CommonLisp",
+    "litcoffee": "LiterateCoffeescript",
+    "literate_coffeescript": "LiterateCoffeescript",
+    "literate_haskell": "LiterateHaskell",
+    "lithaskell": "LiterateHaskell",
+    "livescript": "Livescript",
+    "llvm": "LLVM",
+    "ls": "Livescript",
+    "lua": "Lua",
+    "lustre": "Lustre",
+    "lutin": "Lutin",
+    "m": "Matlab",
+    "m68k": "M68k",
+    "magik": "Magik",
+    "make": "Make",
+    "makefile": "Make",
+    "markdown": "Markdown",
+    "mason": "Mason",
+    "mathematica": "Mathematica",
+    "matlab": "Matlab",
+    "md": "Markdown",
+    "meson": "Meson",
+    "mf": "Make",
+    "microsoftshell": "Powershell",
+    "minizinc": "MiniZinc",
+    "mkd": "Markdown",
+    "ml": "SML",
+    "mojo": "Mojo",
+    "moon": "Moonscript",
+    "moonscript": "Moonscript",
+    "mosel": "Mosel",
+    "msgtrans": "MsgTrans",
+    "msshell": "Powershell",
+    "mustache": "Handlebars",
+    "mxml": "MXML",
+    "nasm": "Nasm",
+    "nes": "NesAsm",
+    "nesasm": "NesAsm",
+    "nextflow": "Groovy",
+    "nf": "Groovy",
+    "nginx": "Nginx",
+    "nial": "Nial",
+    "nim": "Nim",
+    "nimrod": "Nim",
+    "nix": "Nix",
+    "nixos": "Nix",
+    "obj-c": "ObjectiveC",
+    "obj-c++": "ObjectiveCpp",
+    "obj-cpp": "ObjectiveCpp",
+    "obj_c": "ObjectiveC",
+    "obj_c++": "ObjectiveCpp",
+    "obj_cpp": "ObjectiveCpp",
+    "objc": "ObjectiveC",
+    "objc++": "ObjectiveCpp",
+    "objcpp": "ObjectiveCpp",
+    "objective-c": "ObjectiveC",
+    "objective_c": "ObjectiveC",
+    "objective_cpp": "ObjectiveCpp",
+    "objectivec": "ObjectiveC",
+    "objectivec++": "ObjectiveCpp",
+    "objectivecpp": "ObjectiveCpp",
+    "ocaml": "OCaml",
+    "ocl": "OCL",
+    "openedge": "OpenEdge",
+    "opentype": "OpenTypeFeatureFile",
+    "opentype_feature_file": "OpenTypeFeatureFile",
+    "opentypefeature": "OpenTypeFeatureFile",
+    "p4": "P4",
+    "pascal": "Pascal",
+    "patch": "Diff",
+    "perl": "Perl",
+    "php": "PHP",
+    "php3": "PHP",
+    "php4": "PHP",
+    "php5": "PHP",
+    "pl": "Perl",
+    "plaintext": "PlainText",
+    "plist": "Plist",
+    "plsql": "PLSQL",
+    "pony": "Pony",
+    "posh": "Powershell",
+    "postscr": "PostScript",
+    "postscript": "PostScript",
+    "powershell": "Powershell",
+    "pp": "Puppet",
+    "praat": "Praat",
+    "prolog": "Prolog",
+    "prometheus": "Prometheus",
+    "properties": "Properties",
+    "proto": "Protobuf",
+    "protobuf": "Protobuf",
+    "pry": "IRBLexer",
+    "ps": "PostScript",
+    "puppet": "Puppet",
+    "py": "Python",
+    "pyrex": "Cython",
+    "python": "Python",
+    "pyx": "Cython",
+    "q": "Q",
+    "qml": "Qml",
+    "r": "R",
+    "racket": "Racket",
+    "rb": "Ruby",
+    "react": "JSX",
+    "realbasic": "Xojo",
+    "reasonml": "ReasonML",
+    "rego": "Rego",
+    "rescript": "ReScript",
+    "rhtml": "ERB",
+    "rml": "RML",
+    "robot": "RobotFramework",
+    "robot-framework": "RobotFramework",
+    "robot_framework": "RobotFramework",
+    "rs": "Rust",
+    "rs,ignore": "Rust",
+    "rs,no_run": "Rust",
+    "rs,should_panic": "Rust",
+    "ruby": "Ruby",
+    "rust": "Rust",
+    "rust,ignore": "Rust",
+    "rust,no_run": "Rust",
+    "rust,should_panic": "Rust",
+    "s": "R",
+    "sas": "SAS",
+    "sass": "Sass",
+    "scala": "Scala",
+    "scheme": "Scheme",
+    "scss": "Scss",
+    "sed": "Sed",
+    "sh": "Shell",
+    "shell": "Shell",
+    "shell-session": "ConsoleLexer",
+    "shell_session": "ConsoleLexer",
+    "sieve": "Sieve",
+    "slice": "Slice",
+    "slim": "Slim",
+    "smalltalk": "Smalltalk",
+    "smarty": "Smarty",
+    "sml": "SML",
+    "sparql": "SPARQL",
+    "sqf": "SQF",
+    "sql": "SQL",
+    "squeak": "Smalltalk",
+    "ssh": "SSH",
+    "st": "Smalltalk",
+    "stan": "Stan",
+    "stata": "Stata",
+    "supercollider": "SuperCollider",
+    "svelte": "Svelte",
+    "swift": "Swift",
+    "systemd": "SystemD",
+    "syzlang": "Syzlang",
+    "syzprog": "Syzprog",
+    "tap": "Tap",
+    "tcl": "TCL",
+    "terminal": "ConsoleLexer",
+    "terraform": "Terraform",
+    "tex": "TeX",
+    "text": "PlainText",
+    "tf": "Terraform",
+    "toml": "TOML",
+    "ts": "Typescript",
+    "tsx": "TSX",
+    "ttcn3": "TTCN3",
+    "tulip": "Tulip",
+    "turtle": "Turtle",
+    "twig": "Twig",
+    "typescript": "Typescript",
+    "udiff": "Diff",
+    "unit-file": "SystemD",
+    "vala": "Vala",
+    "varnish": "Varnish",
+    "varnishconf": "Varnish",
+    "vb": "VisualBasic",
+    "vcl": "Varnish",
+    "velocity": "Velocity",
+    "verilog": "Verilog",
+    "vhdl": "VHDL",
+    "vim": "VimL",
+    "viml": "VimL",
+    "vimscript": "VimL",
+    "visualbasic": "VisualBasic",
+    "vue": "Vue",
+    "vuejs": "Vue",
+    "winbatch": "Batchfile",
+    "wl": "Mathematica",
+    "wolfram": "Mathematica",
+    "wollok": "Wollok",
+    "xml": "XML",
+    "xojo": "Xojo",
+    "xpath": "XPath",
+    "xquery": "XQuery",
+    "yaml": "YAML",
+    "yang": "YANG",
+    "yml": "YAML",
+    "zig": "Zig",
+    "zir": "Zig",
+    "zsh": "Shell"
+  },
+  "lexers": {
+    "ABAP": [
+      0,
+      5174
+    ],
+    "APIBlueprint": [
+      5174,
+      1206
+    ],
+    "Actionscript": [
+      6380,
+      1411
+    ],
+    "Ada": [
+      7791,
+      1441
+    ],
+    "Apache": [
+      9232,
+      5880
+    ],
+    "Apex": [
+      15112,
+      1319
+    ],
+    "AppleScript": [
+      16431,
+      4825
+    ],
+    "ArmAsm": [
+      21256,
+      1644
+    ],
+    "Augeas": [
+      22900,
+      778
+    ],
+    "Awk": [
+      23678,
+      1137
+    ],
+    "BBCBASIC": [
+      24815,
+      1193
+    ],
+    "BIML": [
+      26008,
+      501
+    ],
+    "BPF": [
+      26509,
+      773
+    ],
+    "Batchfile": [
+      27282,
+      2081
+    ],
+    "BibTeX": [
+      29363,
+      617
+    ],
+    "Bicep": [
+      29980,
+      1218
+    ],
+    "Brainfuck": [
+      31198,
+      334
+    ],
+    "Brightscript": [
+      31532,
+      2019
+    ],
+    "Bsl": [
+      33551,
+      7031
+    ],
+    "C": [
+      40582,
+      1800
+    ],
+    "CMHG": [
+      42382,
+      377
+    ],
+    "CMake": [
+      42759,
+      1326
+    ],
+    "COBOL": [
+      44085,
+      2679
+    ],
+    "CSS": [
+      46764,
+      5280
+    ],
+    "CSVS": [
+      52044,
+      484
+    ],
+    "CSharp": [
+      52528,
+      1546
+    ],
+    "CUDA": [
+      54074,
+      1087
+    ],
+    "Ceylon": [
+      55161,
+      972
+    ],
+    "Cfscript": [
+      56133,
+      1188
+    ],
+    "CiscoIos": [
+      57321,
+      649
+    ],
+    "Clean": [
+      57970,
+      1061
+    ],
+    "Clojure": [
+      59031,
+      1803
+    ],
+    "Codeowners": [
+      60834,
+      300
+    ],
+    "Coffeescript": [
+      61134,
+      1594
+    ],
+    "CommonLisp": [
+      62728,
+      4948
+    ],
+    "Conf": [
+      67676,
+      202
+    ],
+    "ConsoleLexer": [
+      67878,
+      52
+    ],
+    "Coq": [
+      67930,
+      1981
+    ],
+    "Cpp": [
+      69911,
+      2007
+    ],
+    "Crystal": [
+      71918,
+      3197
+    ],
+    "Cypher": [
+      75115,
+      1357
+    ],
+    "Cython": [
+      76472,
+      2467
+    ],
+    "D": [
+      78939,
+      1534
+    ],
+    "Dafny": [
+      80473,
+      1114
+    ],
+    "Dart": [
+      81587,
+      1123
+    ],
+    "Datastudio": [
+      82710,
+      2603
+    ],
+    "Diff": [
+      85313,
+      432
+    ],
+    "Digdag": [
+      85745,
+      486
+    ],
+    "Docker": [
+      86231,
+      509
+    ],
+    "Dot": [
+      86740,
+      596
+    ],
+    "ECL": [
+      87336,
+      2518
+    ],
+    "EEX": [
+      89854,
+      337
+    ],
+    "EPP": [
+      90191,
+      397
+    ],
+    "ERB": [
+      90588,
+      342
+    ],
+    "Eiffel": [
+      90930,
+      878
+    ],
+    "Elixir": [
+      91808,
+      1667
+    ],
+    "Elm": [
+      93475,
+      562
+    ],
+    "Email": [
+      94037,
+      301
+    ],
+    "Erlang": [
+      94338,
+      1405
+    ],
+    "Escape": [
+      95743,
+      48
+    ],
+    "FSharp": [
+      95791,
+      1412
+    ],
+    "Factor": [
+      97203,
+      3924
+    ],
+    "Fluent": [
+      101127,
+      615
+    ],
+    "Fortran": [
+      101742,
+      2513
+    ],
+    "FreeFEM": [
+      104255,
+      4092
+    ],
+    "GDScript": [
+      108347,
+      1488
+    ],
+    "GHCCmm": [
+      109835,
+      1684
+    ],
+    "GHCCore": [
+      111519,
+      874
+    ],
+    "Gherkin": [
+      112393,
+      10181
+    ],
+    "Gjs": [
+      122574,
+      1556
+    ],
+    "Glsl": [
+      124130,
+      1507
+    ],
+    "Go": [
+      125637,
+      1098
+    ],
+    "Gradle": [
+      126735,
+      672
+    ],
+    "GraphQL": [
+      127407,
+      1124
+    ],
+    "Groovy": [
+      128531,
+      1161
+    ],
+    "Gts": [
+      129692,
+      1776
+    ],
+    "HLSL": [
+      131468,
+      2935
+    ],
+    "HOCON": [
+      134403,
+      672
+    ],
+    "HQL": [
+      135075,
+      2762
+    ],
+    "HTML": [
+      137837,
+      816
+    ],
+    "HTTP": [
+      138653,
+      739
+    ],
+    "Hack": [
+      139392,
+      20193
+    ],
+    "Haml": [
+      159585,
+      1464
+    ],
+    "Handlebars": [
+      161049,
+      636
+    ],
+    "Haskell": [
+      161685,
+      1373
+    ],
+    "Haxe": [
+      163058,
+      1750
+    ],
+    "Hcl": [
+      164808,
+      950
+    ],
+    "HyLang": [
+      165758,
+      1374
+    ],
+    "IDLang": [
+      167132,
+      4661
+    ],
+    "INI": [
+      171793,
+      388
+    ],
+    "IO": [
+      172181,
+      642
+    ],
+    "IRBLexer": [
+      172823,
+      55
+    ],
+    "IRBOutputLexer": [
+      172878,
+      1636
+    ],
+    "ISBL": [
+      174514,
+      16384
+    ],
+    "Idris": [
+      190898,
+      1956
+    ],
+    "IecST": [
+      192854,
+      1279
+    ],
+    "IgorPro": [
+      194133,
+      9170
+    ],
+    "Isabelle": [
+      203303,
+      2613
+    ],
+    "J": [
+      205916,
+      1796
+    ],
+    "JSL": [
+      207712,
+      632
+    ],
+    "JSON": [
+      208344,
+      459
+    ],
+    "JSON5": [
+      208803,
+      616
+    ],
+    "JSONDOC": [
+      209419,
+      337
+    ],
+    "JSP": [
+      209756,
+      670
+    ],
+    "JSX": [
+      210426,
+      1099
+    ],
+    "Janet": [
+      211525,
+      2915
+    ],
+    "Java": [
+      214440,
+      1062
+    ],
+    "Javascript": [
+      215502,
+      2013
+    ],
+    "Jinja": [
+      217515,
+      1095
+    ],
+    "Jsonnet": [
+      218610,
+      952
+    ],
+    "Julia": [
+      219562,
+      3207
+    ],
+    "Kotlin": [
+      222769,
+      1292
+    ],
+    "LLVM": [
+      224061,
+      2537
+    ],
+    "Lasso": [
+      226598,
+      15534
+    ],
+    "Lean": [
+      242132,
+      1187
+    ],
+    "Liquid": [
+      243319,
+      1380
+    ],
+    "LiterateCoffeescript": [
+      244699,
+      293
+    ],
+    "LiterateHaskell": [
+      244992,
+      321
+    ],
+    "Livescript": [
+      245313,
+      2270
+    ],
+    "Lua": [
+      247583,
+      2437
+    ],
+    "Lustre": [
+      250020,
+      816
+    ],
+    "Lutin": [
+      250836,
+      290
+    ],
+    "M68k": [
+      251126,
+      1475
+    ],
+    "MXML": [
+      252601,
+      522
+    ],
+    "Magik": [
+      253123,
+      1107
+    ],
+    "Make": [
+      254230,
+      1228
+    ],
+    "Markdown": [
+      255458,
+      1265
+    ],
+    "Mason": [
+      256723,
+      613
+    ],
+    "Mathematica": [
+      257336,
+      28638
+    ],
+    "Matlab": [
+      285974,
+      16943
+    ],
+    "Meson": [
+      302917,
+      1352
+    ],
+    "MiniZinc": [
+      304269,
+      1035
+    ],
+    "Mojo": [
+      305304,
+      1285
+    ],
+    "Moonscript": [
+      306589,
+      2219
+    ],
+    "Mosel": [
+      308808,
+      2151
+    ],
+    "MsgTrans": [
+      310959,
+      225
+    ],
+    "Nasm": [
+      311184,
+      835
+    ],
+    "NesAsm": [
+      312019,
+      842
+    ],
+    "Nginx": [
+      312861,
+      532
+    ],
+    "Nial": [
+      313393,
+      2093
+    ],
+    "Nim": [
+      315486,
+      1269
+    ],
+    "Nix": [
+      316755,
+      921
+    ],
+    "OCL": [
+      317676,
+      1058
+    ],
+    "OCaml": [
+      318734,
+      959
+    ],
+    "OCamlCommon": [
+      319693,
+      590
+    ],
+    "ObjectiveC": [
+      320283,
+      2120
+    ],
+    "ObjectiveCpp": [
+      322403,
+      2742
+    ],
+    "OpenEdge": [
+      325145,
+      14098
+    ],
+    "OpenTypeFeatureFile": [
+      339243,
+      1202
+    ],
+    "P4": [
+      340445,
+      976
+    ],
+    "PHP": [
+      341421,
+      21755
+    ],
+    "PLSQL": [
+      363176,
+      13919
+    ],
+    "Pascal": [
+      377095,
+      1083
+    ],
+    "Perl": [
+      378178,
+      2646
+    ],
+    "PlainText": [
+      380824,
+      54
+    ],
+    "Plist": [
+      380878,
+      331
+    ],
+    "Pony": [
+      381209,
+      996
+    ],
+    "PostScript": [
+      382205,
+      1003
+    ],
+    "Powershell": [
+      383208,
+      2045
+    ],
+    "Praat": [
+      385253,
+      3697
+    ],
+    "Prolog": [
+      388950,
+      515
+    ],
+    "Prometheus": [
+      389465,
+      1085
+    ],
+    "Properties": [
+      390550,
+      366
+    ],
+    "Protobuf": [
+      390916,
+      716
+    ],
+    "Puppet": [
+      391632,
+      961
+    ],
+    "Python": [
+      392593,
+      2764
+    ],
+    "Q": [
+      395357,
+      1489
+    ],
+    "Qml": [
+      396846,
+      1670
+    ],
+    "R": [
+      398516,
+      1175
+    ],
+    "RML": [
+      399691,
+      885
+    ],
+    "Racket": [
+      400576,
+      7450
+    ],
+    "ReScript": [
+      408026,
+      1041
+    ],
+    "ReasonML": [
+      409067,
+      958
+    ],
+    "Rego": [
+      410025,
+      526
+    ],
+    "RobotFramework": [
+      410551,
+      1295
+    ],
+    "Ruby": [
+      411846,
+      3321
+    ],
+    "Rust": [
+      415167,
+      2183
+    ],
+    "SAS": [
+      417350,
+      7952
+    ],
+    "SML": [
+      425302,
+      1817
+    ],
+    "SPARQL": [
+      427119,
+      1335
+    ],
+    "SQF": [
+      428454,
+      12267
+    ],
+    "SQL": [
+      440721,
+      2797
+    ],
+    "SSH": [
+      443518,
+      272
+    ],
+    "Sass": [
+      443790,
+      665
+    ],
+    "SassCommon": [
+      444455,
+      4314
+    ],
+    "Scala": [
+      448769,
+      1327
+    ],
+    "Scheme": [
+      450096,
+      1572
+    ],
+    "Scss": [
+      451668,
+      322
+    ],
+    "Sed": [
+      451990,
+      814
+    ],
+    "Sed::Regex": [
+      452804,
+      283
+    ],
+    "Sed::Replacement": [
+      453087,
+      167
+    ],
+    "Shell": [
+      453254,
+      1679
+    ],
+    "Sieve": [
+      454933,
+      750
+    ],
+    "Slice": [
+      455683,
+      406
+    ],
+    "Slim": [
+      456089,
+      1389
+    ],
+    "Smalltalk": [
+      457478,
+      837
+    ],
+    "Smarty": [
+      458315,
+      961
+    ],
+    "Stan": [
+      459276,
+      4855
+    ],
+    "Stata": [
+      464131,
+      3171
+    ],
+    "SuperCollider": [
+      467302,
+      827
+    ],
+    "Svelte": [
+      468129,
+      937
+    ],
+    "Swift": [
+      469066,
+      1821
+    ],
+    "SystemD": [
+      470887,
+      308
+    ],
+    "Syzlang": [
+      471195,
+      1391
+    ],
+    "Syzprog": [
+      472586,
+      772
+    ],
+    "TCL": [
+      473358,
+      1399
+    ],
+    "TOML": [
+      474757,
+      710
+    ],
+    "TSX": [
+      475467,
+      1802
+    ],
+    "TTCN3": [
+      477269,
+      1395
+    ],
+    "Tap": [
+      478664,
+      448
+    ],
+    "TeX": [
+      479112,
+      590
+    ],
+    "Terraform": [
+      479702,
+      783
+    ],
+    "Tulip": [
+      480485,
+      714
+    ],
+    "Turtle": [
+      481199,
+      450
+    ],
+    "Twig": [
+      481649,
+      354
+    ],
+    "Typescript": [
+      482003,
+      1725
+    ],
+    "VHDL": [
+      483728,
+      1128
+    ],
+    "Vala": [
+      484856,
+      845
+    ],
+    "Varnish": [
+      485701,
+      1480
+    ],
+    "Velocity": [
+      487181,
+      668
+    ],
+    "Verilog": [
+      487849,
+      2408
+    ],
+    "VimL": [
+      490257,
+      11420
+    ],
+    "VisualBasic": [
+      501677,
+      1681
+    ],
+    "Vue": [
+      503358,
+      1037
+    ],
+    "Wollok": [
+      504395,
+      848
+    ],
+    "XML": [
+      505243,
+      455
+    ],
+    "XPath": [
+      505698,
+      1323
+    ],
+    "XQuery": [
+      507021,
+      1825
+    ],
+    "Xojo": [
+      508846,
+      843
+    ],
+    "YAML": [
+      509689,
+      2001
+    ],
+    "YANG": [
+      511690,
+      1239
+    ],
+    "Zig": [
+      512929,
+      1750
+    ],
+    "RegexLexer": [
+      514679,
+      52
+    ],
+    "TemplateLexer": [
+      514731,
+      230
+    ]
+  },
+  "mimetypes": {
+    "application/atom+xml": "XML",
+    "application/bat": "Batchfile",
+    "application/fsharp-script": "FSharp",
+    "application/graphql": "GraphQL",
+    "application/hal+json": "JSON",
+    "application/javascript": "Javascript",
+    "application/json": "JSON",
+    "application/json5": "JSON5",
+    "application/postscript": "PostScript",
+    "application/problem+json": "JSON",
+    "application/rss+xml": "XML",
+    "application/schema+json": "JSON",
+    "application/sparql-query": "SPARQL",
+    "application/trig": "Turtle",
+    "application/vnd.api+json": "JSON",
+    "application/vnd.wolfram.mathematica.package": "Mathematica",
+    "application/vnd.wolfram.wl": "Mathematica",
+    "application/x-actionscript": "Actionscript",
+    "application/x-applescript": "AppleScript",
+    "application/x-awk": "Awk",
+    "application/x-bat": "Batchfile",
+    "application/x-clojure": "Clojure",
+    "application/x-crystal": "Crystal",
+    "application/x-cypher-query": "Cypher",
+    "application/x-cython": "Cython",
+    "application/x-digdag": "Digdag",
+    "application/x-django-templating": "Jinja",
+    "application/x-dsrc": "D",
+    "application/x-ecl": "ECL",
+    "application/x-elixir": "Elixir",
+    "application/x-erlang": "Erlang",
+    "application/x-gdscript": "GDScript",
+    "application/x-gjs": "Gjs",
+    "application/x-go": "Go",
+    "application/x-gts": "Gts",
+    "application/x-httpd-lasso": "Lasso",
+    "application/x-hy": "HyLang",
+    "application/x-janet": "Janet",
+    "application/x-javascript": "Javascript",
+    "application/x-jinja": "Jinja",
+    "application/x-json5": "JSON5",
+    "application/x-jsp": "JSP",
+    "application/x-jsx": "JSX",
+    "application/x-julia": "Julia",
+    "application/x-lua": "Lua",
+    "application/x-magik": "Magik",
+    "application/x-mason": "Mason",
+    "application/x-matlab": "Matlab",
+    "application/x-mojo": "Mojo",
+    "application/x-moonscript": "Moonscript",
+    "application/x-msdos-program": "Batchfile",
+    "application/x-objective-c++": "ObjectiveCpp",
+    "application/x-objective_c": "ObjectiveC",
+    "application/x-perl": "Perl",
+    "application/x-plist": "Plist",
+    "application/x-prometheus": "Prometheus",
+    "application/x-python": "Python",
+    "application/x-q": "Q",
+    "application/x-qml": "Qml",
+    "application/x-r": "R",
+    "application/x-racket": "Racket",
+    "application/x-ruby": "Ruby",
+    "application/x-sas": "SAS",
+    "application/x-sas-syntax": "SAS",
+    "application/x-scala": "Scala",
+    "application/x-scheme": "Scheme",
+    "application/x-sh": "Shell",
+    "application/x-shellscript": "Shell",
+    "application/x-smarty": "Smarty",
+    "application/x-standardml": "SML",
+    "application/x-stat-sas": "SAS",
+    "application/x-stata": "Stata",
+    "application/x-svelte": "Svelte",
+    "application/x-tap": "Tap",
+    "application/x-tcl": "TCL",
+    "application/x-tulip": "Tulip",
+    "application/x-twig": "Twig",
+    "application/x-visualbasic": "VisualBasic",
+    "application/x-vue": "Vue",
+    "application/xhtml+xml": "HTML",
+    "application/xml": "XML",
+    "application/xquery": "XQuery",
+    "application/xv+xml": "MXML",
+    "application/yang": "YANG",
+    "image/svg+xml": "XML",
+    "message/rfc822": "Email",
+    "text/coffeescript": "Coffeescript",
+    "text/css": "CSS",
+    "text/haxe": "Haxe",
+    "text/html": "HTML",
+    "text/html+django": "Jinja",
+    "text/html+jinja": "Jinja",
+    "text/html+lasso": "Lasso",
+    "text/html+liquid": "Liquid",
+    "text/html+twig": "Twig",
+    "text/html+velocity": "Velocity",
+    "text/inf": "INI",
+    "text/javascript": "Javascript",
+    "text/livescript": "Livescript",
+    "text/minizinc": "MiniZinc",
+    "text/plain": "PlainText",
+    "text/slice": "Slice",
+    "text/turtle": "Turtle",
+    "text/typescript": "Typescript",
+    "text/vnd.apiblueprint": "APIBlueprint",
+    "text/vnd.graphviz": "Dot",
+    "text/x-R": "R",
+    "text/x-abap": "ABAP",
+    "text/x-ada": "Ada",
+    "text/x-apache-conf": "Apache",
+    "text/x-apex": "Apex",
+    "text/x-augeas": "Augeas",
+    "text/x-brainfuck": "Brainfuck",
+    "text/x-c++hdr": "Cpp",
+    "text/x-c++src": "Cpp",
+    "text/x-ceylon": "Ceylon",
+    "text/x-chdr": "C",
+    "text/x-cisco-conf": "CiscoIos",
+    "text/x-clojure": "Clojure",
+    "text/x-cmake": "CMake",
+    "text/x-cobol": "COBOL",
+    "text/x-common-lisp": "CommonLisp",
+    "text/x-coq": "Coq",
+    "text/x-crystal": "Crystal",
+    "text/x-csharp": "CSharp",
+    "text/x-csrc": "C",
+    "text/x-cython": "Cython",
+    "text/x-dafny": "Dafny",
+    "text/x-dart": "Dart",
+    "text/x-datastudio": "Datastudio",
+    "text/x-diff": "Diff",
+    "text/x-dockerfile-config": "Docker",
+    "text/x-dsrc": "D",
+    "text/x-eiffel": "Eiffel",
+    "text/x-elixir": "Elixir",
+    "text/x-elm": "Elm",
+    "text/x-erlang": "Erlang",
+    "text/x-factor": "Factor",
+    "text/x-ffhdr": "FreeFEM",
+    "text/x-ffsrc": "FreeFEM",
+    "text/x-fortran": "Fortran",
+    "text/x-fsharp": "FSharp",
+    "text/x-fsi": "FSharp",
+    "text/x-gdscript": "GDScript",
+    "text/x-gherkin": "Gherkin",
+    "text/x-gjs": "Gjs",
+    "text/x-go": "Go",
+    "text/x-gradle": "Gradle",
+    "text/x-groovy": "Groovy",
+    "text/x-gts": "Gts",
+    "text/x-haml": "Haml",
+    "text/x-handlebars": "Handlebars",
+    "text/x-haskell": "Haskell",
+    "text/x-haxe": "Haxe",
+    "text/x-hlsl": "HLSL",
+    "text/x-httpd-conf": "Apache",
+    "text/x-hx": "Haxe",
+    "text/x-hy": "HyLang",
+    "text/x-idris": "Idris",
+    "text/x-iecst": "IecST",
+    "text/x-igorpro": "IgorPro",
+    "text/x-ini": "INI",
+    "text/x-iosrc": "IO",
+    "text/x-isabelle": "Isabelle",
+    "text/x-janet": "Janet",
+    "text/x-java": "Java",
+    "text/x-java-properties": "Properties",
+    "text/x-javascript": "Javascript",
+    "text/x-jsonnet": "Jsonnet",
+    "text/x-jsp": "JSP",
+    "text/x-jsx": "JSX",
+    "text/x-julia": "Julia",
+    "text/x-kotlin": "Kotlin",
+    "text/x-lasso": "Lasso",
+    "text/x-latex": "TeX",
+    "text/x-literate-haskell": "LiterateHaskell",
+    "text/x-llvm": "LLVM",
+    "text/x-lua": "Lua",
+    "text/x-lustre": "Lustre",
+    "text/x-lutin": "Lutin",
+    "text/x-magik": "Magik",
+    "text/x-makefile": "Make",
+    "text/x-markdown": "Markdown",
+    "text/x-mason": "Mason",
+    "text/x-matlab": "Matlab",
+    "text/x-meson": "Meson",
+    "text/x-mojo": "Mojo",
+    "text/x-moonscript": "Moonscript",
+    "text/x-mosel": "Mosel",
+    "text/x-mustache": "Handlebars",
+    "text/x-nasm": "Nasm",
+    "text/x-nginx-conf": "Nginx",
+    "text/x-objective-c++": "ObjectiveCpp",
+    "text/x-objective_c": "ObjectiveC",
+    "text/x-ocaml": "OCaml",
+    "text/x-ocl": "OCL",
+    "text/x-openedge": "OpenEdge",
+    "text/x-p4": "P4",
+    "text/x-pascal": "Pascal",
+    "text/x-patch": "Diff",
+    "text/x-perl": "Perl",
+    "text/x-php": "PHP",
+    "text/x-plist": "Plist",
+    "text/x-plsql": "PLSQL",
+    "text/x-powershell": "Powershell",
+    "text/x-prolog": "Prolog",
+    "text/x-prometheus": "Prometheus",
+    "text/x-proto": "Protobuf",
+    "text/x-python": "Python",
+    "text/x-q": "Q",
+    "text/x-qml": "Qml",
+    "text/x-r": "R",
+    "text/x-r-source": "R",
+    "text/x-racket": "Racket",
+    "text/x-reasonml": "ReasonML",
+    "text/x-rescript": "ReScript",
+    "text/x-robot": "RobotFramework",
+    "text/x-ruby": "Ruby",
+    "text/x-rust": "Rust",
+    "text/x-sass": "Sass",
+    "text/x-scala": "Scala",
+    "text/x-scheme": "Scheme",
+    "text/x-script.tcl": "TCL",
+    "text/x-scss": "Scss",
+    "text/x-sed": "Sed",
+    "text/x-sh": "Shell",
+    "text/x-shellscript": "Shell",
+    "text/x-smalltalk": "Smalltalk",
+    "text/x-smarty": "Smarty",
+    "text/x-sql": "SQL",
+    "text/x-standardml": "SML",
+    "text/x-stata": "Stata",
+    "text/x-svelte": "Svelte",
+    "text/x-systemd-unit": "SystemD",
+    "text/x-systemverilog": "Verilog",
+    "text/x-tap": "Tap",
+    "text/x-tcl": "TCL",
+    "text/x-tex": "TeX",
+    "text/x-toml": "TOML",
+    "text/x-ttcn": "TTCN3",
+    "text/x-ttcn3": "TTCN3",
+    "text/x-tulip": "Tulip",
+    "text/x-vala": "Vala",
+    "text/x-varnish": "Varnish",
+    "text/x-vcl": "Varnish",
+    "text/x-verilog": "Verilog",
+    "text/x-vhdl": "VHDL",
+    "text/x-vim": "VimL",
+    "text/x-visualbasic": "VisualBasic",
+    "text/x-vue": "Vue",
+    "text/x-yaml": "YAML",
+    "text/x-zig": "Zig",
+    "text/xml": "XML",
+    "x-shader/x-fragment": "Glsl",
+    "x-shader/x-geometry": "Glsl",
+    "x-shader/x-vertex": "Glsl"
+  },
+  "detectable": [
+    "Awk",
+    "BIML",
+    "Coffeescript",
+    "Crystal",
+    "Diff",
+    "Elixir",
+    "Factor",
+    "Gherkin",
+    "Groovy",
+    "HTML",
+    "Hack",
+    "Haskell",
+    "Haxe",
+    "IO",
+    "Javascript",
+    "Julia",
+    "Lasso",
+    "Livescript",
+    "Lua",
+    "Mojo",
+    "Moonscript",
+    "PHP",
+    "Perl",
+    "PostScript",
+    "Praat",
+    "Puppet",
+    "Python",
+    "R",
+    "Racket",
+    "Ruby",
+    "Rust",
+    "Sed",
+    "Shell",
+    "TCL",
+    "TeX",
+    "Tulip",
+    "XML",
+    "YAML"
+  ]
+}

@@ -1,689 +1,461 @@
 package converter
 
 import (
+	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/Max0n-1027/go-asciidoctor-pdf/internal/asciidoc"
-	"github.com/Max0n-1027/go-asciidoctor-pdf/internal/pdf"
 )
 
-type tcell struct {
-	src              *asciidoc.Cell
-	row, col         int
-	colspan, rowspan int
-	frags            []frag
-	font             fontState
-	pad              [4]float64
-	leading          float64
-	align, valign    string
-	bg               clr
-	head             bool
-	foot             bool
-	inner            *asciidoc.Document
-	contentH         float64
-}
+var blockAlignments = []string{"left", "center", "right"}
 
-func expandRect(v any, def any) [4]any {
-	switch x := v.(type) {
-	case nil:
+// expandRect は 1〜4 要素の省略記法を上・右・下・左の値に展開します。
+func expandRect(v, def any) (out [4]any) {
+	list, ok := v.([]any)
+	if !ok {
+		list = []any{v}
+	}
+	index := [4]int{0, 1, 2, 3}
+	switch len(list) {
+	case 0:
 		return [4]any{def, def, def, def}
-	case []any:
-		get := func(i int) any {
-			if i < len(x) && x[i] != nil {
-				return x[i]
-			}
-			return def
-		}
-		switch len(x) {
-		case 0:
-			return [4]any{def, def, def, def}
-		case 1:
-			return [4]any{get(0), get(0), get(0), get(0)}
-		case 2:
-			return [4]any{get(0), get(1), get(0), get(1)}
-		case 3:
-			return [4]any{get(0), get(1), get(2), get(1)}
-		}
-		return [4]any{get(0), get(1), get(2), get(3)}
+	case 1:
+		index = [4]int{}
+	case 2:
+		index = [4]int{0, 1, 0, 1}
+	case 3:
+		index = [4]int{0, 1, 2, 1}
 	}
-	return [4]any{v, v, v, v}
+	for i, from := range index {
+		if out[i] = list[from]; out[i] == nil {
+			out[i] = def
+		}
+	}
+	return out
 }
 
-func expandGrid(v any, def any) [2]any {
-	switch x := v.(type) {
-	case nil:
-		return [2]any{def, def}
-	case []any:
-		get := func(i int) any {
-			if i < len(x) && x[i] != nil {
-				return x[i]
-			}
-			return def
-		}
-		if len(x) == 1 {
-			return [2]any{get(0), get(0)}
-		}
-		return [2]any{get(0), get(1)}
-	}
-	return [2]any{v, v}
+// expandGrid は 1〜2 要素の省略記法を行と列の値に展開します。
+func expandGrid(v, def any) [2]any {
+	all := expandRect(v, def)
+	return [2]any{all[0], all[1]}
 }
 
 func (c *Converter) convertTable(node *Block) {
-	t := c.theme
-	table := node.Table
-	if table == nil {
+	if node.Table == nil {
 		return
 	}
-	captionEnd := t.StrOr("table_caption_end", "top")
-	if !c.atPageTop() && node.Option("unbreakable") && c.scratch == 0 {
-		// 分割禁止の表は 1 ページに収まるなら次ページへ送る
-		_, fromY, pages, toY := c.dryRun(true, func() { c.inkTable(node, captionEnd) })
-		if pages == 0 && fromY-toY > c.cursor() {
-			c.advancePage()
-		}
+	if !c.atPageTop() && (node.Option("unbreakable") || node.Option("breakable") && (node.ID != "" || node.HasTitle())) {
+		c.convertOpen(c.tableContainer(node))
+		return
 	}
-	if node.ID != "" {
-		c.addDestForBlock(node, "")
+	c.addDestForBlock(node)
+	if node.Doc.IsNested() {
+		scale := c.fontScale
+		c.fontScale = 1
+		defer func() { c.fontScale = scale }()
 	}
-	c.inkTable(node, captionEnd)
-	c.themeMargin("block", "bottom", nextEnclosedBlock(node, false) != nil)
+	if c.withStrictWidth(func() { c.withTableExtent(node, func() { c.inkTable(node) }) }) {
+		c.logAt("ERROR", node.SourceLocation(), "cannot fit contents of table cell into specified column width")
+		return
+	}
+	c.marginAfter("block", node)
 }
 
-func (c *Converter) inkTable(node *Block, captionEnd string) {
-	t := c.theme
+// tableContainer は表を、キャプションや ID とまとめて配置するためのブロックで包みます。
+func (c *Converter) tableContainer(node *Block) *Block {
+	table := node.Copy()
+	// 文書の構造をたどれるように、元の表を親とする
+	container := asciidoc.NewBlock(node, "open")
+	container.Style = "table-container"
+	container.Blocks = []*Block{table}
+	table.Parent = container
+	if node.Option("unbreakable") {
+		delete(table.Options, "unbreakable")
+		container.Options["unbreakable"] = true
+	} else {
+		delete(table.Options, "breakable")
+	}
+	container.ID, table.ID = table.ID, ""
+	if c.tableCaptionEnd() == "top" && table.HasTitle() {
+		container.SetConvertedTitle(table.CaptionedTitle())
+		table.SetTitle("")
+	}
+	return container
+}
+
+func (c *Converter) tableCaptionEnd() string { return c.theme.StrOr("table_caption_end", "top") }
+
+// withTableExtent は extent 属性で指定された幅に領域を広げて fn を実行します。
+func (c *Converter) withTableExtent(node *Block, fn func()) {
+	extent := node.Attr("extent")
+	if parent := node.Parent.Context; parent != "section" && parent != "document" || node.Doc.IsNested() {
+		extent = ""
+	}
+	c.outdentSection(extent != "" && extent != "container", func() {
+		if extent == "page" {
+			c.spanPageWidth(fn)
+		} else {
+			fn()
+		}
+	})
+}
+
+// tableColors は表の部位ごとの背景色です。
+type tableColors struct{ head, body, stripe, foot clr }
+
+func (c *Converter) tableColors() tableColors {
+	base := c.resolveThemeColor("table_background_color", clr{}, clr{})
+	color := func(key string) clr { return c.resolveThemeColor(key, base, clr{}) }
+	return tableColors{
+		head:   color("table_head_background_color"),
+		body:   color("table_body_background_color"),
+		stripe: color("table_body_stripe_background_color"),
+		foot:   color("table_foot_background_color"),
+	}
+}
+
+func (c *Converter) inkTable(node *Block) {
+	colors := c.tableColors()
+	t := c.newTableLayout(node, c.tableRows(node, colors))
+	t.headerRows = len(node.Table.Head)
+	switch node.AttrOrDocAttr("stripes", "table-stripes", "") {
+	case "all":
+		t.rowColors = []clr{colors.stripe}
+	case "even":
+		t.rowColors = []clr{colors.body, colors.stripe}
+	case "odd":
+		t.rowColors = []clr{colors.stripe, colors.body}
+	default:
+		t.rowColors = []clr{colors.body}
+	}
+	percent := toF(node.AttrOr("tablepcwidth", "100"))
+	if node.Option("autowidth") {
+		if node.HasAttr("width") {
+			t.width = some(c.width * (percent / 100))
+		} else if node.HasRole("stretch") {
+			t.width = some(c.width)
+		}
+	} else {
+		width := c.width * (percent / 100)
+		widths := make([]float64, len(node.Table.Columns))
+		for i, col := range node.Table.Columns {
+			widths[i] = col.PcWidth * width / 100
+		}
+		t.width = some(width)
+		if len(widths) > 0 {
+			t.fixColumnWidths(widths)
+		}
+	}
+	width := t.tableWidth()
+	alignment := c.tableAlignment(node)
+	caption := func(end string) {
+		if c.tableCaptionEnd() != end || !node.HasTitle() {
+			return
+		}
+		var maxWidth any = "fit-content"
+		if v := c.theme.Get("table_caption_max_width"); v != nil {
+			maxWidth = v
+		}
+		c.inkCaption(node.CaptionedTitle(), captionOpts{category: "table", bottom: end == "bottom", blockAlign: alignment, blockWidth: width, maxWidth: maxWidth})
+	}
+	caption("top")
+	left, right := 0.0, 0.0
+	if width != c.width {
+		switch alignment {
+		case "center":
+			left = (c.width - width) * 0.5
+			right = left
+		case "right":
+			left = c.width - width
+		}
+	}
+	c.indent(left, right, func() {
+		c.setTableBorders(node, t)
+		c.styleFootRow(node, t, colors)
+		t.arrange()
+		t.draw()
+	})
+	caption("bottom")
+}
+
+func (c *Converter) tableAlignment(node *Block) string {
+	if align := node.Attr("align"); slices.Contains(blockAlignments, align) {
+		return align
+	}
+	align := c.theme.StrOr("table_align", "left")
+	for _, role := range node.Roles() {
+		if slices.Contains(blockAlignments, role) {
+			align = role
+		}
+	}
+	return align
+}
+
+// ---------------------------------------------------------------------------
+// セルの作成
+
+var hexColorRx = regexp.MustCompile(`^#[a-fA-F0-9]{6}$`)
+
+// tableRows は表の内容を、書式を決めたセルの並びに変換します。
+func (c *Converter) tableRows(node *Block, colors tableColors) [][]*tableCell {
 	table := node.Table
-	numCols := len(table.Columns)
-	if numCols == 0 {
-		return
-	}
-	page := c.pageBgColor
-	tblBg := c.resolveThemeColor("table_background_color", clr{}, clr{})
-	headBg := c.resolveThemeColor("table_head_background_color", tblBg, clr{})
-	footBg := c.resolveThemeColor("table_foot_background_color", tblBg, clr{})
-	bodyBg := c.resolveThemeColor("table_body_background_color", tblBg, clr{})
-	stripeBg := c.resolveThemeColor("table_body_stripe_background_color", tblBg, clr{})
-	_ = page
-	bodyPad := c.themePadding("table_cell_padding")
-	var rows [][]*tcell
-	numHead := len(table.Head)
-	place := func(src []*asciidoc.Cell, r int, occupied map[[2]int]bool) []*tcell {
-		var out []*tcell
-		col := 0
-		for _, cell := range src {
-			for occupied[[2]int{r, col}] {
-				col++
-			}
-			tc := &tcell{src: cell, row: r, col: col, colspan: maxInt(cell.Colspan, 1), rowspan: maxInt(cell.Rowspan, 1)}
-			if tc.col+tc.colspan > numCols {
-				tc.colspan = maxInt(numCols-tc.col, 1)
-			}
-			for dr := 0; dr < tc.rowspan; dr++ {
-				for dc := 0; dc < tc.colspan; dc++ {
-					occupied[[2]int{r + dr, col + dc}] = true
-				}
-			}
-			col += tc.colspan
-			out = append(out, tc)
-		}
-		return out
-	}
-	occupied := map[[2]int]bool{}
-	cellText := func(cell *asciidoc.Cell, transform string) []frag {
-		text := strings.TrimSpace(cell.Text())
-		if transform != "" {
-			text = transformText(text, transform)
-		}
-		if c.cjkLineBreaks {
-			text = insertCJKBreaks(text)
-		}
-		if strings.Contains(text, "\n\n") {
-			var paras []string
-			for _, p := range strings.Split(text, "\n\n") {
-				if p = strings.TrimSpace(squeezeWhitespace(p)); p != "" {
-					paras = append(paras, p)
-				}
-			}
-			return c.parseText(strings.Join(paras, "\n\n"), false, nil)
-		}
-		return c.parseText(text, true, nil)
-	}
-	halign := func(cell *asciidoc.Cell) string {
-		if cell.HAlign != "" {
-			return cell.HAlign
-		}
-		return "left"
-	}
-	valign := func(cell *asciidoc.Cell) string {
-		switch cell.VAlign {
-		case "middle":
-			return "center"
-		case "bottom":
-			return "bottom"
-		}
-		return "top"
-	}
+	var rows [][]*tableCell
+	outer := c.saveFont()
 	c.themeFont("table", -1, func() {
-		if numHead > 0 {
-			c.themeFont("table_head", -1, func() {
-				lh := c.baseLineHeight
-				for _, k := range []string{"table_head_line_height", "table_cell_line_height"} {
-					if v, ok := t.Num(k); ok {
-						lh = v
-						break
-					}
-				}
-				lm := c.calcLineMetrics(lh)
-				pad := bodyPad
-				if t.Get("table_head_cell_padding") != nil {
-					pad = c.themePadding("table_head_cell_padding")
-				}
-				pad[0] += lm.padTop
-				pad[2] += lm.padBottom
-				transform := t.Str("table_head_text_transform")
-				if transform == "" {
-					transform = c.textTransform
-				}
-				for r, row := range table.Head {
-					cells := place(row, r, occupied)
-					for _, tc := range cells {
-						tc.head = true
-						tc.frags = cellText(tc.src, transform)
-						tc.font = c.saveFont()
-						tc.pad, tc.leading = pad, lm.leading
-						tc.align, tc.valign = halign(tc.src), valign(tc.src)
-						tc.bg = headBg
-					}
-					rows = append(rows, cells)
-				}
-			})
+		padding := c.themePadding("table_cell_padding")
+		if len(table.Head) > 0 {
+			c.themeFont("table_head", -1, func() { rows = c.headRows(table.Head, padding, colors) })
 		}
-		bodyLH := t.Float("table_cell_line_height", c.baseLineHeight)
-		bodyLM := c.calcLineMetrics(bodyLH)
-		all := append(append([][]*asciidoc.Cell{}, table.Body...), table.Foot...)
-		stripes := node.Attr("stripes")
-		if stripes == "" {
-			stripes = node.Doc.Attr("table-stripes")
-		}
-		for i, row := range all {
-			r := numHead + i
-			isFoot := i >= len(table.Body)
-			rowBg := bodyBg
-			switch stripes {
-			case "all":
-				rowBg = stripeBg
-			case "even":
-				if i%2 == 1 {
-					rowBg = stripeBg
-				}
-			case "odd":
-				if i%2 == 0 {
-					rowBg = stripeBg
-				}
-			}
-			if isFoot {
-				rowBg = footBg
-			}
-			cells := place(row, r, occupied)
-			for _, tc := range cells {
-				cell := tc.src
-				tc.foot = isFoot
-				tc.align, tc.valign = halign(cell), valign(cell)
-				tc.bg = rowBg
-				saved := c.saveFont()
-				lm := bodyLM
-				transform := ""
-				if isFoot {
-					if v := t.Get("table_foot_font_color"); v != nil {
-						c.fontColor = toClr(v)
-					}
-					if v := t.Get("table_foot_font_size"); v != nil {
-						c.fontSize = c.resolveSize(v, c.fontSize)
-					}
-					if v := t.Str("table_foot_font_family"); v != "" {
-						c.fontFamily = v
-					}
-					if v := t.Str("table_foot_font_style"); v != "" {
-						c.setFontStyle(v)
-					}
-				}
-				setup := func() {
-					tc.font = c.saveFont()
-					tc.pad = bodyPad
-					tc.pad[0] += lm.padTop
-					tc.pad[2] += lm.padBottom
-					tc.leading = lm.leading
-				}
-				switch cell.Style {
-				case "emphasis":
-					c.fontBold, c.fontItalic = false, true
-					setup()
-				case "strong":
-					c.fontBold, c.fontItalic = true, false
-					setup()
-				case "header":
-					c.themeFontCascade([]fontCat{{"table_head", -1}, {"table_header_cell", -1}}, func() {
-						transform = c.textTransform
-						lm = c.calcLineMetrics(c.baseLineHeight)
-						setup()
-					})
-					tc.bg = c.resolveThemeColor("table_header_cell_background_color", headBg, clr{})
-				case "monospaced":
-					c.fontBold, c.fontItalic = false, false
-					lh := c.baseLineHeight
-					c.themeFont("codespan", -1, func() {
-						lm = c.calcLineMetrics(lh)
-						setup()
-					})
-				case "literal":
-					c.fontBold, c.fontItalic = false, false
-					size := c.fontSize
-					c.themeFont("code", -1, func() {
-						c.fontSize *= size / c.rootFontSize
-						lm = c.calcLineMetrics(c.baseLineHeight)
-						setup()
-					})
-					tc.frags = c.parseText(guardIndentation(cell.Text()), false, nil)
-				case "asciidoc":
-					tc.inner = cell.Inner
-					tc.font = c.saveFont()
-					tc.pad = bodyPad
-				default:
-					setup()
-				}
-				if tc.frags == nil && tc.inner == nil {
-					tc.frags = cellText(cell, transform)
-				}
-				if v, ok := node.Doc.Attributes["cellbgcolor"]; ok {
-					if v == "transparent" {
-						tc.bg = bodyBg
-					} else if hex, ok := parseHexColor(v); ok {
-						tc.bg = hexClr(hex)
-					}
-				}
-				c.restoreFont(saved)
+		body := &bodyCells{c: c, doc: node.Doc, outer: outer, padding: padding, colors: colors}
+		body.metrics = c.calcLineMetrics(c.theme.Float("table_cell_line_height", c.baseLineHeight))
+		for _, row := range slices.Concat(table.Body, table.Foot) {
+			cells := make([]*tableCell, len(row))
+			for i, cell := range row {
+				cells[i] = body.convert(cell)
 			}
 			rows = append(rows, cells)
 		}
 	})
 	if len(rows) == 0 {
-		c.logf("WARN", "no rows found in table")
+		c.logAt("WARN", node.SourceLocation(), "no rows found in table")
+		empty := make([]*tableCell, max(len(table.Columns), 1))
+		for i := range empty {
+			// prawn-table が既定で使うセルの余白
+			empty[i] = &tableCell{colspan: 1, rowspan: 1, font: outer, pad: [4]float64{5, 5, 5, 5}, plain: true}
+		}
+		rows = append(rows, empty)
+	}
+	return rows
+}
+
+func newTableCell(cell *asciidoc.Cell, font fontState) *tableCell {
+	valign := cell.VAlign
+	if valign == "middle" {
+		valign = "center"
+	}
+	return &tableCell{colspan: max(cell.Colspan, 1), rowspan: max(cell.Rowspan, 1), align: cell.HAlign, valign: valign,
+		font: font, location: cell.SourceLocation()}
+}
+
+// setMetrics は行の高さの指定を、余白と行間としてセルに設定します。
+func (t *tableCell) setMetrics(padding [4]float64, lm lineMetrics) {
+	t.pad = padding
+	t.pad[sideTop] += lm.padTop
+	t.pad[sideBottom] += lm.padBottom
+	t.leading = lm.leading
+}
+
+// setText はセルの内容を書式付きの文字列にします。
+func (t *tableCell) setText(text string) {
+	t.markup, t.normalize = text, true
+	if strings.Contains(text, "\n\n") {
+		// 段落の区切りは改行として残す
+		paras := paragraphBreakRx.Split(text, -1)
+		for i, para := range paras {
+			paras[i] = squeezeWhitespace(para)
+		}
+		t.markup, t.normalize = strings.Join(paras, "\n\n"), false
+	}
+}
+
+var paragraphBreakRx = regexp.MustCompile(`\n{2,}`)
+
+func (c *Converter) headRows(head [][]*asciidoc.Cell, padding [4]float64, colors tableColors) [][]*tableCell {
+	t := c.theme
+	metrics := c.calcLineMetrics(t.Float("table_head_line_height", t.Float("table_cell_line_height", c.baseLineHeight)))
+	if t.Get("table_head_cell_padding") != nil {
+		padding = c.themePadding("table_head_cell_padding")
+	}
+	rows := make([][]*tableCell, len(head))
+	for i, row := range head {
+		for _, src := range row {
+			cell := newTableCell(src, c.saveFont())
+			cell.rowspan = 1
+			cell.background = colors.head
+			cell.setMetrics(padding, metrics)
+			text := strings.Trim(src.Text(), rubySpace)
+			if transform := t.Str("table_head_text_transform"); transform != "" {
+				text = transformText(text, transform)
+			}
+			text = c.hyphenateText(text)
+			cell.markup, cell.normalize = text, true
+			rows[i] = append(rows[i], cell)
+		}
+	}
+	return rows
+}
+
+// bodyCells は見出し以外の行のセルを作ります。
+type bodyCells struct {
+	c   *Converter
+	doc *asciidoc.Document
+	// outer は表の外側のフォントです。
+	outer   fontState
+	padding [4]float64
+	metrics lineMetrics
+	colors  tableColors
+}
+
+func (b *bodyCells) convert(src *asciidoc.Cell) *tableCell {
+	c := b.c
+	cell := newTableCell(src, c.saveFont())
+	metrics, transform := b.metrics, ""
+	switch src.Style {
+	case "asciidoc":
+		cell.inner, cell.pad = src.Inner, b.padding
+		cell.inheritFont = c.theme.Str("table_asciidoc_cell_style") == "initial"
+		return cell
+	case "emphasis":
+		cell.font.bold, cell.font.italic = false, true
+	case "strong":
+		cell.font.bold, cell.font.italic = true, false
+	case "header":
+		kerning := c.kerning
+		c.themeFontCascade([]fontCat{{"table_head", -1}, {"table_header_cell", -1}}, func() {
+			cell.font, transform = c.saveFont(), c.textTransform
+			metrics = c.calcLineMetrics(c.baseLineHeight)
+		})
+		cell.font.kerning = kerning
+		cell.background = c.resolveThemeColor("table_header_cell_background_color", b.colors.head, clr{})
+	case "monospaced":
+		lineHeight := c.baseLineHeight
+		c.themeFont("codespan", -1, func() {
+			b.setMonospace(cell, c.fontSize)
+			metrics = c.calcLineMetrics(lineHeight)
+		})
+	case "literal":
+		size := c.fontSize
+		c.themeFont("code", -1, func() {
+			b.setMonospace(cell, c.fontSize*(size/c.rootFontSize))
+			metrics = c.calcLineMetrics(c.baseLineHeight)
+		})
+		cell.plain, cell.markup = true, guardIndentation(src.RawText)
+	}
+	cell.setMetrics(b.padding, metrics)
+	if !cell.plain {
+		text := strings.Trim(src.Text(), rubySpace)
+		if transform != "" {
+			text = transformText(text, transform)
+		}
+		text = c.hyphenateText(text)
+		if c.cjkLineBreaks {
+			text = insertCJKBreaks(text)
+		}
+		cell.setText(text)
+	}
+	switch color, ok := b.doc.Attributes["cellbgcolor"]; {
+	case !ok:
+	case color == "transparent":
+		cell.background = b.colors.body
+	case hexColorRx.MatchString(color):
+		cell.background = hexClr(color[1:])
+	}
+	return cell
+}
+
+// setMonospace は現在のフォントと文字色をセルに設定します。スタイルは表の外側のものになります。
+func (b *bodyCells) setMonospace(cell *tableCell, size float64) {
+	cell.font.family, cell.font.size, cell.font.color = b.c.fontFamily, size, b.c.fontColor
+	cell.font.bold, cell.font.italic = b.outer.bold, b.outer.italic
+}
+
+// styleFootRow はフッター行の書式を設定します。
+func (c *Converter) styleFootRow(node *Block, t *tableLayout, colors tableColors) {
+	if len(node.Table.Foot) == 0 {
 		return
 	}
-	numRows := len(rows)
-	// 罫線の設定
-	borderColor := expandRect(t.Get("table_border_color"), "transparent")
-	borderStyle := expandRect(t.Get("table_border_style"), "solid")
-	borderWidth := expandRect(t.Get("table_border_width"), 0.0)
-	gridColorSrc := t.Get("table_grid_color")
-	if gridColorSrc == nil {
-		gridColorSrc = []any{borderColor[0], borderColor[3]}
-	}
-	gridStyleSrc := t.Get("table_grid_style")
-	if gridStyleSrc == nil {
-		gridStyleSrc = []any{borderStyle[0], borderStyle[3]}
-	}
-	gridWidthSrc := t.Get("table_grid_width")
-	if gridWidthSrc == nil {
-		gridWidthSrc = []any{borderWidth[0], borderWidth[3]}
-	}
-	gridColor := expandGrid(gridColorSrc, "transparent")
-	gridStyle := expandGrid(gridStyleSrc, "solid")
-	gridWidth := expandGrid(gridWidthSrc, 0.0)
-	gw := [2]float64{toF(gridWidth[0]), toF(gridWidth[1])}
-	bwid := [4]float64{toF(borderWidth[0]), toF(borderWidth[1]), toF(borderWidth[2]), toF(borderWidth[3])}
-	headBottomColor := toClr(gridColor[0])
-	if v := t.Get("table_head_border_bottom_color"); v != nil {
-		headBottomColor = toClr(v)
-	}
-	headBottomStyle := t.StrOr("table_head_border_bottom_style", asStr(gridStyle[0]))
-	headBottomWidth := t.Float("table_head_border_bottom_width", gw[0]*2.5)
-	attrOr := func(name, docAttr, def string) string {
-		if v, ok := node.Attrs[name]; ok {
-			return v
+	th := c.theme
+	for _, cell := range t.row(len(node.Table.Head) + len(node.Table.Body)) {
+		if cell.master != nil {
+			continue
 		}
-		if v, ok := node.Doc.Attributes[docAttr]; ok {
-			return v
+		cell.background = colors.foot
+		if v := th.Get("table_foot_font_color"); v != nil {
+			cell.font.color = toClr(v)
 		}
-		return def
+		if v := th.Get("table_foot_font_size"); v != nil {
+			cell.font.size = c.resolveSize(v, cell.font.size)
+		}
+		if v := th.Str("table_foot_font_family"); v != "" {
+			cell.font.family = v
+		}
+		if v := th.Str("table_foot_font_style"); v != "" {
+			cell.font.bold, cell.font.italic = strings.Contains(v, "bold"), strings.Contains(v, "italic")
+		}
 	}
-	grid := attrOr("grid", "table-grid", "all")
-	switch grid {
-	case "all":
-	case "cols":
-		gw[0] = 0
-	case "rows":
-		gw[1] = 0
-	default:
-		gw[0], gw[1] = 0, 0
+}
+
+// ---------------------------------------------------------------------------
+// 罫線
+
+// themeBorder は color、style、width の値から罫線の書式を作ります。
+func themeBorder(color, style, width any) cellBorder {
+	s, _ := style.(string)
+	return cellBorder{color: toClr(color), style: s, width: toF(width)}
+}
+
+// setTableBorders は格子、見出しの下線、外枠の順に罫線を設定します。
+func (c *Converter) setTableBorders(node *Block, t *tableLayout) {
+	th := c.theme
+	get := func(key string, colors, styles, widths any) (any, any, any) {
+		pick := func(suffix string, fallback any) any {
+			if v := th.Get("table_" + key + suffix); v != nil {
+				return v
+			}
+			return fallback
+		}
+		return pick("_color", colors), pick("_style", styles), pick("_width", widths)
 	}
-	frame := attrOr("frame", "table-frame", "all")
-	switch frame {
+	color, style, width := get("border", nil, nil, nil)
+	colors, styles, widths := expandRect(color, "transparent"), expandRect(style, "solid"), expandRect(width, 0.0)
+	color, style, width = get("grid", []any{colors[0], colors[3]}, []any{styles[0], styles[3]}, []any{widths[0], widths[3]})
+	gridColors, gridStyles, gridWidths := expandGrid(color, "transparent"), expandGrid(style, "solid"), expandGrid(width, 0.0)
+	var frame [4]cellBorder
+	for i := range frame {
+		frame[i] = themeBorder(colors[i], styles[i], widths[i])
+	}
+	rows := themeBorder(gridColors[0], gridStyles[0], gridWidths[0])
+	cols := themeBorder(gridColors[1], gridStyles[1], gridWidths[1])
+	head := themeBorder(get("head_border_bottom", gridColors[0], gridStyles[0], rows.width*2.5))
+
+	grid := node.AttrOrDocAttr("grid", "table-grid", "all")
+	if grid != "all" && grid != "rows" {
+		rows.width = 0
+	}
+	if grid != "all" && grid != "cols" {
+		cols.width = 0
+	}
+	around := node.AttrOrDocAttr("frame", "table-frame", "all")
+	switch around {
 	case "all":
 	case "topbot", "ends":
-		bwid[1], bwid[3] = 0, 0
+		frame[sideRight].width, frame[sideLeft].width = 0, 0
 	case "sides":
-		bwid[0], bwid[2] = 0, 0
+		frame[sideTop].width, frame[sideBottom].width = 0, 0
 	default:
-		bwid = [4]float64{}
-	}
-	alignment := t.StrOr("table_align", "left")
-	if a := node.Attr("align"); a == "left" || a == "center" || a == "right" {
-		alignment = a
-	} else {
-		for _, r := range node.Roles() {
-			if r == "left" || r == "center" || r == "right" {
-				alignment = r
-			}
+		for i := range frame {
+			frame[i].width = 0
 		}
 	}
-	// 列幅
-	pcwidth := 100.0
-	if v, ok := node.Attrs["tablepcwidth"]; ok {
-		pcwidth = toF(v)
-	}
-	tableWidth := c.width * pcwidth / 100
-	colWidths := make([]float64, numCols)
-	measure := func(tc *tcell, width float64) float64 {
-		if tc.inner != nil {
-			return c.asciidocCellHeight(tc, width)
-		}
-		saved := c.saveFont()
-		c.restoreFont(tc.font)
-		h := c.heightOfFragments(tc.frags, width-tc.pad[1]-tc.pad[3], textOpts{align: tc.align, leading: tc.leading})
-		c.restoreFont(saved)
-		return h
-	}
-	if node.Option("autowidth") {
-		natural := make([]float64, numCols)
-		minimum := make([]float64, numCols)
-		for _, row := range rows {
-			for _, tc := range row {
-				if tc.colspan != 1 {
-					continue
-				}
-				var w, mw float64
-				if tc.inner != nil {
-					w, mw = c.width, 30
-				} else {
-					saved := c.saveFont()
-					c.restoreFont(tc.font)
-					w = c.widthOfFragments(tc.frags, textOpts{}) + tc.pad[1] + tc.pad[3]
-					c.scratch++
-					for _, tok := range c.tokenize(tc.frags, textOpts{}) {
-						if tok.width > mw {
-							mw = tok.width
-						}
-					}
-					c.scratch--
-					mw += tc.pad[1] + tc.pad[3]
-					c.restoreFont(saved)
-				}
-				if w > natural[tc.col] {
-					natural[tc.col] = w
-				}
-				if mw > minimum[tc.col] {
-					minimum[tc.col] = mw
-				}
-			}
-		}
-		total, minTotal := 0.0, 0.0
-		for i := range natural {
-			if natural[i] == 0 {
-				natural[i] = bodyPad[1] + bodyPad[3]
-			}
-			total += natural[i]
-			minTotal += minimum[i]
-		}
-		avail := c.width
-		target := total
-		if _, ok := node.Attrs["width"]; ok {
-			target = tableWidth
-		} else if node.HasRole("stretch") {
-			target = c.width
-		}
-		if target > avail {
-			target = avail
-		}
-		switch {
-		case total <= target && total > 0:
-			for i := range colWidths {
-				colWidths[i] = natural[i] * target / total
-			}
-		case minTotal < target && total > minTotal:
-			f := (target - minTotal) / (total - minTotal)
-			for i := range colWidths {
-				colWidths[i] = minimum[i] + (natural[i]-minimum[i])*f
-			}
-		default:
-			for i := range colWidths {
-				colWidths[i] = target / float64(numCols)
-			}
-		}
-		tableWidth = 0
-		for _, w := range colWidths {
-			tableWidth += w
-		}
-	} else {
-		for i, col := range table.Columns {
-			colWidths[i] = col.PcWidth * tableWidth / 100
-		}
-	}
-	colX := make([]float64, numCols+1)
-	for i, w := range colWidths {
-		colX[i+1] = colX[i] + w
-	}
-	// 行の高さ
-	rowH := make([]float64, numRows)
-	for _, row := range rows {
-		for _, tc := range row {
-			w := colX[minInt(tc.col+tc.colspan, numCols)] - colX[tc.col]
-			tc.contentH = measure(tc, w)
-			if tc.rowspan == 1 {
-				if h := tc.contentH + tc.pad[0] + tc.pad[2]; h > rowH[tc.row] {
-					rowH[tc.row] = h
-				}
-			}
-		}
-	}
-	for _, row := range rows {
-		for _, tc := range row {
-			if tc.rowspan > 1 {
-				last := minInt(tc.row+tc.rowspan, numRows) - 1
-				sum := 0.0
-				for r := tc.row; r <= last; r++ {
-					sum += rowH[r]
-				}
-				if need := tc.contentH + tc.pad[0] + tc.pad[2]; need > sum {
-					rowH[last] += need - sum
-				}
-			}
-		}
-	}
-	title := ""
-	if node.HasTitle() {
-		title = node.CaptionedTitle()
-	}
-	var maxWidth any = "fit-content"
-	if v := t.Get("table_caption_max_width"); v != nil {
-		maxWidth = v
-	}
-	if captionEnd == "top" && title != "" {
-		c.inkCaption(title, captionOpts{category: "table", blockAlign: alignment, blockWidth: tableWidth, maxWidth: maxWidth})
-	}
-	offset := 0.0
-	if tableWidth < c.width {
-		switch alignment {
-		case "center":
-			offset = (c.width - tableWidth) / 2
-		case "right":
-			offset = c.width - tableWidth
-		}
-	}
-	left := c.left + offset
-	drawRow := func(r int, firstOnPage bool, lastRow bool) {
-		top := c.y
-		bg := pdf.NewG()
-		for _, tc := range rows[r] {
-			x := left + colX[tc.col]
-			w := colX[minInt(tc.col+tc.colspan, numCols)] - colX[tc.col]
-			h := 0.0
-			for rr := tc.row; rr < tc.row+tc.rowspan && rr < numRows; rr++ {
-				h += rowH[rr]
-			}
-			if tc.bg.set {
-				bg.Save().FillColor(tc.bg.pdf()).Rect(x, top-h, w, h).Fill().Restore()
-			}
-		}
-		c.draw(bg)
-		for _, tc := range rows[r] {
-			x := left + colX[tc.col]
-			w := colX[minInt(tc.col+tc.colspan, numCols)] - colX[tc.col]
-			h := 0.0
-			for rr := tc.row; rr < tc.row+tc.rowspan && rr < numRows; rr++ {
-				h += rowH[rr]
-			}
-			// prawn-table はセルの内容領域を幅・高さとも 1pt (FPTolerance) 広く取る
-			const fpTolerance = 1.0
-			innerH := h - tc.pad[0] - tc.pad[2] + fpTolerance
-			voff := 0.0
-			switch tc.valign {
-			case "center":
-				voff = (innerH - tc.contentH) / 2
-			case "bottom":
-				voff = innerH - tc.contentH
-			}
-			if voff < 0 {
-				voff = 0
-			}
-			saved := c.saveFont()
-			c.restoreFont(tc.font)
-			if tc.inner != nil {
-				c.drawAsciidocCell(tc, x, top-voff, w)
-			} else {
-				c.drawTextBox(tc.frags, x+tc.pad[3], top-tc.pad[0]-voff, w-tc.pad[1]-tc.pad[3]+fpTolerance, 0, "top", textOpts{align: tc.align, leading: tc.leading})
-			}
-			c.restoreFont(saved)
-			// 罫線
-			g := pdf.NewG()
-			line := func(x1, y1, x2, y2, lw float64, col clr, style string) {
-				if lw <= 0 || !col.set {
-					return
-				}
-				g.Save().StrokeColor(col.pdf()).LineWidth(lw)
-				applyLineStyle(g, style, lw)
-				g.MoveTo(x1, y1).LineTo(x2, y2).Stroke().Restore()
-			}
-			tw, tcol, tstyle := gw[0], toClr(gridColor[0]), asStr(gridStyle[0])
-			bw2, bcol, bstyle := gw[0], toClr(gridColor[0]), asStr(gridStyle[0])
-			lw, lcol, lstyle := gw[1], toClr(gridColor[1]), asStr(gridStyle[1])
-			rw, rcol, rstyle := gw[1], toClr(gridColor[1]), asStr(gridStyle[1])
-			lastSpanRow := tc.row + tc.rowspan - 1
-			if numHead > 0 {
-				if lastSpanRow == numHead-1 {
-					bw2, bcol, bstyle = headBottomWidth, headBottomColor, headBottomStyle
-				}
-				if tc.row == numHead && numRows > numHead && !(grid == "none" && frame == "none") {
-					tw, tcol, tstyle = headBottomWidth, headBottomColor, headBottomStyle
-				}
-			}
-			if !(grid == "none" && frame == "none") {
-				if tc.row == 0 || firstOnPage && tc.row >= numHead && numHead == 0 {
-					tw, tcol, tstyle = bwid[0], toClr(borderColor[0]), asStr(borderStyle[0])
-				}
-				if tc.col+tc.colspan >= numCols {
-					rw, rcol, rstyle = bwid[1], toClr(borderColor[1]), asStr(borderStyle[1])
-				}
-				if lastSpanRow >= numRows-1 {
-					bw2, bcol, bstyle = bwid[2], toClr(borderColor[2]), asStr(borderStyle[2])
-				}
-				if tc.col == 0 {
-					lw, lcol, lstyle = bwid[3], toClr(borderColor[3]), asStr(borderStyle[3])
-				}
-			}
-			line(x-lw/2, top, x+w+rw/2, top, tw, tcol, tstyle)
-			line(x-lw/2, top-h, x+w+rw/2, top-h, bw2, bcol, bstyle)
-			line(x, top+tw/2, x, top-h-bw2/2, lw, lcol, lstyle)
-			line(x+w, top+tw/2, x+w, top-h-bw2/2, rw, rcol, rstyle)
-			c.draw(g)
-		}
-		c.y = top - rowH[r]
-		_ = lastRow
-	}
-	headH := 0.0
-	for r := 0; r < numHead; r++ {
-		headH += rowH[r]
-	}
-	firstOnPage := true
-	for r := 0; r < numRows; r++ {
-		// rowspan でつながった行はまとめて同じページに置く
-		need := rowH[r]
-		for _, tc := range rows[r] {
-			if tc.rowspan > 1 {
-				sum := 0.0
-				for rr := tc.row; rr < tc.row+tc.rowspan && rr < numRows; rr++ {
-					sum += rowH[rr]
-				}
-				if sum > need {
-					need = sum
-				}
-			}
-		}
-		if r == numHead-1 && numRows > numHead {
-			// ヘッダーだけがページ末に取り残されないようにする
-			need += rowH[numHead]
-		}
-		if c.cursor() < need-0.0001 && !c.atPageTop() {
-			c.advancePage()
-			firstOnPage = true
-			if r >= numHead && numHead > 0 && !node.Option("noheader") {
-				for hr := 0; hr < numHead; hr++ {
-					drawRow(hr, hr == 0, false)
-				}
-				firstOnPage = false
-			}
-		}
-		drawRow(r, firstOnPage, r == numRows-1)
-		firstOnPage = false
-	}
-	if captionEnd == "bottom" && title != "" {
-		c.inkCaption(title, captionOpts{category: "table", bottom: true, blockAlign: alignment, blockWidth: tableWidth, maxWidth: maxWidth})
-	}
-}
 
-func asStr(v any) string {
-	s, _ := v.(string)
-	return s
-}
-
-func minInt(a, b int) int {
-	if a < b {
-		return a
+	for _, cell := range t.cells {
+		if cell.master == nil {
+			cell.borders = [4]cellBorder{rows, cols, rows, cols}
+		}
 	}
-	return b
-}
-
-// asciidocCellHeight は AsciiDoc 形式のセルの内容の高さを測ります。
-func (c *Converter) asciidocCellHeight(tc *tcell, width float64) float64 {
-	_, fromY, pages, toY := c.dryRun(true, func() {
-		c.left, c.width = c.left+tc.pad[3], width-tc.pad[1]-tc.pad[3]
-		c.traverse(tc.inner.Block)
-	})
-	if pages > 0 {
-		return fromY - c.bottom
+	if t.headerRows > 0 {
+		setBorder(t.row(t.headerRows-1), sideBottom, head)
 	}
-	return fromY - toY
-}
-
-func (c *Converter) drawAsciidocCell(tc *tcell, x, top, width float64) {
-	savedLeft, savedWidth, savedY, savedPage := c.left, c.width, c.y, c.page
-	savedGutters := c.bottomGutters
-	c.bottomGutters = []map[*Block]float64{{}}
-	c.left, c.width = x+tc.pad[3], width-tc.pad[1]-tc.pad[3]
-	c.y = top - tc.pad[0]
-	c.traverse(tc.inner.Block)
-	c.bottomGutters = savedGutters
-	if c.page != savedPage {
-		c.goToPage(savedPage)
+	if grid == "none" && around == "none" {
+		return
 	}
-	c.left, c.width, c.y = savedLeft, savedWidth, savedY
+	lastRow := max(len(node.Table.Head)+len(node.Table.Body)+len(node.Table.Foot), 1) - 1
+	if t.headerRows > 0 && lastRow >= t.headerRows {
+		setBorder(t.row(t.headerRows), sideTop, head)
+	}
+	setBorder(t.row(0), sideTop, frame[sideTop])
+	setBorder(t.column(t.cols-1), sideRight, frame[sideRight])
+	setBorder(t.row(lastRow), sideBottom, frame[sideBottom])
+	setBorder(t.column(0), sideLeft, frame[sideLeft])
 }

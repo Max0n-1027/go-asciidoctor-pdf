@@ -127,167 +127,155 @@ func (p *attrListParser) parseAttributeValue(quote rune) string {
 	return string(quote) + p.scanToDelimiter()
 }
 
-func (p *attrListParser) parseAttribute(index int, posattrs []string) bool {
-	cont := true
-	singleQuoted := false
-	var name, value string
-	hasName, hasValue := false, false
-	p.skipBlank()
-	switch p.peek() {
-	case '"':
-		p.pos++
-		name, hasName = p.parseAttributeValue('"'), true
-	case '\'':
-		p.pos++
-		name, hasName = p.parseAttributeValue('\''), true
-		if !strings.HasPrefix(name, "'") {
-			singleQuoted = true
-		}
-	default:
-		skipped := 0
-		name, hasName = p.scanName()
-		if hasName {
-			skipped = p.skipBlank()
-		}
-		if p.eos() {
-			if !hasName && !strings.HasSuffix(strings.TrimRight(string(p.src), " \t"), ",") {
-				return false
-			}
-			cont = false
-		} else {
-			c := p.src[p.pos]
-			p.pos++
-			switch {
-			case c == ',':
-				p.pos--
-			case hasName:
-				if c == '=' {
-					p.skipBlank()
-					hasValue = true
-					if p.eos() {
-						value = ""
-					} else {
-						c = p.src[p.pos]
-						p.pos++
-						switch c {
-						case '"':
-							value = p.parseAttributeValue('"')
-						case '\'':
-							value = p.parseAttributeValue('\'')
-							if !strings.HasPrefix(value, "'") {
-								singleQuoted = true
-							}
-						case ',':
-							value = ""
-							p.pos--
-						default:
-							value = string(c) + p.scanToDelimiter()
-							if value == "None" {
-								return true
-							}
-						}
-					}
-				} else {
-					name = name + strings.Repeat(" ", skipped) + string(c) + p.scanToDelimiter()
-				}
-			default:
-				name, hasName = string(c)+p.scanToDelimiter(), true
-			}
-		}
-	}
-	if hasValue {
-		switch name {
-		case "options", "opts":
-			if strings.Contains(value, ",") {
-				value = strings.ReplaceAll(value, " ", "")
-				for _, opt := range strings.Split(value, ",") {
-					if opt != "" {
-						p.attrs[opt+"-option"] = ""
-					}
-				}
-			} else if value != "" {
-				p.attrs[value+"-option"] = ""
-			}
-		default:
-			if singleQuoted && p.block != nil && name != "title" && name != "reftext" {
-				value = p.doc.ApplySubs(value, NormalSubs, p.block)
-			}
-			p.attrs[name] = value
-		}
-	} else if hasName {
-		if singleQuoted && p.block != nil {
-			name = p.doc.ApplySubs(name, NormalSubs, p.block)
-		}
-		if index < len(posattrs) && posattrs[index] != "" {
-			p.attrs[posattrs[index]] = name
-		}
-		p.attrs[strconv.Itoa(index+1)] = name
-	}
-	return cont
+// attribute は属性リストの 1 項目です。
+type attribute struct {
+	name, value string
+	// named は「名前=値」の形かどうか、blank は値のない位置属性かどうかです。
+	named, blank bool
+	// ignored は、値が None なので保存しないことを示します。
+	ignored bool
+	// formatted は、単一引用符で囲まれ、値の書式を処理するかどうかです。
+	formatted bool
 }
 
-// parseStyleAttribute は第 1 位置属性の省略記法 (style#id.role%option) を展開します。
-func parseStyleAttribute(attrs map[string]string) string {
+// parseAttribute は次の項目を読み取って保存します。続きがなければ false を返します。
+func (p *attrListParser) parseAttribute(index int, posattrs []string) bool {
+	p.skipBlank()
+	a, ok := p.scanAttribute()
+	if ok {
+		p.store(a, index, posattrs)
+	}
+	return ok
+}
+
+// scanAttribute は次の項目を読み取ります。項目がなければ ok は false です。
+func (p *attrListParser) scanAttribute() (a attribute, ok bool) {
+	if quote := p.peek(); quote == '"' || quote == '\'' {
+		p.pos++
+		a.name = p.parseAttributeValue(quote)
+		a.formatted = quote == '\'' && !strings.HasPrefix(a.name, "'")
+		return a, true
+	}
+	name, hasName := p.scanName()
+	blanks := 0
+	if hasName {
+		blanks = p.skipBlank()
+	}
+	a.name, a.blank = name, !hasName
+	switch c := p.peek(); {
+	case p.eos():
+		// 末尾の空の項目は、カンマの後ろにあるときだけ数える
+		return a, hasName || strings.HasSuffix(strings.TrimRight(string(p.src), " \t"), ",")
+	case c == ',':
+	case hasName && c == '=':
+		p.pos++
+		p.skipBlank()
+		a.named = true
+		p.scanValue(&a)
+	default:
+		p.pos++
+		a.name, a.blank = name+strings.Repeat(" ", blanks)+string(c)+p.scanToDelimiter(), false
+	}
+	return a, true
+}
+
+// scanValue は「=」の後ろの値を読み取ります。
+func (p *attrListParser) scanValue(a *attribute) {
+	switch c := p.peek(); {
+	case p.eos() || c == ',':
+	case c == '"' || c == '\'':
+		p.pos++
+		a.value = p.parseAttributeValue(c)
+		a.formatted = c == '\'' && !strings.HasPrefix(a.value, "'")
+	default:
+		a.value = p.scanToDelimiter()
+		a.ignored = a.value == "None"
+	}
+}
+
+// store は読み取った項目を、属性として保存します。
+func (p *attrListParser) store(a attribute, index int, posattrs []string) {
+	position := strconv.Itoa(index + 1)
+	switch {
+	case a.ignored:
+	case a.blank:
+		// 空の位置属性は、先に指定された値を取り消す
+		delete(p.attrs, position)
+	case !a.named:
+		if a.formatted && p.block != nil {
+			a.name = p.doc.ApplySubs(a.name, NormalSubs, p.block)
+		}
+		if index < len(posattrs) && posattrs[index] != "" {
+			p.attrs[posattrs[index]] = a.name
+		}
+		p.attrs[position] = a.name
+	case a.name == "options" || a.name == "opts":
+		if strings.Contains(a.value, ",") {
+			a.value = strings.ReplaceAll(a.value, " ", "")
+		}
+		for option := range strings.SplitSeq(a.value, ",") {
+			if option != "" {
+				p.attrs[option+"-option"] = ""
+			}
+		}
+	default:
+		if a.formatted && p.block != nil && a.name != "title" && a.name != "reftext" {
+			a.value = p.doc.ApplySubs(a.value, NormalSubs, p.block)
+		}
+		p.attrs[a.name] = a.value
+	}
+}
+
+// parseStyleAttribute は第 1 位置属性の省略記法 (style#id.role%option) を展開し、スタイルを返します。
+func parseStyleAttribute(attrs map[string]string, warn func(msg string)) string {
 	raw, ok := attrs["1"]
 	if !ok {
 		return ""
 	}
-	if strings.ContainsAny(raw, " ") || !strings.ContainsAny(raw, ".#%") {
+	if strings.Contains(raw, " ") || !strings.ContainsAny(raw, ".#%") {
 		attrs["style"] = raw
 		return raw
 	}
-	var style, id string
-	var roles, opts []string
-	hasID := false
-	kind := byte(0)
-	var accum strings.Builder
-	flush := func() {
-		v := accum.String()
-		accum.Reset()
-		switch kind {
-		case 0:
-			if v != "" {
-				style = v
-			}
-		case '.':
-			if v != "" {
-				roles = append(roles, v)
-			}
-		case '#':
-			if v != "" {
-				id, hasID = v, true
-			}
-		case '%':
-			if v != "" {
-				opts = append(opts, v)
-			}
-		}
+	style, rest := raw, ""
+	if i := strings.IndexAny(raw, ".#%"); i >= 0 {
+		style, rest = raw[:i], raw[i:]
 	}
-	for i := 0; i < len(raw); i++ {
-		c := raw[i]
-		if c == '.' || c == '#' || c == '%' {
-			flush()
-			kind = c
+	var roles []string
+	id := ""
+	for rest != "" {
+		kind := rest[0]
+		value := rest[1:]
+		if i := strings.IndexAny(value, ".#%"); i >= 0 {
+			value, rest = value[:i], value[i:]
 		} else {
-			accum.WriteByte(c)
+			rest = ""
+		}
+		name := map[byte]string{'.': "role", '#': "id", '%': "option"}[kind]
+		switch {
+		case value == "":
+			warn("invalid empty " + name + " detected in style attribute")
+		case kind == '.':
+			roles = append(roles, value)
+		case kind == '%':
+			attrs[value+"-option"] = ""
+		default:
+			if id != "" {
+				warn("multiple ids detected in style attribute")
+			}
+			id = value
 		}
 	}
-	flush()
 	if style != "" {
 		attrs["style"] = style
 	}
-	if hasID {
+	if id != "" {
 		attrs["id"] = id
 	}
 	if len(roles) > 0 {
 		if existing := attrs["role"]; existing != "" {
-			attrs["role"] = existing + " " + strings.Join(roles, " ")
-		} else {
-			attrs["role"] = strings.Join(roles, " ")
+			roles = append([]string{existing}, roles...)
 		}
-	}
-	for _, o := range opts {
-		attrs[o+"-option"] = ""
+		attrs["role"] = strings.Join(roles, " ")
 	}
 	return style
 }

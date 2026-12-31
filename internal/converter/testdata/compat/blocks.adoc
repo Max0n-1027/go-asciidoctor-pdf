@@ -1,0 +1,82 @@
+= Blocks
+:icons: font
+
+NOTE: A note with an icon.
+
+[WARNING]
+.Be careful
+====
+A warning with a list:
+
+* one
+* two
+====
+
+.Example title
+====
+Example content.
+
+.Nested sidebar
+****
+Sidebar content.
+****
+====
+
+.Quote
+[quote,Someone,A Book]
+____
+A quotation that has more than one line of text so that the wrapping of the block is visible in the output.
+
+Second paragraph.
+____
+
+[verse,A Poet]
+____
+Roses are red,
+  violets are blue.
+____
+
+.Literal
+....
+literal   text
+  indented
+....
+
+[source,go,linenums]
+----
+package main
+
+func main() {
+	fmt.Println("hello") // comment
+}
+----
+
+[%collapsible]
+.Details
+====
+Hidden content.
+====
+
+'''
+
+[.text-center]
+Centered text.
+
+[.text-right]
+Right text.
+
+[abstract]
+An abstract paragraph.
+
+--
+An open block.
+--
+
+[stem]
+++++
+x^2 + y^2
+++++
+
+<<<
+
+After the page break.

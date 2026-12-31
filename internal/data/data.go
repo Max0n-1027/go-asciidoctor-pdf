@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-//go:embed themes/*.yml fonts/* fonts/icons/*/*
+//go:embed themes/*.yml fonts/* fonts/afm/* fonts/icons/*/*
 var files embed.FS
 
 // FontsDirToken は組み込みフォントディレクトリを指す特別なパス接頭辞です。
@@ -43,7 +43,7 @@ func Font(name string) ([]byte, bool) {
 // IconFonts はアイコンセット名とフォントファイル名の対応です (prawn-icon 同梱のフォント)。
 var IconFonts = map[string]string{
 	"fas": "fa-solid.ttf", "far": "fa-regular.ttf", "fab": "fa-brands.ttf",
-	"fi": "foundation-icons.ttf", "pf": "paymentfont-webfont.ttf",
+	"fi": "foundation-icons.ttf", "mdi": "materialdesignicons-webfont.ttf", "pf": "paymentfont-webfont.ttf",
 }
 
 // IconFont はアイコンセットのフォントを返します。

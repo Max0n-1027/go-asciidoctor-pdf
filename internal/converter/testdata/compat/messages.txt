@@ -1,0 +1,63 @@
+log ERROR: messages.adoc: line 5: include file not found: {dir}/no-such-file.adoc
+log WARN: messages.adoc: line 11: section title out of sequence: expected level 1, got level 2
+log WARN: messages.adoc: line 14: list item index: expected 2, got 3
+log ERROR: messages.adoc: line 20: dropping cells from incomplete row detected end of table
+log WARN: messages.adoc: line 27: no callout found for <2>
+log WARN: messages.adoc: line 33: id assigned to block already in use: dup
+log WARN: messages.adoc: line 37: unterminated example block
+log WARN: image to embed not found or not readable: {dir}/missing/no-such-image.png
+log WARN: image to embed not found or not readable: {dir}/missing/gone.png
+log WARN: no-such-icon is not a valid icon name in the fa icon set
+page 1 595.28 841.89
+text 234.03 777.05 127.22 27 333333 NotoSerif-Bold "Messages"
+text 48.24 743.56 417.23 13 333333 NotoSerif "Unresolved directive in messages.adoc - include::no-such-file.adoc[]"
+text 48.24 714.87 0 10.5 333333 NotoSerif "[Missing image] | "
+text 138.67 714.87 91.86 10.5 333333 NotoSerif-Italic "no-such-image.png"
+text 48.24 687.09 0 10.5 333333 NotoSerif "An inline [gone] and [no such icon] and "
+text 248.08 687.09 52.25 10.5 428BCA NotoSerif "[nowhere]"
+text 300.32 687.09 2.63 10.5 333333 NotoSerif "."
+text 48.24 647.25 127.62 18 333333 NotoSerif-Bold "Skipped Level"
+text 52.68 619.23 7.49 10.5 333333 NotoSerif "1."
+text 66.24 619.23 18.45 10.5 333333 NotoSerif "one"
+text 52.68 597.45 7.49 10.5 333333 NotoSerif "2."
+text 66.24 597.45 26.53 10.5 333333 NotoSerif "three"
+fill 48.24 559.85 249.4 21.78 FFFFFF
+fill 297.64 559.85 249.4 21.78 FFFFFF
+fill 48.24 538.07 249.4 21.78 FFFFFF
+fill 297.64 538.07 249.4 21.78 FFFFFF
+stroke 48.24 581.63 249.4 0 DDDDDD 0.5
+stroke 48.24 559.85 249.4 0 DDDDDD 1.25
+stroke 48.24 559.23 0 22.66 DDDDDD 0.5
+stroke 297.64 559.23 0 22.66 DDDDDD 0.5
+text 51.24 566.67 7.9 10.5 333333 NotoSerif-Bold "A"
+stroke 297.64 581.63 249.4 0 DDDDDD 0.5
+stroke 297.64 559.85 249.4 0 DDDDDD 1.25
+stroke 297.64 559.23 0 22.66 DDDDDD 0.5
+stroke 547.04 559.23 0 22.66 DDDDDD 0.5
+text 300.64 566.67 7.05 10.5 333333 NotoSerif-Bold "B"
+stroke 48.24 559.85 249.4 0 DDDDDD 1.25
+stroke 48.24 538.07 249.4 0 DDDDDD 0.5
+stroke 48.24 537.82 0 22.65 DDDDDD 0.5
+stroke 297.64 537.82 0 22.65 DDDDDD 0.5
+text 51.24 544.89 5.87 10.5 333333 NotoSerif "1"
+stroke 297.64 559.85 249.4 0 DDDDDD 1.25
+stroke 297.64 538.07 249.4 0 DDDDDD 0.5
+stroke 297.64 537.82 0 22.65 DDDDDD 0.5
+stroke 547.04 537.82 0 22.65 DDDDDD 0.5
+text 300.64 544.89 5.87 10.5 333333 NotoSerif "2"
+fill 48.24 489.33 498.8 36.74 F5F5F5
+stroke 48.24 489.33 498.8 36.74 CCCCCC 0.75
+text 59.24 503.25 0 11 333333 mplus1mn-regular "unterminated "
+text 130.74 503.25 11 11 B12146 mplus1mn-regular "①"
+text 50.87 471.61 10.5 10.5 B12146 mplus1mn-regular "①"
+text 63.99 471.37 18.45 10.5 333333 NotoSerif "one"
+text 50.87 449.83 10.5 10.5 B12146 mplus1mn-regular "②"
+text 63.99 449.59 18.79 10.5 333333 NotoSerif "two"
+text 48.24 421.81 25.54 10.5 333333 NotoSerif "First."
+text 48.24 394.03 136.64 10.5 333333 NotoSerif "Second. {no-such-attribute}"
+text 48.24 366.25 28.71 10.5 428BCA NotoSerif "Other"
+fill 48.24 310.65 498.8 39.78 FFFFFF
+stroke 48.24 310.65 498.8 39.78 EEEEEE 0.75
+text 60.24 326.47 54.38 10.5 333333 NotoSerif "Not closed."
+stroke 48.24 30 498.8 0 DDDDDD 0.25
+text 541.01 14.26 5.03 9 333333 NotoSerif "1"

@@ -1,0 +1,35 @@
+extends: default
+page:
+  size: A5
+  margin: [15mm, 12mm, 20mm, 12mm]
+  columns: 2
+  column_gap: 6mm
+base:
+  font_size: 9
+  text_align: justify
+  line_height_length: 13
+heading:
+  font_color: #336699
+  h2_font_size: floor($base_font_size * 1.8)
+  h2_border_width: [0, 0, 0.5, 0]
+  h2_border_color: 999999
+caption:
+  align: center
+  background_color: EEEEEE
+quote:
+  border_left_width: 0
+  background_color: F5F5F5
+  padding: 6
+list:
+  marker_font_color: $heading_font_color
+header:
+  height: 12mm
+  font_size: 7
+  recto:
+    left:
+      content: '{document-title}'
+    right:
+      content: '{section-title}'
+  verso:
+    center:
+      content: 'page {page-number} of {page-count}'

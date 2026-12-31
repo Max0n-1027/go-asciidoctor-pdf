@@ -1,0 +1,38 @@
+= Messages
+:icons: font
+:imagesdir: missing
+
+include::no-such-file.adoc[]
+
+image::no-such-image.png[Missing image]
+
+An inline image:gone.png[] and icon:no-such-icon[] and <<nowhere>>.
+
+=== Skipped Level
+
+1. one
+3. three
+
+|===
+|A |B
+
+|1 |2
+|3
+|===
+
+----
+unterminated <1>
+----
+<1> one
+<2> two
+
+[[dup]]
+First.
+
+[[dup]]
+Second. {no-such-attribute}
+
+xref:other.adoc#frag[Other]
+
+====
+Not closed.

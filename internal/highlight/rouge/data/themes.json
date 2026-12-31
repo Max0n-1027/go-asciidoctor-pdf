@@ -1,0 +1,3207 @@
+{
+  "asciidoctor_pdf_default": {
+    "Comment": {
+      "fg": "888888"
+    },
+    "Comment.Preproc": {
+      "fg": "cc0000",
+      "bold": true
+    },
+    "Comment.PreprocFile": {
+      "fg": "cc0000",
+      "bold": true
+    },
+    "Comment.Special": {
+      "fg": "cc0000",
+      "bold": true
+    },
+    "Error": {
+      "fg": "a61717",
+      "bg": "e3d2d2"
+    },
+    "Generic.Error": {
+      "fg": "aa0000"
+    },
+    "Generic.Heading": {
+      "fg": "333333"
+    },
+    "Generic.Subheading": {
+      "fg": "666666"
+    },
+    "Generic.Deleted": {
+      "fg": "000000",
+      "bg": "ffdddd"
+    },
+    "Generic.Inserted": {
+      "fg": "000000",
+      "bg": "ddffdd"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Lineno": {
+      "fg": "888888"
+    },
+    "Generic.Output": {
+      "fg": "888888"
+    },
+    "Generic.Prompt": {
+      "fg": "555555"
+    },
+    "Generic.Traceback": {
+      "fg": "aa0000"
+    },
+    "Keyword": {
+      "fg": "008800",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "008800"
+    },
+    "Keyword.Type": {
+      "fg": "888888",
+      "bold": true
+    },
+    "Literal.Number": {
+      "fg": "0000dd",
+      "bold": true
+    },
+    "Literal.String": {
+      "fg": "dd2200"
+    },
+    "Literal.String.Escape": {
+      "fg": "0044dd"
+    },
+    "Literal.String.Interpol": {
+      "fg": "3333bb"
+    },
+    "Literal.String.Other": {
+      "fg": "22bb22"
+    },
+    "Literal.String.Regex": {
+      "fg": "008800"
+    },
+    "Literal.String.Symbol": {
+      "fg": "aa6600"
+    },
+    "Name.Attribute": {
+      "fg": "336699"
+    },
+    "Name.Builtin": {
+      "fg": "003388"
+    },
+    "Name.Class": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "003366",
+      "bold": true
+    },
+    "Name.Decorator": {
+      "fg": "555555"
+    },
+    "Name.Exception": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Function": {
+      "fg": "0066bb",
+      "bold": true
+    },
+    "Name.Label": {
+      "fg": "336699"
+    },
+    "Name.Namespace": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Property": {
+      "fg": "336699",
+      "bold": true
+    },
+    "Name.Tag": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Variable": {
+      "fg": "336699"
+    },
+    "Name.Variable.Global": {
+      "fg": "dd7700"
+    },
+    "Name.Variable.Instance": {
+      "fg": "3333bb"
+    },
+    "Operator.Word": {
+      "fg": "008800"
+    },
+    "Text": {
+    }
+  },
+  "base16": {
+    "Text": {
+      "fg": "383838"
+    },
+    "Error": {
+      "fg": "181818",
+      "bg": "ab4642"
+    },
+    "Comment": {
+      "fg": "585858"
+    },
+    "Comment.Preproc": {
+      "fg": "f7ca88"
+    },
+    "Name.Tag": {
+      "fg": "f7ca88"
+    },
+    "Operator": {
+      "fg": "d8d8d8"
+    },
+    "Punctuation": {
+      "fg": "d8d8d8"
+    },
+    "Generic.Inserted": {
+      "fg": "a1b56c"
+    },
+    "Generic.Deleted": {
+      "fg": "ab4642"
+    },
+    "Generic.Heading": {
+      "fg": "7cafc2",
+      "bg": "181818",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "ba8baf"
+    },
+    "Keyword.Constant": {
+      "fg": "dc9656"
+    },
+    "Keyword.Type": {
+      "fg": "dc9656"
+    },
+    "Keyword.Declaration": {
+      "fg": "dc9656"
+    },
+    "Literal.String": {
+      "fg": "a1b56c"
+    },
+    "Literal.String.Affix": {
+      "fg": "ba8baf"
+    },
+    "Literal.String.Regex": {
+      "fg": "86c1b9"
+    },
+    "Literal.String.Interpol": {
+      "fg": "a16946"
+    },
+    "Literal.String.Escape": {
+      "fg": "a16946"
+    },
+    "Name.Namespace": {
+      "fg": "f7ca88"
+    },
+    "Name.Class": {
+      "fg": "f7ca88"
+    },
+    "Name.Constant": {
+      "fg": "f7ca88"
+    },
+    "Name.Attribute": {
+      "fg": "7cafc2"
+    },
+    "Literal.Number": {
+      "fg": "a1b56c"
+    },
+    "Literal.String.Symbol": {
+      "fg": "a1b56c"
+    }
+  },
+  "base16.dark": {
+    "Text": {
+      "fg": "d8d8d8",
+      "bg": "181818"
+    },
+    "Error": {
+      "fg": "181818",
+      "bg": "ab4642"
+    },
+    "Comment": {
+      "fg": "585858"
+    },
+    "Comment.Preproc": {
+      "fg": "f7ca88"
+    },
+    "Name.Tag": {
+      "fg": "f7ca88"
+    },
+    "Operator": {
+      "fg": "d8d8d8"
+    },
+    "Punctuation": {
+      "fg": "d8d8d8"
+    },
+    "Generic.Inserted": {
+      "fg": "a1b56c"
+    },
+    "Generic.Deleted": {
+      "fg": "ab4642"
+    },
+    "Generic.Heading": {
+      "fg": "7cafc2",
+      "bg": "181818",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "ba8baf"
+    },
+    "Keyword.Constant": {
+      "fg": "dc9656"
+    },
+    "Keyword.Type": {
+      "fg": "dc9656"
+    },
+    "Keyword.Declaration": {
+      "fg": "dc9656"
+    },
+    "Literal.String": {
+      "fg": "a1b56c"
+    },
+    "Literal.String.Affix": {
+      "fg": "ba8baf"
+    },
+    "Literal.String.Regex": {
+      "fg": "86c1b9"
+    },
+    "Literal.String.Interpol": {
+      "fg": "a16946"
+    },
+    "Literal.String.Escape": {
+      "fg": "a16946"
+    },
+    "Name.Namespace": {
+      "fg": "f7ca88"
+    },
+    "Name.Class": {
+      "fg": "f7ca88"
+    },
+    "Name.Constant": {
+      "fg": "f7ca88"
+    },
+    "Name.Attribute": {
+      "fg": "7cafc2"
+    },
+    "Literal.Number": {
+      "fg": "a1b56c"
+    },
+    "Literal.String.Symbol": {
+      "fg": "a1b56c"
+    }
+  },
+  "base16.light": {
+    "Text": {
+      "fg": "383838"
+    },
+    "Error": {
+      "fg": "181818",
+      "bg": "ab4642"
+    },
+    "Comment": {
+      "fg": "585858"
+    },
+    "Comment.Preproc": {
+      "fg": "f7ca88"
+    },
+    "Name.Tag": {
+      "fg": "f7ca88"
+    },
+    "Operator": {
+      "fg": "d8d8d8"
+    },
+    "Punctuation": {
+      "fg": "d8d8d8"
+    },
+    "Generic.Inserted": {
+      "fg": "a1b56c"
+    },
+    "Generic.Deleted": {
+      "fg": "ab4642"
+    },
+    "Generic.Heading": {
+      "fg": "7cafc2",
+      "bg": "181818",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "ba8baf"
+    },
+    "Keyword.Constant": {
+      "fg": "dc9656"
+    },
+    "Keyword.Type": {
+      "fg": "dc9656"
+    },
+    "Keyword.Declaration": {
+      "fg": "dc9656"
+    },
+    "Literal.String": {
+      "fg": "a1b56c"
+    },
+    "Literal.String.Affix": {
+      "fg": "ba8baf"
+    },
+    "Literal.String.Regex": {
+      "fg": "86c1b9"
+    },
+    "Literal.String.Interpol": {
+      "fg": "a16946"
+    },
+    "Literal.String.Escape": {
+      "fg": "a16946"
+    },
+    "Name.Namespace": {
+      "fg": "f7ca88"
+    },
+    "Name.Class": {
+      "fg": "f7ca88"
+    },
+    "Name.Constant": {
+      "fg": "f7ca88"
+    },
+    "Name.Attribute": {
+      "fg": "7cafc2"
+    },
+    "Literal.Number": {
+      "fg": "a1b56c"
+    },
+    "Literal.String.Symbol": {
+      "fg": "a1b56c"
+    }
+  },
+  "base16.monokai": {
+    "Text": {
+      "fg": "f8f8f2",
+      "bg": "272822"
+    },
+    "Error": {
+      "fg": "272822",
+      "bg": "f92672"
+    },
+    "Comment": {
+      "fg": "75715e"
+    },
+    "Comment.Preproc": {
+      "fg": "f4bf75"
+    },
+    "Name.Tag": {
+      "fg": "f4bf75"
+    },
+    "Operator": {
+      "fg": "f8f8f2"
+    },
+    "Punctuation": {
+      "fg": "f8f8f2"
+    },
+    "Generic.Inserted": {
+      "fg": "a6e22e"
+    },
+    "Generic.Deleted": {
+      "fg": "f92672"
+    },
+    "Generic.Heading": {
+      "fg": "66d9ef",
+      "bg": "272822",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "ae81ff"
+    },
+    "Keyword.Constant": {
+      "fg": "fd971f"
+    },
+    "Keyword.Type": {
+      "fg": "fd971f"
+    },
+    "Keyword.Declaration": {
+      "fg": "fd971f"
+    },
+    "Literal.String": {
+      "fg": "a6e22e"
+    },
+    "Literal.String.Affix": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Regex": {
+      "fg": "a1efe4"
+    },
+    "Literal.String.Interpol": {
+      "fg": "cc6633"
+    },
+    "Literal.String.Escape": {
+      "fg": "cc6633"
+    },
+    "Name.Namespace": {
+      "fg": "f4bf75"
+    },
+    "Name.Class": {
+      "fg": "f4bf75"
+    },
+    "Name.Constant": {
+      "fg": "f4bf75"
+    },
+    "Name.Attribute": {
+      "fg": "66d9ef"
+    },
+    "Literal.Number": {
+      "fg": "a6e22e"
+    },
+    "Literal.String.Symbol": {
+      "fg": "a6e22e"
+    }
+  },
+  "base16.monokai.dark": {
+    "Text": {
+      "fg": "f8f8f2",
+      "bg": "272822"
+    },
+    "Error": {
+      "fg": "272822",
+      "bg": "f92672"
+    },
+    "Comment": {
+      "fg": "75715e"
+    },
+    "Comment.Preproc": {
+      "fg": "f4bf75"
+    },
+    "Name.Tag": {
+      "fg": "f4bf75"
+    },
+    "Operator": {
+      "fg": "f8f8f2"
+    },
+    "Punctuation": {
+      "fg": "f8f8f2"
+    },
+    "Generic.Inserted": {
+      "fg": "a6e22e"
+    },
+    "Generic.Deleted": {
+      "fg": "f92672"
+    },
+    "Generic.Heading": {
+      "fg": "66d9ef",
+      "bg": "272822",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "ae81ff"
+    },
+    "Keyword.Constant": {
+      "fg": "fd971f"
+    },
+    "Keyword.Type": {
+      "fg": "fd971f"
+    },
+    "Keyword.Declaration": {
+      "fg": "fd971f"
+    },
+    "Literal.String": {
+      "fg": "a6e22e"
+    },
+    "Literal.String.Affix": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Regex": {
+      "fg": "a1efe4"
+    },
+    "Literal.String.Interpol": {
+      "fg": "cc6633"
+    },
+    "Literal.String.Escape": {
+      "fg": "cc6633"
+    },
+    "Name.Namespace": {
+      "fg": "f4bf75"
+    },
+    "Name.Class": {
+      "fg": "f4bf75"
+    },
+    "Name.Constant": {
+      "fg": "f4bf75"
+    },
+    "Name.Attribute": {
+      "fg": "66d9ef"
+    },
+    "Literal.Number": {
+      "fg": "a6e22e"
+    },
+    "Literal.String.Symbol": {
+      "fg": "a6e22e"
+    }
+  },
+  "base16.monokai.light": {
+    "Text": {
+      "fg": "49483e"
+    },
+    "Error": {
+      "fg": "272822",
+      "bg": "f92672"
+    },
+    "Comment": {
+      "fg": "75715e"
+    },
+    "Comment.Preproc": {
+      "fg": "f4bf75"
+    },
+    "Name.Tag": {
+      "fg": "f4bf75"
+    },
+    "Operator": {
+      "fg": "f8f8f2"
+    },
+    "Punctuation": {
+      "fg": "f8f8f2"
+    },
+    "Generic.Inserted": {
+      "fg": "a6e22e"
+    },
+    "Generic.Deleted": {
+      "fg": "f92672"
+    },
+    "Generic.Heading": {
+      "fg": "66d9ef",
+      "bg": "272822",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "ae81ff"
+    },
+    "Keyword.Constant": {
+      "fg": "fd971f"
+    },
+    "Keyword.Type": {
+      "fg": "fd971f"
+    },
+    "Keyword.Declaration": {
+      "fg": "fd971f"
+    },
+    "Literal.String": {
+      "fg": "a6e22e"
+    },
+    "Literal.String.Affix": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Regex": {
+      "fg": "a1efe4"
+    },
+    "Literal.String.Interpol": {
+      "fg": "cc6633"
+    },
+    "Literal.String.Escape": {
+      "fg": "cc6633"
+    },
+    "Name.Namespace": {
+      "fg": "f4bf75"
+    },
+    "Name.Class": {
+      "fg": "f4bf75"
+    },
+    "Name.Constant": {
+      "fg": "f4bf75"
+    },
+    "Name.Attribute": {
+      "fg": "66d9ef"
+    },
+    "Literal.Number": {
+      "fg": "a6e22e"
+    },
+    "Literal.String.Symbol": {
+      "fg": "a6e22e"
+    }
+  },
+  "base16.solarized": {
+    "Text": {
+      "fg": "586e75"
+    },
+    "Error": {
+      "fg": "002b36",
+      "bg": "dc322f"
+    },
+    "Comment": {
+      "fg": "657b83"
+    },
+    "Comment.Preproc": {
+      "fg": "b58900"
+    },
+    "Name.Tag": {
+      "fg": "b58900"
+    },
+    "Operator": {
+      "fg": "93a1a1"
+    },
+    "Punctuation": {
+      "fg": "93a1a1"
+    },
+    "Generic.Inserted": {
+      "fg": "859900"
+    },
+    "Generic.Deleted": {
+      "fg": "dc322f"
+    },
+    "Generic.Heading": {
+      "fg": "268bd2",
+      "bg": "002b36",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "6c71c4"
+    },
+    "Keyword.Constant": {
+      "fg": "cb4b16"
+    },
+    "Keyword.Type": {
+      "fg": "cb4b16"
+    },
+    "Keyword.Declaration": {
+      "fg": "cb4b16"
+    },
+    "Literal.String": {
+      "fg": "859900"
+    },
+    "Literal.String.Affix": {
+      "fg": "6c71c4"
+    },
+    "Literal.String.Regex": {
+      "fg": "2aa198"
+    },
+    "Literal.String.Interpol": {
+      "fg": "d33682"
+    },
+    "Literal.String.Escape": {
+      "fg": "d33682"
+    },
+    "Name.Namespace": {
+      "fg": "b58900"
+    },
+    "Name.Class": {
+      "fg": "b58900"
+    },
+    "Name.Constant": {
+      "fg": "b58900"
+    },
+    "Name.Attribute": {
+      "fg": "268bd2"
+    },
+    "Literal.Number": {
+      "fg": "859900"
+    },
+    "Literal.String.Symbol": {
+      "fg": "859900"
+    }
+  },
+  "base16.solarized.dark": {
+    "Text": {
+      "fg": "93a1a1",
+      "bg": "002b36"
+    },
+    "Error": {
+      "fg": "002b36",
+      "bg": "dc322f"
+    },
+    "Comment": {
+      "fg": "657b83"
+    },
+    "Comment.Preproc": {
+      "fg": "b58900"
+    },
+    "Name.Tag": {
+      "fg": "b58900"
+    },
+    "Operator": {
+      "fg": "93a1a1"
+    },
+    "Punctuation": {
+      "fg": "93a1a1"
+    },
+    "Generic.Inserted": {
+      "fg": "859900"
+    },
+    "Generic.Deleted": {
+      "fg": "dc322f"
+    },
+    "Generic.Heading": {
+      "fg": "268bd2",
+      "bg": "002b36",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "6c71c4"
+    },
+    "Keyword.Constant": {
+      "fg": "cb4b16"
+    },
+    "Keyword.Type": {
+      "fg": "cb4b16"
+    },
+    "Keyword.Declaration": {
+      "fg": "cb4b16"
+    },
+    "Literal.String": {
+      "fg": "859900"
+    },
+    "Literal.String.Affix": {
+      "fg": "6c71c4"
+    },
+    "Literal.String.Regex": {
+      "fg": "2aa198"
+    },
+    "Literal.String.Interpol": {
+      "fg": "d33682"
+    },
+    "Literal.String.Escape": {
+      "fg": "d33682"
+    },
+    "Name.Namespace": {
+      "fg": "b58900"
+    },
+    "Name.Class": {
+      "fg": "b58900"
+    },
+    "Name.Constant": {
+      "fg": "b58900"
+    },
+    "Name.Attribute": {
+      "fg": "268bd2"
+    },
+    "Literal.Number": {
+      "fg": "859900"
+    },
+    "Literal.String.Symbol": {
+      "fg": "859900"
+    }
+  },
+  "base16.solarized.light": {
+    "Text": {
+      "fg": "586e75"
+    },
+    "Error": {
+      "fg": "002b36",
+      "bg": "dc322f"
+    },
+    "Comment": {
+      "fg": "657b83"
+    },
+    "Comment.Preproc": {
+      "fg": "b58900"
+    },
+    "Name.Tag": {
+      "fg": "b58900"
+    },
+    "Operator": {
+      "fg": "93a1a1"
+    },
+    "Punctuation": {
+      "fg": "93a1a1"
+    },
+    "Generic.Inserted": {
+      "fg": "859900"
+    },
+    "Generic.Deleted": {
+      "fg": "dc322f"
+    },
+    "Generic.Heading": {
+      "fg": "268bd2",
+      "bg": "002b36",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "6c71c4"
+    },
+    "Keyword.Constant": {
+      "fg": "cb4b16"
+    },
+    "Keyword.Type": {
+      "fg": "cb4b16"
+    },
+    "Keyword.Declaration": {
+      "fg": "cb4b16"
+    },
+    "Literal.String": {
+      "fg": "859900"
+    },
+    "Literal.String.Affix": {
+      "fg": "6c71c4"
+    },
+    "Literal.String.Regex": {
+      "fg": "2aa198"
+    },
+    "Literal.String.Interpol": {
+      "fg": "d33682"
+    },
+    "Literal.String.Escape": {
+      "fg": "d33682"
+    },
+    "Name.Namespace": {
+      "fg": "b58900"
+    },
+    "Name.Class": {
+      "fg": "b58900"
+    },
+    "Name.Constant": {
+      "fg": "b58900"
+    },
+    "Name.Attribute": {
+      "fg": "268bd2"
+    },
+    "Literal.Number": {
+      "fg": "859900"
+    },
+    "Literal.String.Symbol": {
+      "fg": "859900"
+    }
+  },
+  "bw": {
+    "Text": {
+      "fg": "000000",
+      "bg": "ffffff"
+    },
+    "Comment": {
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "italic": false
+    },
+    "Keyword": {
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "bold": false
+    },
+    "Keyword.Type": {
+      "bold": false
+    },
+    "Operator": {
+      "bold": true
+    },
+    "Name.Class": {
+      "bold": true
+    },
+    "Name.Namespace": {
+      "bold": true
+    },
+    "Name.Exception": {
+      "bold": true
+    },
+    "Name.Entity": {
+      "bold": true
+    },
+    "Name.Tag": {
+      "bold": true
+    },
+    "Literal.String": {
+      "italic": true
+    },
+    "Literal.String.Affix": {
+      "bold": true
+    },
+    "Literal.String.Interpol": {
+      "bold": true
+    },
+    "Literal.String.Escape": {
+      "bold": true
+    },
+    "Generic.Heading": {
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Prompt": {
+      "bold": true
+    },
+    "Error": {
+      "fg": "FF0000"
+    }
+  },
+  "colorful": {
+    "Text": {
+      "fg": "bbbbbb",
+      "bg": "000"
+    },
+    "Comment": {
+      "fg": "888"
+    },
+    "Comment.Preproc": {
+      "fg": "579"
+    },
+    "Comment.Special": {
+      "fg": "cc0000",
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "080",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "038"
+    },
+    "Keyword.Type": {
+      "fg": "339"
+    },
+    "Operator": {
+      "fg": "333"
+    },
+    "Operator.Word": {
+      "fg": "000",
+      "bold": true
+    },
+    "Name.Builtin": {
+      "fg": "007020"
+    },
+    "Name.Function": {
+      "fg": "06B",
+      "bold": true
+    },
+    "Name.Class": {
+      "fg": "B06",
+      "bold": true
+    },
+    "Name.Namespace": {
+      "fg": "0e84b5",
+      "bold": true
+    },
+    "Name.Exception": {
+      "fg": "F00",
+      "bold": true
+    },
+    "Name.Variable": {
+      "fg": "963"
+    },
+    "Name.Variable.Instance": {
+      "fg": "33B"
+    },
+    "Name.Variable.Class": {
+      "fg": "369"
+    },
+    "Name.Variable.Global": {
+      "fg": "d70",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "036",
+      "bold": true
+    },
+    "Name.Label": {
+      "fg": "970",
+      "bold": true
+    },
+    "Name.Entity": {
+      "fg": "800",
+      "bold": true
+    },
+    "Name.Attribute": {
+      "fg": "00C"
+    },
+    "Name.Tag": {
+      "fg": "070"
+    },
+    "Name.Decorator": {
+      "fg": "555",
+      "bold": true
+    },
+    "Literal.String": {
+      "bg": "fff0f0"
+    },
+    "Literal.String.Affix": {
+      "fg": "080",
+      "bold": true
+    },
+    "Literal.String.Char": {
+      "fg": "04D"
+    },
+    "Literal.String.Doc": {
+      "fg": "D42"
+    },
+    "Literal.String.Interpol": {
+      "bg": "eee"
+    },
+    "Literal.String.Escape": {
+      "fg": "666",
+      "bold": true
+    },
+    "Literal.String.Regex": {
+      "fg": "000",
+      "bg": "fff0ff"
+    },
+    "Literal.String.Symbol": {
+      "fg": "A60"
+    },
+    "Literal.String.Other": {
+      "fg": "D20"
+    },
+    "Literal.Number": {
+      "fg": "60E",
+      "bold": true
+    },
+    "Literal.Number.Integer": {
+      "fg": "00D",
+      "bold": true
+    },
+    "Literal.Number.Float": {
+      "fg": "60E",
+      "bold": true
+    },
+    "Literal.Number.Hex": {
+      "fg": "058",
+      "bold": true
+    },
+    "Literal.Number.Oct": {
+      "fg": "40E",
+      "bold": true
+    },
+    "Generic.Heading": {
+      "fg": "000080",
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "800080",
+      "bold": true
+    },
+    "Generic.Deleted": {
+      "fg": "A00000"
+    },
+    "Generic.Inserted": {
+      "fg": "00A000"
+    },
+    "Generic.Error": {
+      "fg": "FF0000"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Prompt": {
+      "fg": "c65d09",
+      "bold": true
+    },
+    "Generic.Output": {
+      "fg": "888"
+    },
+    "Generic.Traceback": {
+      "fg": "04D"
+    },
+    "Error": {
+      "fg": "F00",
+      "bg": "FAA"
+    }
+  },
+  "github": {
+    "Text": {
+      "fg": "24292f",
+      "bg": "f6f8fa"
+    },
+    "Keyword": {
+      "fg": "cf222e"
+    },
+    "Generic.Error": {
+      "fg": "f6f8fa"
+    },
+    "Generic.Deleted": {
+      "fg": "82071e",
+      "bg": "ffebe9"
+    },
+    "Name.Builtin": {
+      "fg": "953800"
+    },
+    "Name.Class": {
+      "fg": "953800"
+    },
+    "Name.Constant": {
+      "fg": "953800"
+    },
+    "Name.Namespace": {
+      "fg": "953800"
+    },
+    "Literal.String.Regex": {
+      "fg": "116329"
+    },
+    "Name.Attribute": {
+      "fg": "116329"
+    },
+    "Name.Tag": {
+      "fg": "116329"
+    },
+    "Generic.Inserted": {
+      "fg": "116329",
+      "bg": "dafbe1"
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Keyword.Constant": {
+      "fg": "0550ae"
+    },
+    "Literal": {
+      "fg": "0550ae"
+    },
+    "Literal.String.Backtick": {
+      "fg": "0550ae"
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "0550ae"
+    },
+    "Name.Exception": {
+      "fg": "0550ae"
+    },
+    "Name.Label": {
+      "fg": "0550ae"
+    },
+    "Name.Property": {
+      "fg": "0550ae"
+    },
+    "Name.Variable": {
+      "fg": "0550ae"
+    },
+    "Operator": {
+      "fg": "0550ae"
+    },
+    "Generic.Heading": {
+      "fg": "0550ae",
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "0550ae",
+      "bold": true
+    },
+    "Literal.String": {
+      "fg": "0a3069"
+    },
+    "Name.Decorator": {
+      "fg": "8250df"
+    },
+    "Name.Function": {
+      "fg": "8250df"
+    },
+    "Error": {
+      "fg": "f6f8fa",
+      "bg": "82071e"
+    },
+    "Comment": {
+      "fg": "6e7781"
+    },
+    "Generic.Lineno": {
+      "fg": "6e7781"
+    },
+    "Generic.Traceback": {
+      "fg": "6e7781"
+    },
+    "Name.Entity": {
+      "fg": "24292f"
+    },
+    "Literal.String.Interpol": {
+      "fg": "24292f"
+    },
+    "Generic.Emph": {
+      "fg": "24292f",
+      "italic": true
+    },
+    "Generic.Strong": {
+      "fg": "24292f",
+      "bold": true
+    }
+  },
+  "github.dark": {
+    "Text": {
+      "fg": "c9d1d9",
+      "bg": "161b22"
+    },
+    "Keyword": {
+      "fg": "ff7b72"
+    },
+    "Generic.Error": {
+      "fg": "f0f6fc"
+    },
+    "Generic.Deleted": {
+      "fg": "ffdcd7",
+      "bg": "67060c"
+    },
+    "Name.Builtin": {
+      "fg": "ffa657"
+    },
+    "Name.Class": {
+      "fg": "ffa657"
+    },
+    "Name.Constant": {
+      "fg": "ffa657"
+    },
+    "Name.Namespace": {
+      "fg": "ffa657"
+    },
+    "Literal.String.Regex": {
+      "fg": "7ee787"
+    },
+    "Name.Attribute": {
+      "fg": "7ee787"
+    },
+    "Name.Tag": {
+      "fg": "7ee787"
+    },
+    "Generic.Inserted": {
+      "fg": "aff5b4",
+      "bg": "033a16"
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Keyword.Constant": {
+      "fg": "79c0ff"
+    },
+    "Literal": {
+      "fg": "79c0ff"
+    },
+    "Literal.String.Backtick": {
+      "fg": "79c0ff"
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "79c0ff"
+    },
+    "Name.Exception": {
+      "fg": "79c0ff"
+    },
+    "Name.Label": {
+      "fg": "79c0ff"
+    },
+    "Name.Property": {
+      "fg": "79c0ff"
+    },
+    "Name.Variable": {
+      "fg": "79c0ff"
+    },
+    "Operator": {
+      "fg": "79c0ff"
+    },
+    "Generic.Heading": {
+      "fg": "1f6feb",
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "1f6feb",
+      "bold": true
+    },
+    "Literal.String": {
+      "fg": "a5d6ff"
+    },
+    "Name.Decorator": {
+      "fg": "d2a8ff"
+    },
+    "Name.Function": {
+      "fg": "d2a8ff"
+    },
+    "Error": {
+      "fg": "f0f6fc",
+      "bg": "8e1519"
+    },
+    "Comment": {
+      "fg": "8b949e"
+    },
+    "Generic.Lineno": {
+      "fg": "8b949e"
+    },
+    "Generic.Traceback": {
+      "fg": "8b949e"
+    },
+    "Name.Entity": {
+      "fg": "c9d1d9"
+    },
+    "Literal.String.Interpol": {
+      "fg": "c9d1d9"
+    },
+    "Generic.Emph": {
+      "fg": "c9d1d9",
+      "italic": true
+    },
+    "Generic.Strong": {
+      "fg": "c9d1d9",
+      "bold": true
+    }
+  },
+  "github.light": {
+    "Text": {
+      "fg": "24292f",
+      "bg": "f6f8fa"
+    },
+    "Keyword": {
+      "fg": "cf222e"
+    },
+    "Generic.Error": {
+      "fg": "f6f8fa"
+    },
+    "Generic.Deleted": {
+      "fg": "82071e",
+      "bg": "ffebe9"
+    },
+    "Name.Builtin": {
+      "fg": "953800"
+    },
+    "Name.Class": {
+      "fg": "953800"
+    },
+    "Name.Constant": {
+      "fg": "953800"
+    },
+    "Name.Namespace": {
+      "fg": "953800"
+    },
+    "Literal.String.Regex": {
+      "fg": "116329"
+    },
+    "Name.Attribute": {
+      "fg": "116329"
+    },
+    "Name.Tag": {
+      "fg": "116329"
+    },
+    "Generic.Inserted": {
+      "fg": "116329",
+      "bg": "dafbe1"
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Keyword.Constant": {
+      "fg": "0550ae"
+    },
+    "Literal": {
+      "fg": "0550ae"
+    },
+    "Literal.String.Backtick": {
+      "fg": "0550ae"
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "0550ae"
+    },
+    "Name.Exception": {
+      "fg": "0550ae"
+    },
+    "Name.Label": {
+      "fg": "0550ae"
+    },
+    "Name.Property": {
+      "fg": "0550ae"
+    },
+    "Name.Variable": {
+      "fg": "0550ae"
+    },
+    "Operator": {
+      "fg": "0550ae"
+    },
+    "Generic.Heading": {
+      "fg": "0550ae",
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "0550ae",
+      "bold": true
+    },
+    "Literal.String": {
+      "fg": "0a3069"
+    },
+    "Name.Decorator": {
+      "fg": "8250df"
+    },
+    "Name.Function": {
+      "fg": "8250df"
+    },
+    "Error": {
+      "fg": "f6f8fa",
+      "bg": "82071e"
+    },
+    "Comment": {
+      "fg": "6e7781"
+    },
+    "Generic.Lineno": {
+      "fg": "6e7781"
+    },
+    "Generic.Traceback": {
+      "fg": "6e7781"
+    },
+    "Name.Entity": {
+      "fg": "24292f"
+    },
+    "Literal.String.Interpol": {
+      "fg": "24292f"
+    },
+    "Generic.Emph": {
+      "fg": "24292f",
+      "italic": true
+    },
+    "Generic.Strong": {
+      "fg": "24292f",
+      "bold": true
+    }
+  },
+  "gruvbox": {
+    "Text": {
+      "fg": "fbf1c7",
+      "bg": "282828"
+    },
+    "Error": {
+      "fg": "fb4934",
+      "bg": "282828",
+      "bold": true
+    },
+    "Comment": {
+      "fg": "928374",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "8ec07c"
+    },
+    "Name.Tag": {
+      "fg": "fb4934"
+    },
+    "Operator": {
+      "fg": "fbf1c7"
+    },
+    "Punctuation": {
+      "fg": "fbf1c7"
+    },
+    "Generic.Inserted": {
+      "fg": "b8bb26",
+      "bg": "282828"
+    },
+    "Generic.Deleted": {
+      "fg": "fb4934",
+      "bg": "282828"
+    },
+    "Generic.Heading": {
+      "fg": "b8bb26",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "fb4934"
+    },
+    "Keyword.Constant": {
+      "fg": "d3869b"
+    },
+    "Keyword.Type": {
+      "fg": "fabd2f"
+    },
+    "Keyword.Declaration": {
+      "fg": "fe8019"
+    },
+    "Literal.String": {
+      "fg": "b8bb26",
+      "italic": true
+    },
+    "Literal.String.Interpol": {
+      "fg": "b8bb26",
+      "italic": true
+    },
+    "Literal.String.Regex": {
+      "fg": "b8bb26",
+      "italic": true
+    },
+    "Literal.String.Affix": {
+      "fg": "fb4934"
+    },
+    "Literal.String.Escape": {
+      "fg": "fe8019"
+    },
+    "Name.Namespace": {
+      "fg": "8ec07c"
+    },
+    "Name.Class": {
+      "fg": "8ec07c"
+    },
+    "Name.Constant": {
+      "fg": "d3869b"
+    },
+    "Name.Attribute": {
+      "fg": "b8bb26"
+    },
+    "Literal.Number": {
+      "fg": "d3869b"
+    },
+    "Literal.String.Symbol": {
+      "fg": "83a598"
+    }
+  },
+  "gruvbox.dark": {
+    "Text": {
+      "fg": "fbf1c7",
+      "bg": "282828"
+    },
+    "Error": {
+      "fg": "fb4934",
+      "bg": "282828",
+      "bold": true
+    },
+    "Comment": {
+      "fg": "928374",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "8ec07c"
+    },
+    "Name.Tag": {
+      "fg": "fb4934"
+    },
+    "Operator": {
+      "fg": "fbf1c7"
+    },
+    "Punctuation": {
+      "fg": "fbf1c7"
+    },
+    "Generic.Inserted": {
+      "fg": "b8bb26",
+      "bg": "282828"
+    },
+    "Generic.Deleted": {
+      "fg": "fb4934",
+      "bg": "282828"
+    },
+    "Generic.Heading": {
+      "fg": "b8bb26",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "fb4934"
+    },
+    "Keyword.Constant": {
+      "fg": "d3869b"
+    },
+    "Keyword.Type": {
+      "fg": "fabd2f"
+    },
+    "Keyword.Declaration": {
+      "fg": "fe8019"
+    },
+    "Literal.String": {
+      "fg": "b8bb26",
+      "italic": true
+    },
+    "Literal.String.Interpol": {
+      "fg": "b8bb26",
+      "italic": true
+    },
+    "Literal.String.Regex": {
+      "fg": "b8bb26",
+      "italic": true
+    },
+    "Literal.String.Affix": {
+      "fg": "fb4934"
+    },
+    "Literal.String.Escape": {
+      "fg": "fe8019"
+    },
+    "Name.Namespace": {
+      "fg": "8ec07c"
+    },
+    "Name.Class": {
+      "fg": "8ec07c"
+    },
+    "Name.Constant": {
+      "fg": "d3869b"
+    },
+    "Name.Attribute": {
+      "fg": "b8bb26"
+    },
+    "Literal.Number": {
+      "fg": "d3869b"
+    },
+    "Literal.String.Symbol": {
+      "fg": "83a598"
+    }
+  },
+  "gruvbox.light": {
+    "Text": {
+      "fg": "282828",
+      "bg": "fbf1c7"
+    },
+    "Error": {
+      "fg": "9d0006",
+      "bg": "fbf1c7",
+      "bold": true
+    },
+    "Comment": {
+      "fg": "928374",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "427b58"
+    },
+    "Name.Tag": {
+      "fg": "9d0006"
+    },
+    "Operator": {
+      "fg": "282828"
+    },
+    "Punctuation": {
+      "fg": "282828"
+    },
+    "Generic.Inserted": {
+      "fg": "79740e",
+      "bg": "fbf1c7"
+    },
+    "Generic.Deleted": {
+      "fg": "9d0006",
+      "bg": "fbf1c7"
+    },
+    "Generic.Heading": {
+      "fg": "79740e",
+      "bold": true
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "9d0006"
+    },
+    "Keyword.Constant": {
+      "fg": "8f3f71"
+    },
+    "Keyword.Type": {
+      "fg": "b57614"
+    },
+    "Keyword.Declaration": {
+      "fg": "af3a03"
+    },
+    "Literal.String": {
+      "fg": "79740e",
+      "italic": true
+    },
+    "Literal.String.Interpol": {
+      "fg": "79740e",
+      "italic": true
+    },
+    "Literal.String.Regex": {
+      "fg": "79740e",
+      "italic": true
+    },
+    "Literal.String.Affix": {
+      "fg": "9d0006"
+    },
+    "Literal.String.Escape": {
+      "fg": "af3a03"
+    },
+    "Name.Namespace": {
+      "fg": "427b58"
+    },
+    "Name.Class": {
+      "fg": "427b58"
+    },
+    "Name.Constant": {
+      "fg": "8f3f71"
+    },
+    "Name.Attribute": {
+      "fg": "79740e"
+    },
+    "Literal.Number": {
+      "fg": "8f3f71"
+    },
+    "Literal.String.Symbol": {
+      "fg": "076678"
+    }
+  },
+  "igorpro": {
+    "Text": {
+      "fg": "444444"
+    },
+    "Comment.Preproc": {
+      "fg": "CC00A3"
+    },
+    "Comment.Special": {
+      "fg": "CC00A3"
+    },
+    "Comment": {
+      "fg": "FF0000"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Keyword.Constant": {
+      "fg": "C34E00"
+    },
+    "Keyword.Declaration": {
+      "fg": "0000FF"
+    },
+    "Keyword.Reserved": {
+      "fg": "007575"
+    },
+    "Keyword": {
+      "fg": "0000FF"
+    },
+    "Literal.String": {
+      "fg": "009C00"
+    },
+    "Literal.String.Affix": {
+      "fg": "0000FF"
+    },
+    "Name.Builtin": {
+      "fg": "C34E00"
+    }
+  },
+  "magritte": {
+    "Text": {
+      "fg": "000707",
+      "bg": "f3ffff"
+    },
+    "Generic.Lineno": {
+      "fg": "f3ffff",
+      "bg": "000707"
+    },
+    "Comment": {
+      "fg": "006c6c",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Error": {
+      "fg": "f3ffff",
+      "bg": "f22700"
+    },
+    "Generic.Error": {
+      "fg": "f22700",
+      "italic": true,
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "19003a",
+      "bold": true
+    },
+    "Operator": {
+      "fg": "4c48fe",
+      "bold": true
+    },
+    "Punctuation": {
+      "fg": "4c48fe"
+    },
+    "Generic.Deleted": {
+      "fg": "f22700"
+    },
+    "Generic.Inserted": {
+      "fg": "007500"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Traceback": {
+      "fg": "000000",
+      "bg": "d8d9ff"
+    },
+    "Keyword.Constant": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Keyword.Namespace": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Keyword.Reserved": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Generic.Heading": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Keyword.Type": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Name.Class": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Name.Decorator": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Name.Namespace": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Name.Exception": {
+      "fg": "920241",
+      "bold": true
+    },
+    "Name.Label": {
+      "fg": "840084",
+      "bold": true
+    },
+    "Name.Tag": {
+      "fg": "840084",
+      "bold": true
+    },
+    "Literal.Number": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Literal.Date": {
+      "fg": "007500",
+      "bold": true
+    },
+    "Literal.String.Symbol": {
+      "fg": "007500"
+    },
+    "Literal.String": {
+      "fg": "7c0000",
+      "bold": true
+    },
+    "Literal.String.Affix": {
+      "fg": "19003a",
+      "bold": true
+    },
+    "Literal.String.Escape": {
+      "fg": "840084",
+      "bold": true
+    },
+    "Literal.String.Char": {
+      "fg": "840084",
+      "bold": true
+    },
+    "Literal.String.Interpol": {
+      "fg": "840084",
+      "bold": true
+    },
+    "Name.Builtin": {
+      "bold": true
+    },
+    "Name.Entity": {
+      "fg": "999999",
+      "bold": true
+    },
+    "Text.Whitespace": {
+      "fg": "BBBBBB"
+    },
+    "Generic.Output": {
+      "fg": "19003a"
+    },
+    "Name.Function": {
+      "fg": "ff0089"
+    },
+    "Name.Property": {
+      "fg": "ff0089"
+    },
+    "Name.Attribute": {
+      "fg": "ff0089"
+    },
+    "Name.Variable": {
+      "fg": "ff0089",
+      "bold": true
+    }
+  },
+  "molokai": {
+    "Comment": {
+      "fg": "5e5d83",
+      "italic": true
+    },
+    "Comment.Multiline": {
+      "fg": "5e5d83",
+      "italic": true
+    },
+    "Comment.Single": {
+      "fg": "5e5d83",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "465457",
+      "bold": true
+    },
+    "Comment.Special": {
+      "fg": "465457",
+      "italic": true,
+      "bold": true
+    },
+    "Error": {
+      "fg": "f8f8f2",
+      "bg": "403d3d"
+    },
+    "Generic.Inserted": {
+      "fg": "a6e22e"
+    },
+    "Generic.Deleted": {
+      "fg": "f92672"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Error": {
+      "fg": "f92672"
+    },
+    "Generic.Traceback": {
+      "fg": "f92672"
+    },
+    "Generic.Heading": {
+      "fg": "403d3d"
+    },
+    "Generic.Output": {
+      "fg": "403d3d"
+    },
+    "Generic.Prompt": {
+      "fg": "66d9ef"
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "465457"
+    },
+    "Keyword": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Constant": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Declaration": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Reserved": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Type": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Namespace": {
+      "fg": "f92672",
+      "bold": true
+    },
+    "Operator.Word": {
+      "fg": "f92672",
+      "bold": true
+    },
+    "Operator": {
+      "fg": "f92672",
+      "bold": true
+    },
+    "Literal.Number.Float": {
+      "fg": "af87ff"
+    },
+    "Literal.Number.Hex": {
+      "fg": "af87ff"
+    },
+    "Literal.Number.Integer.Long": {
+      "fg": "af87ff"
+    },
+    "Literal.Number.Integer": {
+      "fg": "af87ff"
+    },
+    "Literal.Number.Oct": {
+      "fg": "af87ff"
+    },
+    "Literal.Number": {
+      "fg": "af87ff"
+    },
+    "Literal.String.Escape": {
+      "fg": "af87ff"
+    },
+    "Literal.String.Backtick": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Char": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Doc": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Double": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Heredoc": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Interpol": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Other": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Regex": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Single": {
+      "fg": "d7d787"
+    },
+    "Literal.String.Symbol": {
+      "fg": "d7d787"
+    },
+    "Literal.String": {
+      "fg": "d7d787"
+    },
+    "Name.Attribute": {
+      "fg": "a6e22e"
+    },
+    "Name.Class": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Decorator": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Exception": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Function": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "66d9ef"
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "f8f8f2"
+    },
+    "Name.Builtin": {
+      "fg": "f8f8f2"
+    },
+    "Name.Entity": {
+      "fg": "f8f8f2"
+    },
+    "Name.Namespace": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable.Class": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable.Global": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable.Instance": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable": {
+      "fg": "f8f8f2"
+    },
+    "Text.Whitespace": {
+      "fg": "f8f8f2"
+    },
+    "Name.Label": {
+      "fg": "f8f8f2",
+      "bold": true
+    },
+    "Name.Tag": {
+      "fg": "f92672"
+    },
+    "Text": {
+      "fg": "f8f8f2",
+      "bg": "1b1d1e"
+    }
+  },
+  "monokai": {
+    "Comment": {
+      "fg": "75715e",
+      "italic": true
+    },
+    "Comment.Multiline": {
+      "fg": "75715e",
+      "italic": true
+    },
+    "Comment.Single": {
+      "fg": "75715e",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "75715e",
+      "bold": true
+    },
+    "Comment.Special": {
+      "fg": "75715e",
+      "italic": true,
+      "bold": true
+    },
+    "Error": {
+      "fg": "960050",
+      "bg": "1e0010"
+    },
+    "Generic.Inserted": {
+      "fg": "ffffff",
+      "bg": "324932"
+    },
+    "Generic.Deleted": {
+      "fg": "ffffff",
+      "bg": "493131"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Error": {
+      "fg": "aa0000"
+    },
+    "Generic.Traceback": {
+      "fg": "aa0000"
+    },
+    "Generic.Heading": {
+      "fg": "999999"
+    },
+    "Generic.Output": {
+      "fg": "888888"
+    },
+    "Generic.Prompt": {
+      "fg": "555555"
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "aaaaaa"
+    },
+    "Keyword": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Constant": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Declaration": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Reserved": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Type": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Keyword.Namespace": {
+      "fg": "f92672",
+      "bold": true
+    },
+    "Operator.Word": {
+      "fg": "f92672",
+      "bold": true
+    },
+    "Operator": {
+      "fg": "f92672",
+      "bold": true
+    },
+    "Literal.Number.Float": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Hex": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Integer.Long": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Integer": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Oct": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Escape": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Affix": {
+      "fg": "66d9ef",
+      "bold": true
+    },
+    "Literal.String.Backtick": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Char": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Doc": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Double": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Heredoc": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Interpol": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Other": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Regex": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Single": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Symbol": {
+      "fg": "e6db74"
+    },
+    "Literal.String": {
+      "fg": "e6db74"
+    },
+    "Name.Attribute": {
+      "fg": "a6e22e"
+    },
+    "Name.Class": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Decorator": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Exception": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Function": {
+      "fg": "a6e22e",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "66d9ef"
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "f8f8f2"
+    },
+    "Name.Builtin": {
+      "fg": "f8f8f2"
+    },
+    "Name.Entity": {
+      "fg": "f8f8f2"
+    },
+    "Name.Namespace": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable.Class": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable.Global": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable.Instance": {
+      "fg": "f8f8f2"
+    },
+    "Name.Variable": {
+      "fg": "f8f8f2"
+    },
+    "Text.Whitespace": {
+      "fg": "f8f8f2"
+    },
+    "Name.Label": {
+      "fg": "f8f8f2",
+      "bold": true
+    },
+    "Name.Tag": {
+      "fg": "f92672"
+    },
+    "Text": {
+      "fg": "f8f8f2",
+      "bg": "49483e"
+    }
+  },
+  "monokai.sublime": {
+    "Generic.Heading": {
+      "fg": "999999"
+    },
+    "Literal.String.Regex": {
+      "fg": "f6aa11"
+    },
+    "Generic.Output": {
+      "fg": "888888"
+    },
+    "Generic.Prompt": {
+      "fg": "555555"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "aaaaaa"
+    },
+    "Name.Builtin": {
+      "fg": "f6aa11"
+    },
+    "Comment.Multiline": {
+      "fg": "75715e"
+    },
+    "Comment.Preproc": {
+      "fg": "75715e"
+    },
+    "Comment.Single": {
+      "fg": "75715e"
+    },
+    "Comment.Special": {
+      "fg": "75715e"
+    },
+    "Comment": {
+      "fg": "75715e"
+    },
+    "Error": {
+      "fg": "960050"
+    },
+    "Generic.Error": {
+      "fg": "960050"
+    },
+    "Generic.Traceback": {
+      "fg": "960050"
+    },
+    "Generic.Deleted": {
+      "fg": "49483e"
+    },
+    "Generic.Inserted": {
+      "fg": "49483e"
+    },
+    "Keyword.Constant": {
+      "fg": "66d9ef"
+    },
+    "Keyword.Declaration": {
+      "fg": "66d9ef"
+    },
+    "Keyword.Reserved": {
+      "fg": "66d9ef"
+    },
+    "Name.Constant": {
+      "fg": "66d9ef"
+    },
+    "Keyword.Type": {
+      "fg": "66d9ef"
+    },
+    "Literal.Number.Float": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Hex": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Integer.Long": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Integer": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number.Oct": {
+      "fg": "ae81ff"
+    },
+    "Literal.Number": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Char": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Escape": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Symbol": {
+      "fg": "ae81ff"
+    },
+    "Literal.String.Doc": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Double": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Backtick": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Heredoc": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Interpol": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Other": {
+      "fg": "e6db74"
+    },
+    "Literal.String.Single": {
+      "fg": "e6db74"
+    },
+    "Literal.String": {
+      "fg": "e6db74"
+    },
+    "Name.Attribute": {
+      "fg": "a6e22e"
+    },
+    "Name.Class": {
+      "fg": "a6e22e"
+    },
+    "Name.Decorator": {
+      "fg": "a6e22e"
+    },
+    "Name.Exception": {
+      "fg": "a6e22e"
+    },
+    "Name.Function": {
+      "fg": "a6e22e"
+    },
+    "Name.Variable.Class": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name.Namespace": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name.Label": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name.Entity": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name.Variable.Global": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name.Variable.Instance": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name.Variable": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Text.Whitespace": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Text": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Name": {
+      "fg": "ffffff",
+      "bg": "272822"
+    },
+    "Operator.Word": {
+      "fg": "f92672"
+    },
+    "Name.Tag": {
+      "fg": "f92672"
+    },
+    "Keyword": {
+      "fg": "f92672"
+    },
+    "Keyword.Namespace": {
+      "fg": "f92672"
+    },
+    "Keyword.Pseudo": {
+      "fg": "f92672"
+    },
+    "Operator": {
+      "fg": "f92672"
+    }
+  },
+  "pastie": {
+    "Comment": {
+      "fg": "888888"
+    },
+    "Comment.Preproc": {
+      "fg": "cc0000",
+      "bold": true
+    },
+    "Comment.Special": {
+      "fg": "cc0000",
+      "bg": "fff0f0",
+      "bold": true
+    },
+    "Error": {
+      "fg": "a61717",
+      "bg": "e3d2d2"
+    },
+    "Generic.Error": {
+      "fg": "aa0000"
+    },
+    "Generic.Heading": {
+      "fg": "333333"
+    },
+    "Generic.Subheading": {
+      "fg": "666666"
+    },
+    "Generic.Deleted": {
+      "fg": "000000",
+      "bg": "ffdddd"
+    },
+    "Generic.Inserted": {
+      "fg": "000000",
+      "bg": "ddffdd"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Lineno": {
+      "fg": "888888"
+    },
+    "Generic.Output": {
+      "fg": "888888"
+    },
+    "Generic.Prompt": {
+      "fg": "555555"
+    },
+    "Generic.Traceback": {
+      "fg": "aa0000"
+    },
+    "Keyword": {
+      "fg": "008800",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "008800"
+    },
+    "Keyword.Type": {
+      "fg": "888888",
+      "bold": true
+    },
+    "Literal.Number": {
+      "fg": "0000dd",
+      "bold": true
+    },
+    "Literal.String": {
+      "fg": "dd2200",
+      "bg": "fff0f0"
+    },
+    "Literal.String.Affix": {
+      "fg": "008800",
+      "bold": true
+    },
+    "Literal.String.Escape": {
+      "fg": "0044dd",
+      "bg": "fff0f0"
+    },
+    "Literal.String.Interpol": {
+      "fg": "3333bb",
+      "bg": "fff0f0"
+    },
+    "Literal.String.Other": {
+      "fg": "22bb22",
+      "bg": "f0fff0"
+    },
+    "Literal.String.Regex": {
+      "fg": "008800"
+    },
+    "Literal.String.Symbol": {
+      "fg": "aa6600",
+      "bg": "fff0f0"
+    },
+    "Name.Attribute": {
+      "fg": "336699"
+    },
+    "Name.Builtin": {
+      "fg": "003388"
+    },
+    "Name.Class": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "003366",
+      "bold": true
+    },
+    "Name.Decorator": {
+      "fg": "555555"
+    },
+    "Name.Exception": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Function": {
+      "fg": "0066bb",
+      "bold": true
+    },
+    "Name.Label": {
+      "fg": "336699"
+    },
+    "Name.Namespace": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Property": {
+      "fg": "336699",
+      "bold": true
+    },
+    "Name.Tag": {
+      "fg": "bb0066",
+      "bold": true
+    },
+    "Name.Variable": {
+      "fg": "336699"
+    },
+    "Name.Variable.Global": {
+      "fg": "dd7700"
+    },
+    "Name.Variable.Instance": {
+      "fg": "3333bb"
+    },
+    "Operator.Word": {
+      "fg": "008800"
+    },
+    "Text": {
+    },
+    "Text.Whitespace": {
+      "fg": "bbbbbb"
+    }
+  },
+  "thankful_eyes": {
+    "Text": {
+      "fg": "faf6e4",
+      "bg": "122b3b"
+    },
+    "Generic.Lineno": {
+      "fg": "dee5e7",
+      "bg": "4e5d62"
+    },
+    "Generic.Prompt": {
+      "fg": "a8e1fe",
+      "bold": true
+    },
+    "Comment": {
+      "fg": "6c8b9f",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Error": {
+      "fg": "fefeec",
+      "bg": "cc0000"
+    },
+    "Generic.Error": {
+      "fg": "cc0000",
+      "italic": true,
+      "bold": true
+    },
+    "Keyword": {
+      "fg": "f6dd62",
+      "bold": true
+    },
+    "Operator": {
+      "fg": "4df4ff",
+      "bold": true
+    },
+    "Punctuation": {
+      "fg": "4df4ff"
+    },
+    "Generic.Deleted": {
+      "fg": "cc0000"
+    },
+    "Generic.Inserted": {
+      "fg": "b2fd6d"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Traceback": {
+      "fg": "dee5e7",
+      "bg": "4e5d62"
+    },
+    "Keyword.Constant": {
+      "fg": "f696db",
+      "bold": true
+    },
+    "Keyword.Namespace": {
+      "fg": "ffb000",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "ffb000",
+      "bold": true
+    },
+    "Keyword.Reserved": {
+      "fg": "ffb000",
+      "bold": true
+    },
+    "Generic.Heading": {
+      "fg": "ffb000",
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "ffb000",
+      "bold": true
+    },
+    "Keyword.Type": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Name.Class": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Name.Decorator": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Name.Namespace": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Name.Exception": {
+      "fg": "b2fd6d",
+      "bold": true
+    },
+    "Name.Label": {
+      "fg": "ffb000",
+      "bold": true
+    },
+    "Name.Tag": {
+      "fg": "ffb000",
+      "bold": true
+    },
+    "Literal.Number": {
+      "fg": "f696db",
+      "bold": true
+    },
+    "Literal.Date": {
+      "fg": "f696db",
+      "bold": true
+    },
+    "Literal.String.Symbol": {
+      "fg": "f696db",
+      "bold": true
+    },
+    "Literal.String": {
+      "fg": "fff0a6",
+      "bold": true
+    },
+    "Literal.String.Affix": {
+      "fg": "f6dd62",
+      "bold": true
+    },
+    "Literal.String.Escape": {
+      "fg": "4df4ff",
+      "bold": true
+    },
+    "Literal.String.Char": {
+      "fg": "4df4ff",
+      "bold": true
+    },
+    "Literal.String.Interpol": {
+      "fg": "4df4ff",
+      "bold": true
+    },
+    "Name.Builtin": {
+      "bold": true
+    },
+    "Name.Entity": {
+      "fg": "999999",
+      "bold": true
+    },
+    "Text.Whitespace": {
+      "fg": "BBBBBB"
+    },
+    "Generic.Output": {
+      "fg": "BBBBBB"
+    },
+    "Name.Function": {
+      "fg": "a8e1fe"
+    },
+    "Name.Property": {
+      "fg": "a8e1fe"
+    },
+    "Name.Attribute": {
+      "fg": "a8e1fe"
+    },
+    "Name.Variable": {
+      "fg": "a8e1fe",
+      "bold": true
+    }
+  },
+  "tulip": {
+    "Text": {
+      "fg": "FFFFFF",
+      "bg": "231529"
+    },
+    "Comment": {
+      "fg": "6D6E70",
+      "italic": true
+    },
+    "Comment.Preproc": {
+      "fg": "41ff5b",
+      "bold": true
+    },
+    "Error": {
+      "fg": "FFFFFF",
+      "bg": "CC0000"
+    },
+    "Generic.Error": {
+      "fg": "FFFFFF",
+      "bg": "CC0000"
+    },
+    "Keyword": {
+      "fg": "FFF02A",
+      "bold": true
+    },
+    "Operator": {
+      "fg": "41ff5b"
+    },
+    "Punctuation": {
+      "fg": "41ff5b"
+    },
+    "Generic.Deleted": {
+      "fg": "CC0000"
+    },
+    "Generic.Inserted": {
+      "fg": "3FB34F"
+    },
+    "Generic.Emph": {
+      "italic": true
+    },
+    "Generic.EmphStrong": {
+      "italic": true,
+      "bold": true
+    },
+    "Generic.Strong": {
+      "bold": true
+    },
+    "Generic.Traceback": {
+      "fg": "FFFFFF",
+      "bg": "766DAF"
+    },
+    "Generic.Lineno": {
+      "fg": "FFFFFF",
+      "bg": "766DAF"
+    },
+    "Keyword.Constant": {
+      "fg": "9f93e6",
+      "bold": true
+    },
+    "Keyword.Namespace": {
+      "fg": "FFFFFF",
+      "bold": true
+    },
+    "Keyword.Pseudo": {
+      "fg": "FFFFFF",
+      "bold": true
+    },
+    "Keyword.Reserved": {
+      "fg": "FFFFFF",
+      "bold": true
+    },
+    "Generic.Heading": {
+      "fg": "FFFFFF",
+      "bold": true
+    },
+    "Generic.Subheading": {
+      "fg": "FFFFFF",
+      "bold": true
+    },
+    "Keyword.Type": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Constant": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Class": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Decorator": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Namespace": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Builtin.Pseudo": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Exception": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Label": {
+      "fg": "9f93e6",
+      "bold": true
+    },
+    "Name.Tag": {
+      "fg": "9f93e6",
+      "bold": true
+    },
+    "Literal.Number": {
+      "fg": "9f93e6",
+      "bold": true
+    },
+    "Literal.Date": {
+      "fg": "9f93e6",
+      "bold": true
+    },
+    "Literal.String.Symbol": {
+      "fg": "9f93e6",
+      "bold": true
+    },
+    "Literal.String": {
+      "fg": "fff0a6",
+      "bold": true
+    },
+    "Literal.String.Affix": {
+      "fg": "FFF02A",
+      "bold": true
+    },
+    "Literal.String.Escape": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Literal.String.Char": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Literal.String.Interpol": {
+      "fg": "FAAF4C",
+      "bold": true
+    },
+    "Name.Builtin": {
+      "bold": true
+    },
+    "Name.Entity": {
+      "fg": "999999",
+      "bold": true
+    },
+    "Text.Whitespace": {
+      "fg": "BBBBBB"
+    },
+    "Name.Function": {
+      "fg": "41ff5b"
+    },
+    "Name.Property": {
+      "fg": "41ff5b"
+    },
+    "Name.Attribute": {
+      "fg": "41ff5b"
+    },
+    "Name.Variable": {
+      "fg": "41ff5b",
+      "bold": true
+    }
+  }
+}

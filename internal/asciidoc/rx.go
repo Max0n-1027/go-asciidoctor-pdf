@@ -21,7 +21,8 @@ type M struct {
 
 // rx は正規表現をコンパイルします。flags に "m" を含めると Ruby の /m (ドットが改行に一致) になります。
 func rx(pattern string, flags ...string) *Rx {
-	opts := regexp2.RegexOptions(regexp2.Multiline)
+	// Ruby の \d や \s は ASCII だけに一致する (全角の数字や空白には一致しない)
+	opts := regexp2.RegexOptions(regexp2.Multiline | regexp2.RE2)
 	for _, f := range flags {
 		if strings.Contains(f, "m") {
 			opts |= regexp2.Singleline
@@ -32,6 +33,9 @@ func rx(pattern string, flags ...string) *Rx {
 	}
 	return &Rx{re: regexp2.MustCompile(pattern, opts)}
 }
+
+// NewRx は、このパッケージの外で使う正規表現をコンパイルします。
+func NewRx(pattern string) *Rx { return rx(pattern) }
 
 // Match は最初の一致を返します (一致しなければ nil)。
 func (r *Rx) Match(s string) *M {
@@ -125,7 +129,7 @@ const (
 	cgAlnum = `[\p{L}\p{Nl}\p{Nd}]`
 	ccWord  = `\p{L}\p{Mn}\p{Mc}\p{Nd}\p{Nl}\p{Pc}`
 	cgWord  = `[\p{L}\p{Mn}\p{Mc}\p{Nd}\p{Nl}\p{Pc}]`
-	cgBlank = `[ \t]`
+	cgBlank = `[\p{Zs}\t]`
 )
 
 var (
@@ -195,15 +199,14 @@ var (
 	inlineMenuMacroRx      = rx(`\\?menu:(`+cgWord+`|[`+ccWord+`&][^\n\[]*[^\s\[])\[ *(?:|(.*?[^\\]))\]`, "m")
 	inlineMenuRx           = rx(`\\?"([` + ccWord + `&][^"]*?[ \n]+&gt;[ \n]+[^"]*)"`)
 	inlinePassRx           = rx(`((?:^|[^`+ccWord+`;:\\])(?=(\[)|\+)|\\(?=\[)|(?=\\\+))(?:\2(x-|[^\]]+ x-)\]|(?:\[([^\]]+)\])?(?=(\\)?\+))(\5?(\+|`+"`"+`)(\S|\S.*?\S)\7)(?!`+cgWord+`)`, "m")
+	inlinePassCompatRx     = rx("(^|[^`"+ccWord+`])(?:(\Z)()|\[([^\]]+)\](?=(\\))?)?(\5?(`+"`)([^`\\s]|[^`\\s]"+`.*?\S)\7)(?![`+"`"+ccWord+`])`, "m")
 	inlinePassMacroRx      = rx(`(?:(?:(\\?)\[([^\]]+)\])?(\\{0,2})(\+\+\+?|\$\$)(.*?)\4|(\\?)pass:([a-z]+(?:,[a-z-]+)*)?\[(|.*?[^\\])\])`, "m")
 	inlineXrefMacroRx      = rx(`\\?(?:&lt;&lt;([`+ccWord+`#/.:{].*?)&gt;&gt;|xref:([`+ccWord+`#/.:{].*?)\[(?:\]|(.*?[^\\])\]))`, "m")
 	hardLineBreakRx        = rx(`^(.*) \+$`)
-	extLayoutBreakRx       = rx(`^(?:'{3,}|<{3,}|([-*_])( *)\1\2\1)$`)
-	escapedSpaceRx         = rx(`\\([ \t\n])`)
-	spaceDelimiterRx       = rx(`([^\\])[ \t\n]+`)
-	uriSniffRx             = rx(`^` + cgAlpha + `[` + ccAlnum + `.+-]+:/{0,2}`)
+	subModifierSniffRx     = rx(`[+-]`)
+	uriSniffRx             = rx(`\A` + cgAlpha + `[` + ccAlnum + `.+-]+:/{0,2}`)
 	xmlSanitizeRx          = rx(`<[^>]+>`)
 	passSlotRx             = rx(`\u0096(\d+)\u0097`)
+	manpageNamePurposeRx   = rx(`^(.+?) +- +(.+)$`)
 	manpageTitleVolnumRx   = rx(`^(.+?) *\( *(.+?) *\)$`)
-	inlineBreakNLRx        = rx(`\n`)
 )

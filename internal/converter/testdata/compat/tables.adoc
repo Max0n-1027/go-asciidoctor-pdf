@@ -1,0 +1,40 @@
+= Tables
+
+.Simple
+|===
+|A |B |C
+
+|1 |2 |3
+|4 |5 |6
+|===
+
+[cols="1,2a,>1m",options="header,footer",frame=ends,stripes=even]
+|===
+|Name |Description |Value
+|first |* list
+* in a cell |10
+|second |NOTE: admonition |20
+|Total | |30
+|===
+
+[%autowidth,grid=rows]
+|===
+.2+|rows 2+^|columns
+|a |b
+3+s|all of them
+|===
+
+,===
+csv,"quoted, value",last
+1,2,3
+,===
+
+[cols="^.^1h,<.>3e",width=60%,align=right]
+|===
+|head
+|emphasis +
+second line
+
+|x
+|y
+|===

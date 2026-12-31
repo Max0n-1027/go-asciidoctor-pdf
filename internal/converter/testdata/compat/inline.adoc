@@ -1,0 +1,23 @@
+= Inline *Formatting*
+Doc Writer <doc@example.org>; Second Author
+v1.2, 2024-01-31: Draft
+:experimental:
+:icons: font
+
+Text with *bold*, _italic_, *_both_*, `mono`, `*bold mono*`, #marked#, ^super^script, and ~sub~script.
+"`Double`" and '`single`' quotes, it's (C) 2024 -- a dash... and an arrow -> here.
+
+Press kbd:[Ctrl+Shift+N] or btn:[OK] and choose menu:File[Save As > PDF].
+
+[.underline]#Underlined#, [.line-through]#struck#, [.big]#big#, [.small]#small#, and [red]#role# text.
+
+See https://example.org[the site,role=external], https://example.org/path/to/page?query=value, <doc@example.org>, and <<target,the target>>.
+A footnote.footnote:[The text of the _note_.] Again.footnote:id[Named note.] Same.footnote:id[]
+
+[[target]]
+.Paragraph title
+[.lead]
+A line that ends here +
+and continues after the break. Unresolved: {missing}. Escaped: \{missing} and \*stars*.
+
+Superscript x^2^ + y~i~, pass:[<sup>raw</sup>], +++<del>raw</del>+++, icon:heart[], icon:tip[role=red], and char ref &#167; &#169;.

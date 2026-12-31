@@ -1,0 +1,29 @@
+= Images
+:figure-caption: Fig.
+
+.A drawing
+image::shapes.svg[Shapes]
+
+image::shapes.svg[width=120,align=center]
+
+image::dots.png[pdfwidth=1in,align=right,link=https://example.org]
+
+Inline image:dots.png[width=12] and image:shapes.svg[fit=line] pictures.
+
+[.left]
+image::dots.png[width=40]
+
+This text follows a picture.
+
+[.left.float-group]
+--
+image::dots.png[width=80,float=left]
+
+A paragraph next to a floating picture. The lines are short until they pass the bottom edge of the picture, and then they use the whole width of the page again.
+--
+
+|===
+|image:dots.png[width=30] |text
+
+a|image::shapes.svg[pdfwidth=50%] |more
+|===

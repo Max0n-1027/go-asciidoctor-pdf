@@ -1,0 +1,59 @@
+= Lists
+
+.Unordered
+* one
+** two
+*** three
+**** four
+* [x] done
+* [ ] to do
+
+[square]
+- square
+- list
++
+attached paragraph
++
+----
+attached listing
+----
+
+.Ordered
+. one
+.. alpha
+... roman
+. two
+
+[upperroman,start=4]
+. four
+. five
+
+[%reversed]
+. three
+. two
+. one
+
+Term:: Description of the term that is long enough to wrap onto a second line because it says a lot.
+Other term::
+Nested:::
+* bullet
+Last:: End
+
+[horizontal]
+CPU:: The brain of the computer.
+Hard drive:: Permanent storage for the operating system and user files.
+
+[qanda]
+What is the answer?:: Forty-two.
+
+[source,ruby]
+----
+require 'asciidoctor' # <1>
+puts 'done' # <2>
+----
+<1> Loads the library.
+<2> Prints a message.
+
+[bibliography]
+* [[[ref1]]] A reference.
+* [[[ref2,2]]] Another one, see <<ref1>>.

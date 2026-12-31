@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="160" viewBox="0 0 240 160">
+  <style>
+    .box { fill: #336699; stroke: rgb(20%, 20%, 20%); stroke-width: 2 }
+    #late { fill: orange }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="red"/>
+      <stop offset="100%" stop-color="blue"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="200" cy="40" r="20"/></clipPath>
+    <g id="mark"><path d="M0 0 l10 0 l-5 8 z"/></g>
+  </defs>
+  <rect class="box" x="10" y="10" width="60" height="40" rx="6"/>
+  <circle cx="110" cy="30" r="20" fill="none" stroke="#c00" stroke-width="3" stroke-dasharray="4 2"/>
+  <ellipse id="late" cx="110" cy="30" rx="10" ry="6"/>
+  <rect x="160" y="10" width="70" height="40" fill="yellow" clip-path="url(#c)"/>
+  <g transform="translate(20 80) rotate(10) scale(1.2)" fill="green" opacity="0.8">
+    <use xlink:href="#mark"/>
+    <use xlink:href="#mark" x="20" fill="purple"/>
+    <polyline points="0,20 10,30 20,20 30,30" fill="none" stroke="currentColor" color="teal"/>
+  </g>
+  <path d="M100 70 C 120 60 140 100 160 80 S 200 60 210 90 Q 220 100 200 110 A 20 10 30 0 1 160 110 H 120 V 90 Z" fill="#eee" stroke="black"/>
+  <rect x="10" y="120" width="80" height="20" fill="url(#g)"/>
+  <text x="110" y="135" font-family="Helvetica" font-size="12" fill="#222">Plain <tspan font-weight="bold" fill="red">bold</tspan></text>
+  <text x="230" y="152" text-anchor="end" font-family="serif" font-size="9">end</text>
+</svg>

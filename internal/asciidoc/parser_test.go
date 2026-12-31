@@ -96,7 +96,10 @@ func dump(b *Block, depth int, out *strings.Builder) {
 }
 
 func parseDump(t *testing.T, src string, attrs map[string]string) (string, *Document) {
-	doc := Parse(src, Options{Inline: testInline{}, Logger: testLogger{t}, Attributes: attrs})
+	doc, err := Parse(src, Options{Inline: testInline{}, Logger: testLogger{t}, Attributes: attrs})
+	if err != nil {
+		t.Fatal(err)
+	}
 	var out strings.Builder
 	dump(doc.Block, 0, &out)
 	return out.String(), doc
@@ -204,8 +207,8 @@ func TestParseSample(t *testing.T) {
 	if doc.Attr("revnumber") != "1.0" || doc.Attr("revdate") != "2026-01-01" || doc.Attr("revremark") != "First" {
 		t.Errorf("rev: %q %q %q", doc.Attr("revnumber"), doc.Attr("revdate"), doc.Attr("revremark"))
 	}
-	if doc.DocTitle != "Document Title: Sub" || len(doc.Footnotes) != 1 {
-		t.Errorf("title=%q footnotes=%d", doc.DocTitle, len(doc.Footnotes))
+	if doc.Title() != "Document Title: Sub" || len(doc.Footnotes) != 1 {
+		t.Errorf("title=%q footnotes=%d", doc.Title(), len(doc.Footnotes))
 	}
 }
 

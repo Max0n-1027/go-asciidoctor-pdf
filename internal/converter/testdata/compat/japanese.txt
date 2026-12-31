@@ -1,0 +1,75 @@
+page 1 595.28 841.89
+text 216.64 777.05 162 27 333333 mplus-1p-regular "日本語の文書"
+text 48.24 635.59 0 22 333333 NotoSerif-Bold "1. "
+text 72.68 635.59 88 22 333333 mplus-1p-regular "はじめに"
+text 48.24 606.41 493.5 10.5 333333 mplus-1p-regular "日本語の段落です。句読点「、」と「。」が行の先頭に来ないように、改行の位置を調整します。長い文"
+text 48.24 590.63 304.5 10.5 333333 mplus-1p-regular "章を入力して、折り返しの動作を確認できるようにしています。"
+text 352.74 590.63 0 10.5 333333 NotoSerif " English "
+text 400.04 590.63 147 10.5 333333 mplus-1p-regular "と日本語が混ざった文では、太"
+text 48.24 574.85 10.5 10.5 333333 mplus-1p-regular "字"
+text 58.74 574.85 0 10.5 - NotoSerif " "
+text 61.46 574.85 10.5 10.5 333333 mplus-1p-regular "や"
+text 71.96 574.85 0 10.5 - NotoSerif " "
+text 74.68 574.85 21 10.5 B12146 mplus-1p-regular "等幅"
+text 95.68 574.85 0 10.5 - NotoSerif " "
+text 98.4 574.85 63 10.5 333333 mplus-1p-regular "も使えます。"
+text 48.24 535.01 0 18 333333 NotoSerif-Bold "1.1. "
+text 83.57 535.01 36 18 333333 mplus-1p-regular "一覧"
+text 56.88 506.99 3.29 10.5 333333 NotoSerif "•"
+text 66.24 506.99 52.5 10.5 333333 mplus-1p-regular "項目その一"
+text 56.88 485.21 3.29 10.5 333333 NotoSerif "•"
+text 66.24 485.21 52.5 10.5 333333 mplus-1p-regular "項目その二"
+text 48.24 458.02 0 9.98 333333 NotoSerif-Italic "Table 1. "
+text 86.62 458.02 39.9 9.98 333333 mplus-1p-regular "表の題名"
+fill 48.24 431.45 249.4 18.94 FFFFFF
+fill 297.64 431.45 249.4 18.94 FFFFFF
+fill 48.24 409.67 249.4 21.78 FFFFFF
+fill 297.64 409.67 249.4 21.78 FFFFFF
+fill 48.24 387.89 249.4 21.78 FFFFFF
+fill 297.64 387.89 249.4 21.78 FFFFFF
+stroke 48.24 450.4 249.4 0 DDDDDD 0.5
+stroke 48.24 431.45 249.4 0 DDDDDD 1.25
+stroke 48.24 430.83 0 19.82 DDDDDD 0.5
+stroke 297.64 430.83 0 19.82 DDDDDD 0.5
+text 51.24 437.62 21 10.5 333333 mplus-1p-regular "名前"
+stroke 297.64 450.4 249.4 0 DDDDDD 0.5
+stroke 297.64 431.45 249.4 0 DDDDDD 1.25
+stroke 297.64 430.83 0 19.82 DDDDDD 0.5
+stroke 547.04 430.83 0 19.82 DDDDDD 0.5
+text 300.64 437.62 21 10.5 333333 mplus-1p-regular "説明"
+stroke 48.24 431.45 249.4 0 DDDDDD 1.25
+stroke 48.24 409.67 249.4 0 DDDDDD 0.5
+stroke 48.24 409.42 0 22.66 DDDDDD 0.5
+stroke 297.64 409.42 0 22.66 DDDDDD 0.5
+text 51.24 416.49 31.5 10.5 333333 mplus-1p-regular "りんご"
+stroke 297.64 431.45 249.4 0 DDDDDD 1.25
+stroke 297.64 409.67 249.4 0 DDDDDD 0.5
+stroke 297.64 409.42 0 22.66 DDDDDD 0.5
+stroke 547.04 409.42 0 22.66 DDDDDD 0.5
+text 300.64 416.49 157.5 10.5 333333 mplus-1p-regular "赤い果物です。秋に収穫します。"
+stroke 48.24 409.67 249.4 0 DDDDDD 0.5
+stroke 48.24 387.89 249.4 0 DDDDDD 0.5
+stroke 48.24 387.64 0 22.28 DDDDDD 0.5
+stroke 297.64 387.64 0 22.28 DDDDDD 0.5
+text 51.24 394.71 31.5 10.5 333333 mplus-1p-regular "みかん"
+stroke 297.64 409.67 249.4 0 DDDDDD 0.5
+stroke 297.64 387.89 249.4 0 DDDDDD 0.5
+stroke 297.64 387.64 0 22.28 DDDDDD 0.5
+stroke 547.04 387.64 0 22.28 DDDDDD 0.5
+text 300.64 394.71 73.5 10.5 333333 mplus-1p-regular "冬の果物です。"
+stroke 102.26 352.11 0 23.78 EEEEEE 0.5
+text 60.24 359.93 30.02 10.5 333333 NotoSerif-Bold "NOTE"
+text 114.26 359.93 73.5 10.5 333333 mplus-1p-regular "注意書きです。"
+text 48.24 730.07 44 22 333333 mplus-1p-regular "目次"
+text 48.24 699.54 0 10.5 333333 NotoSerif "1. "
+text 59.45 699.54 42 10.5 333333 mplus-1p-regular "はじめに"
+text 102.24 699.54 0 10.5 A9A9A9 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 540.49 699.54 0.68 2.63 - NotoSerif "\u00a0"
+text 541.17 699.54 5.87 10.5 333333 NotoSerif "1"
+text 60.24 681.06 0 10.5 333333 NotoSerif "1.1. "
+text 79.95 681.06 21 10.5 333333 mplus-1p-regular "一覧"
+text 102.24 681.06 0 10.5 A9A9A9 NotoSerif ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+text 540.49 681.06 0.68 2.63 - NotoSerif "\u00a0"
+text 541.17 681.06 5.87 10.5 333333 NotoSerif "1"
+stroke 48.24 30 498.8 0 DDDDDD 0.25
+text 541.01 14.26 5.03 9 333333 NotoSerif "1"
