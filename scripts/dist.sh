@@ -5,7 +5,7 @@
 #   バージョンを省略すると git describe の結果を使います (先頭の v は取り除きます)。
 #   対象は環境変数 TARGETS で変更できます (例: TARGETS="linux/amd64 windows/amd64")。
 #
-# 必要なコマンド: go, git, tar, zip, sha256sum
+# 必要なコマンド: go, git, tar, zip, unzip, sha256sum
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -25,6 +25,15 @@ for set in internal/data/fonts/icons/*/; do
   set="$(basename "$set")"
   cp "internal/data/fonts/icons/$set/LICENSE" "dist/.licenses/LICENSE-icons-$set"
 done
+cp internal/data/fonts/afm/MustRead.html dist/.licenses/LICENSE-afm.html
+cp internal/highlight/rouge/data/LICENSE dist/.licenses/LICENSE-rouge
+cp internal/highlight/coderay/data/LICENSE dist/.licenses/LICENSE-coderay
+# ハイフネーションパターンの条件は、言語ごとにファイルの先頭のコメントに書かれている
+patterns=internal/hyphen/data/patterns.zip
+for file in $(unzip -Z1 "$patterns"); do
+  echo "== $file"
+  unzip -p "$patterns" "$file" | sed -n '/^#/p'
+done > dist/.licenses/LICENSE-hyphen
 # リンクされる Go モジュール (標準ライブラリと本体を除く)
 go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Dir}}{{end}}{{end}}' ./cmd/asciidoctor-pdf |
   sort -u |

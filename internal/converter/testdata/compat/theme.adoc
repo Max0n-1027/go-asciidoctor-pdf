@@ -1,0 +1,27 @@
+= Themed Document
+Doc Writer
+:pdf-themesdir: {docdir}
+:pdf-theme: custom
+:hyphens:
+:title-page:
+:page-columns: 2
+
+== Section
+
+Hyphenation splits extraordinarily complicated terminology whenever the available horizontal measurement proves insufficient for uninterrupted presentation.
+
+.Caption
+[source,ruby]
+----
+def hello name
+  puts "Hello, #{name}!"
+end
+----
+
+=== Subsection
+
+[quote,Author]
+A themed quote.
+
+* first
+* second

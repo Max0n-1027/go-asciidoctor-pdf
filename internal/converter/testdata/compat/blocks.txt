@@ -1,0 +1,61 @@
+page 1 595.28 841.89
+text 253.31 777.05 88.67 27 333333 NotoSerif-Bold "Blocks"
+stroke 108.24 734.59 0 23.78 EEEEEE 0.5
+text 66.83 737.92 22.82 22.82 19407C FontAwesome6Free-Solid "\uf05a"
+text 120.24 742.41 99.81 10.5 333333 NotoSerif "A note with an icon."
+stroke 108.24 630.26 0 92.33 EEEEEE 0.5
+text 66.72 667.79 23.03 23.03 BF6900 FontAwesome6Free-Solid "\uf071"
+text 120.24 707.22 46.38 9.98 333333 NotoSerif-Italic "Be careful"
+text 120.24 687.64 107.39 10.5 333333 NotoSerif "A warning with a list:"
+text 128.88 659.86 3.29 10.5 333333 NotoSerif "•"
+text 138.24 659.86 18.45 10.5 333333 NotoSerif "one"
+text 128.88 638.08 3.29 10.5 333333 NotoSerif "•"
+text 138.24 638.08 18.79 10.5 333333 NotoSerif "two"
+text 48.24 606.89 114.26 9.98 333333 NotoSerif-Italic "Example 1. Example title"
+fill 48.24 479.23 498.8 120.04 FFFFFF
+stroke 48.24 479.23 498.8 120.04 EEEEEE 0.75
+text 60.24 575.3 86.86 10.5 333333 NotoSerif "Example content."
+fill 60.24 491.23 474.8 68.26 EEEEEE
+stroke 60.24 491.23 474.8 68.26 E1E1E1 0.5
+text 248.55 533.6 98.18 13 333333 NotoSerif-Bold "Nested sidebar"
+text 75.24 507.04 81.51 10.5 333333 NotoSerif "Sidebar content."
+text 48.24 455.86 27.69 9.98 333333 NotoSerif-Italic "Quote"
+stroke 50.24 346.1 0 102.14 EEEEEE 4
+text 62.24 430.42 472.8 13 333333 NotoSerif "A quotation that has more than one line of text so that the wrapping of the"
+text 62.24 410.89 177.63 13 333333 NotoSerif "block is visible in the output."
+text 62.24 379.35 115.7 13 333333 NotoSerif "Second paragraph."
+text 62.24 352.37 85.31 9 999999 NotoSerif "— Someone, A Book"
+stroke 50.24 263.5 0 70.6 EEEEEE 4
+text 62.24 316.29 86.11 13 333333 NotoSerif "Roses are red,"
+text 62.24 296.75 104.9 13 333333 NotoSerif "\u00a0 violets are blue."
+text 62.24 269.77 38.62 9 999999 NotoSerif "— A Poet"
+text 48.24 240.13 31.1 9.98 333333 NotoSerif-Italic "Literal"
+fill 48.24 181.03 498.8 51.48 F5F5F5
+stroke 48.24 181.03 498.8 51.48 CCCCCC 0.75
+text 59.24 209.68 77 11 333333 mplus1mn-regular "literal   text"
+text 59.24 194.94 55 11 333333 mplus1mn-regular "\u00a0 indented"
+fill 48.24 73.33 498.8 95.7 F5F5F5
+stroke 48.24 73.33 498.8 95.7 CCCCCC 0.75
+text 59.24 146.2 66 11 333333 mplus1mn-regular "package main"
+text 59.24 116.72 71.5 11 333333 mplus1mn-regular "func main() {"
+text 59.24 101.98 192.5 11 333333 mplus1mn-regular "\u00a0   fmt.Println(\"hello\") // comment"
+text 59.24 87.24 5.5 11 333333 mplus1mn-regular "}"
+stroke 48.24 30 498.8 0 DDDDDD 0.25
+text 541.01 14.26 5.03 9 333333 NotoSerif "1"
+page 2 595.28 841.89
+text 48.24 794.52 44.74 9.98 333333 NotoSerif-Italic "▼ Details"
+text 60.7 774.94 80.05 10.5 333333 NotoSerif "Hidden content."
+stroke 48.24 753.12 498.8 0 EEEEEE 0.5
+text 262.86 723.16 69.56 10.5 333333 NotoSerif "Centered text."
+text 496.39 695.38 50.65 10.5 333333 NotoSerif "Right text."
+text 48.24 663.08 157.78 13 5C6266 NotoSerif-BoldItalic "An abstract paragraph."
+text 48.24 632.72 74.17 10.5 333333 NotoSerif "An open block."
+fill 48.24 580.16 498.8 36.74 F5F5F5
+stroke 48.24 580.16 498.8 36.74 CCCCCC 0.75
+text 59.24 594.07 49.5 11 333333 mplus1mn-regular "x^2 + y^2"
+stroke 48.24 30 498.8 0 DDDDDD 0.25
+text 49.24 14.26 5.03 9 333333 NotoSerif "2"
+page 3 595.28 841.89
+text 48.24 793.93 104.93 10.5 333333 NotoSerif "After the page break."
+stroke 48.24 30 498.8 0 DDDDDD 0.25
+text 541.01 14.26 5.03 9 333333 NotoSerif "3"

@@ -28,9 +28,16 @@ func convertFile(t *testing.T, path string, attrs map[string]string) ([]byte, *l
 	}
 	log := &logCollector{t: t}
 	conv := converter.New(log.Log)
-	doc := asciidoc.Parse(string(src), asciidoc.Options{Attributes: attrs, InputFile: path, Logger: log, Inline: conv})
+	doc, err := asciidoc.Parse(string(src), asciidoc.Options{Attributes: attrs, InputFile: path, Logger: log, Inline: conv})
+	if err != nil {
+		t.Fatal(err)
+	}
 	var buf bytes.Buffer
-	if _, err := conv.Convert(doc).WriteTo(&buf); err != nil {
+	out, err := conv.Convert(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := out.WriteTo(&buf); err != nil {
 		t.Fatal(err)
 	}
 	return buf.Bytes(), log
@@ -40,9 +47,16 @@ func convertString(t *testing.T, src string, attrs map[string]string) ([]byte, *
 	t.Helper()
 	log := &logCollector{t: t}
 	conv := converter.New(log.Log)
-	doc := asciidoc.Parse(src, asciidoc.Options{Attributes: attrs, Logger: log, Inline: conv, BaseDir: t.TempDir()})
+	doc, err := asciidoc.Parse(src, asciidoc.Options{Attributes: attrs, Logger: log, Inline: conv, BaseDir: t.TempDir()})
+	if err != nil {
+		t.Fatal(err)
+	}
 	var buf bytes.Buffer
-	if _, err := conv.Convert(doc).WriteTo(&buf); err != nil {
+	out, err := conv.Convert(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := out.WriteTo(&buf); err != nil {
 		t.Fatal(err)
 	}
 	return buf.Bytes(), log

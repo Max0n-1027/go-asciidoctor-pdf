@@ -1,0 +1,94 @@
+page 1 595.28 841.89
+text 249.03 777.05 97.23 27 333333 NotoSerif-Bold "Images"
+fill 58.24 708.37 60 40 336699
+stroke 58.24 708.37 60 40 333333 2
+stroke 138.24 708.37 40 40 CC0000 3
+fill 148.24 722.37 20 12 FFA500
+fill 208.24 708.37 70 40 FFFF00
+fill 68.24 667.87 11.82 10.5 008000
+fill 91.88 663.71 11.82 10.5 800080
+stroke 64.07 636.67 33.37 18.07 008080 1.2
+fill 148.24 630.87 116.67 67.5 EEEEEE
+stroke 148.24 630.87 116.67 67.5 000000 1
+fill 58.24 618.37 80 20 pattern
+text 158.24 623.37 0 12 222222 Helvetica "Plain "
+text 188.25 623.37 0 12 FF0000 Helvetica-Bold "bold"
+text 265.24 606.37 0 9 000000 Times-Roman "end"
+text 48.24 583 78.52 9.98 333333 NotoSerif-Italic "Fig. 1. A drawing"
+fill 256.39 548.63 22.5 15 336699
+stroke 256.39 548.63 22.5 15 333333 0.75
+stroke 286.39 548.63 15 15 CC0000 1.13
+fill 290.14 553.88 7.5 4.5 FFA500
+fill 312.64 548.63 26.25 15 FFFF00
+fill 260.14 533.44 4.43 3.94 008000
+fill 269 531.88 4.43 3.94 800080
+stroke 258.58 521.74 12.51 6.78 008080 0.45
+fill 290.14 519.57 43.75 25.31 EEEEEE
+stroke 290.14 519.57 43.75 25.31 000000 0.38
+fill 256.39 514.88 30 7.5 pattern
+text 293.89 516.75 0 4.5 222222 Helvetica "Plain "
+text 305.14 516.75 0 4.5 FF0000 Helvetica-Bold "bold"
+text 334.02 510.38 0 3.38 000000 Times-Roman "end"
+image 475.04 441.38 72 54
+text 48.24 417.42 0 10.5 333333 NotoSerif "Inline "
+image 80.58 418.11 9 6.75
+text 89.58 417.42 0 10.5 333333 NotoSerif " and "
+fill 115.02 424.17 5.35 3.57 336699
+stroke 115.02 424.17 5.35 3.57 333333 0.18
+stroke 122.16 424.17 3.57 3.57 CC0000 0.27
+fill 123.05 425.42 1.78 1.07 FFA500
+fill 128.41 424.17 6.25 3.57 FFFF00
+fill 115.91 420.55 1.05 0.94 008000
+fill 118.02 420.18 1.05 0.94 800080
+stroke 115.54 417.77 2.98 1.61 008080 0.11
+fill 123.05 417.25 10.41 6.02 EEEEEE
+stroke 123.05 417.25 10.41 6.02 000000 0.09
+fill 115.02 416.13 7.14 1.78 pattern
+text 123.95 416.58 0 1.07 222222 Helvetica "Plain "
+text 126.63 416.58 0 1.07 FF0000 Helvetica-Bold "bold"
+text 133.5 415.06 0 0.8 000000 Times-Roman "end"
+text 135.55 417.42 45.95 10.5 333333 NotoSerif " pictures."
+image 48.24 379.1 30 22.5
+text 48.24 355.14 131.8 10.5 333333 NotoSerif "This text follows a picture."
+image 48.24 294.32 60 45
+text 120.24 327.36 426.8 10.5 333333 NotoSerif "A paragraph next to a floating picture. The lines are short until they pass the bottom"
+text 120.24 311.58 362.03 10.5 333333 NotoSerif "edge of the picture, and then they use the whole width of the page again."
+fill 48.24 260.54 249.4 21.78 FFFFFF
+fill 297.64 260.54 249.4 21.78 FFFFFF
+fill 48.24 173.41 249.4 87.13 FFFFFF
+fill 297.64 173.41 249.4 87.13 FFFFFF
+stroke 48.24 282.32 249.4 0 DDDDDD 0.5
+stroke 48.24 260.54 249.4 0 DDDDDD 1.25
+stroke 48.24 259.91 0 22.66 DDDDDD 0.5
+stroke 297.64 259.91 0 22.66 DDDDDD 0.5
+image 51.24 262.99 22.5 16.88
+stroke 297.64 282.32 249.4 0 DDDDDD 0.5
+stroke 297.64 260.54 249.4 0 DDDDDD 1.25
+stroke 297.64 259.91 0 22.66 DDDDDD 0.5
+stroke 547.04 259.91 0 22.66 DDDDDD 0.5
+text 300.64 267.36 21.24 10.5 333333 NotoSerif-Bold "text"
+stroke 48.24 260.54 249.4 0 DDDDDD 1.25
+stroke 48.24 173.41 249.4 0 DDDDDD 0.5
+stroke 48.24 173.16 0 88.01 DDDDDD 0.5
+stroke 297.64 173.16 0 88.01 DDDDDD 0.5
+fill 56.31 232.18 30.42 20.28 336699
+stroke 56.31 232.18 30.42 20.28 333333 1.01
+stroke 96.88 232.18 20.28 20.28 CC0000 1.52
+fill 101.95 239.28 10.14 6.08 FFA500
+fill 132.37 232.18 35.5 20.28 FFFF00
+fill 61.38 211.65 5.99 5.32 008000
+fill 73.37 209.54 5.99 5.32 800080
+stroke 59.27 195.82 16.92 9.16 008080 0.61
+fill 101.95 192.89 59.16 34.23 EEEEEE
+stroke 101.95 192.89 59.16 34.23 000000 0.51
+fill 56.31 186.55 40.57 10.14 pattern
+text 107.02 189.08 0 6.08 222222 Helvetica "Plain "
+text 122.24 189.08 0 6.08 FF0000 Helvetica-Bold "bold"
+text 161.28 180.46 0 4.56 000000 Times-Roman "end"
+stroke 297.64 260.54 249.4 0 DDDDDD 1.25
+stroke 297.64 173.41 249.4 0 DDDDDD 0.5
+stroke 297.64 173.16 0 88.01 DDDDDD 0.5
+stroke 547.04 173.16 0 88.01 DDDDDD 0.5
+text 300.64 245.58 26.53 10.5 333333 NotoSerif "more"
+stroke 48.24 30 498.8 0 DDDDDD 0.25
+text 541.01 14.26 5.03 9 333333 NotoSerif "1"

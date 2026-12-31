@@ -21,8 +21,14 @@ func convertWithFixtures(t *testing.T, src string, attrs map[string]string) (*pd
 	}
 	log := &logCollector{t: t}
 	conv := converter.New(log.Log)
-	doc := asciidoc.Parse(src, asciidoc.Options{Attributes: attrs, BaseDir: dir, Logger: log, Inline: conv})
-	out := conv.Convert(doc)
+	doc, err := asciidoc.Parse(src, asciidoc.Options{Attributes: attrs, BaseDir: dir, Logger: log, Inline: conv})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := conv.Convert(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
 	var buf bytes.Buffer
 	if _, err := out.WriteTo(&buf); err != nil {
 		t.Fatal(err)
@@ -133,7 +139,7 @@ func TestImportPDFWithoutPages(t *testing.T) {
 	}
 	labels := map[string]int{}
 	for _, item := range d.Outline {
-		labels[item.Title] = item.Page
+		labels[item.Title] = item.Dest.Page
 	}
 	if labels["Before"] != 0 || labels["After"] != 1 {
 		t.Errorf("outline = %v", labels)
@@ -180,7 +186,7 @@ func TestPDFCoverPages(t *testing.T) {
 	expectColors(t, d, blue, "-")
 	d, _ = convertWithFixtures(t, ":front-cover-image: image:red-green-blue.pdf[page=10]\n\none\n\n<<<\n\ntwo\n", nil)
 	expectColors(t, d, "-", "-")
-	if len(d.Outline) == 0 || d.Outline[0].Title != "Untitled" || d.Outline[0].Page != 0 {
+	if len(d.Outline) == 0 || d.Outline[0].Title != "Untitled" || d.Outline[0].Dest.Page != 0 {
 		t.Errorf("outline = %+v", d.Outline)
 	}
 	d, _ = convertWithFixtures(t, ":back-cover-image: image:red-green-blue.pdf[page=3]\n\ncontent\n", nil)

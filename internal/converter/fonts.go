@@ -15,157 +15,150 @@ import (
 
 type fontKey struct{ family, style string }
 
+// fontSet はテーマのフォントカタログに従ってフォントを読み込みます。
 type fontSet struct {
-	c       *Converter
-	catalog theme.FontCatalog
-	dirs    []string
-	loaded  map[fontKey]*pdf.Font
-	failed  map[fontKey]bool
-	warned  map[string]bool
+	register func(*pdf.Font)
+	// files はカタログのフォントの実体です (同じファイルは 1 度だけ解析する)
+	files  map[string]map[string]string
+	parsed map[string]*pdf.Font
+	loaded map[fontKey]*pdf.Font
+	dirs   []string
 }
 
-// 標準 14 フォント (AFM) は未対応のため、同梱フォントで代替する
-var builtinSubstitutes = map[string][2]string{
-	"Helvetica":   {"Noto Sans", "notosans"},
-	"Times-Roman": {"Noto Serif", "notoserif"},
-	"Courier":     {"M+ 1mn", "mplus1mn"},
+// builtinFamilies は標準 14 フォントのうち、スタイルを切り替えられるファミリーです。
+var builtinFamilies = map[string]map[string]string{
+	"Courier":     {"normal": "Courier", "bold": "Courier-Bold", "italic": "Courier-Oblique", "bold_italic": "Courier-BoldOblique"},
+	"Helvetica":   {"normal": "Helvetica", "bold": "Helvetica-Bold", "italic": "Helvetica-Oblique", "bold_italic": "Helvetica-BoldOblique"},
+	"Times-Roman": {"normal": "Times-Roman", "bold": "Times-Bold", "italic": "Times-Italic", "bold_italic": "Times-BoldItalic"},
 }
 
-func newFontSet(c *Converter, catalog theme.FontCatalog, fontsDir string) *fontSet {
-	fs := &fontSet{c: c, catalog: theme.FontCatalog{}, loaded: map[fontKey]*pdf.Font{}, failed: map[fontKey]bool{}, warned: map[string]bool{}}
-	for k, v := range catalog {
-		fs.catalog[k] = v
+// newFontSet はカタログのフォントをフォントディレクトリから探します。見つからないフォントがあれば変換を中止します。
+func newFontSet(catalog theme.FontCatalog, fontsDir string, register func(*pdf.Font)) *fontSet {
+	fs := &fontSet{register: register, files: map[string]map[string]string{}, parsed: map[string]*pdf.Font{}, loaded: map[fontKey]*pdf.Font{}}
+	separators := strings.NewReplacer(";", "\x00", ",", "\x00")
+	names := strings.Split(separators.Replace(fontsDir), "\x00")
+	for _, dir := range names {
+		if dir == "" {
+			dir = data.FontsDirToken
+		}
+		fs.dirs = append(fs.dirs, dir)
 	}
-	sep := ";"
-	if !strings.Contains(fontsDir, ";") && strings.Contains(fontsDir, ",") {
-		sep = ","
-	}
-	for _, d := range strings.Split(fontsDir, sep) {
-		if d = strings.TrimSpace(d); d != "" {
-			fs.dirs = append(fs.dirs, d)
+	for family, styles := range catalog {
+		fs.files[family] = map[string]string{}
+		for style, path := range styles {
+			found, ok := fs.locate(path)
+			if !ok {
+				msg := path + " not found"
+				if !filepath.IsAbs(path) {
+					msg += " in " + strings.Join(names, " or ")
+				}
+				panic(fatalError{"No such file or directory - " + msg})
+			}
+			fs.files[family][style] = found
 		}
 	}
 	return fs
 }
 
-func (fs *fontSet) read(path string) ([]byte, error) {
-	if strings.HasPrefix(path, data.FontsDirToken) {
-		name := strings.TrimLeft(path[len(data.FontsDirToken):], "/\\")
-		if b, ok := data.Font(name); ok {
-			return b, nil
+// locate はフォントファイルの場所を返します。
+func (fs *fontSet) locate(path string) (string, bool) {
+	exists := func(p string) bool {
+		if name, bundled := bundledFont(p); bundled {
+			_, ok := data.Font(name)
+			return ok
 		}
-		return nil, fmt.Errorf("%s not found in bundled fonts", name)
+		f, err := os.Open(p)
+		if err != nil {
+			return false
+		}
+		f.Close()
+		return true
 	}
-	if filepath.IsAbs(path) {
-		return os.ReadFile(path)
+	if _, bundled := bundledFont(path); bundled || filepath.IsAbs(path) {
+		return path, exists(path)
 	}
 	for _, dir := range fs.dirs {
-		if dir == data.FontsDirToken {
-			if b, ok := data.Font(path); ok {
-				return b, nil
-			}
-			continue
-		}
-		if b, err := os.ReadFile(filepath.Join(dir, path)); err == nil {
-			return b, nil
+		if p := filepath.Join(dir, path); exists(p) {
+			return p, true
 		}
 	}
-	return nil, fmt.Errorf("%s not found in %s", path, strings.Join(fs.dirs, string(os.PathListSeparator)))
+	return "", false
+}
+
+// bundledFont は同梱フォントのディレクトリを指すパスからファイル名を取り出します。
+func bundledFont(path string) (string, bool) {
+	name, ok := strings.CutPrefix(path, data.FontsDirToken)
+	return strings.TrimLeft(filepath.ToSlash(name), "/"), ok
 }
 
 // get はファミリーとスタイル (normal / bold / italic / bold_italic) からフォントを返します。
 func (fs *fontSet) get(family, style string) *pdf.Font {
-	if style == "" {
-		style = "normal"
-	}
 	key := fontKey{family, style}
 	if f, ok := fs.loaded[key]; ok {
 		return f
 	}
-	if fs.failed[key] {
-		return nil
-	}
-	styles, ok := fs.catalog[family]
-	if !ok {
-		if _, isIcon := data.IconFonts[family]; isIcon {
-			// アイコンフォントはスタイルに関係なく同じフォントを使う
-			if f, loaded := fs.loaded[fontKey{family, "normal"}]; loaded {
-				fs.loaded[key] = f
-				return f
-			}
-			raw, _ := data.IconFont(family)
-			f, err := pdf.ParseFont(raw)
-			if err != nil {
-				fs.c.logf("ERROR", "could not load icon font %s: %v", family, err)
-				fs.failed[key] = true
-				return nil
-			}
-			fs.c.pdf.RegisterFont(f)
-			fs.loaded[fontKey{family, "normal"}] = f
-			fs.loaded[key] = f
-			return f
-		}
-	}
-	if !ok {
-		if sub, isBuiltin := builtinSubstitutes[family]; isBuiltin {
-			if !fs.warned[family] {
-				fs.warned[family] = true
-				fs.c.logf("WARN", "built-in (AFM) font %s is not supported yet; substituting %s", family, sub[0])
-			}
-			styles = map[string]string{}
-			for _, s := range []string{"normal", "bold", "italic", "bold_italic"} {
-				name := s
-				if s == "normal" {
-					name = "regular"
-				}
-				styles[s] = data.FontsDirToken + "/" + sub[1] + "-" + name + "-subset.ttf"
-			}
-			fs.catalog[family] = styles
-		} else {
-			if !fs.warned[family] {
-				fs.warned[family] = true
-				fs.c.logf("ERROR", "font family %s is not registered in the theme font catalog", family)
-			}
-			fs.failed[key] = true
-			return nil
-		}
-	}
-	path, ok := styles[style]
-	if !ok {
-		path, ok = styles["normal"]
+	f := fs.load(family, style)
+	fs.loaded[key] = f
+	return f
+}
+
+func (fs *fontSet) load(family, style string) *pdf.Font {
+	if styles, ok := fs.files[family]; ok {
+		path, ok := styles[style]
 		if !ok {
-			for _, p := range styles {
-				path, ok = p, true
-				break
+			panic(unknownFont(family, style))
+		}
+		return fs.parse(path, func() ([]byte, error) {
+			if name, bundled := bundledFont(path); bundled {
+				raw, _ := data.Font(name)
+				return raw, nil
 			}
-		}
+			return os.ReadFile(path)
+		})
 	}
-	if !ok {
-		fs.failed[key] = true
-		return nil
+	if _, isIcon := data.IconFonts[family]; isIcon {
+		// アイコンフォントはスタイルに関係なく同じフォントを使う
+		return fs.parse("icon:"+family, func() ([]byte, error) {
+			raw, _ := data.IconFont(family)
+			return raw, nil
+		})
 	}
-	// 同じファイルを指す別スタイルはフォントを共有する
-	for k, f := range fs.loaded {
-		if k.family == family && fs.catalog[family][k.style] == path {
-			fs.loaded[key] = f
-			return f
-		}
+	name := family
+	if styles, ok := builtinFamilies[family]; ok {
+		name = styles[style]
 	}
-	raw, err := fs.read(path)
+	if !pdf.IsBuiltinFont(name) {
+		panic(unknownFont(family, style))
+	}
+	if f, ok := fs.parsed[name]; ok {
+		return f
+	}
+	raw, _ := data.Font("afm/" + name + ".afm")
+	f := pdf.ParseAFM(raw)
+	fs.register(f)
+	fs.parsed[name] = f
+	return f
+}
+
+func (fs *fontSet) parse(id string, read func() ([]byte, error)) *pdf.Font {
+	if f, ok := fs.parsed[id]; ok {
+		return f
+	}
+	raw, err := read()
 	if err != nil {
-		fs.c.logf("ERROR", "could not load font %s (%s): %v", family, style, err)
-		fs.failed[key] = true
-		return nil
+		panic(fatalError{err.Error()})
 	}
 	f, err := pdf.ParseFont(raw)
 	if err != nil {
-		fs.c.logf("ERROR", "could not parse font %s (%s): %v", path, style, err)
-		fs.failed[key] = true
-		return nil
+		panic(fatalError{fmt.Sprintf("could not parse font %s: %v", id, err)})
 	}
-	fs.c.pdf.RegisterFont(f)
-	fs.loaded[key] = f
+	fs.register(f)
+	fs.parsed[id] = f
 	return f
+}
+
+func unknownFont(family, style string) fatalError {
+	return fatalError{fmt.Sprintf("%s (%s) is not a known font.", family, style)}
 }
 
 // styleName は太字・斜体の組み合わせからスタイル名を返します。
@@ -195,5 +188,5 @@ func lineGap(f *pdf.Font, size float64) float64 {
 }
 
 func fontHeight(f *pdf.Font, size float64) float64 {
-	return ascender(f, size) + descender(f, size) + lineGap(f, size)
+	return float64(f.Scaled1000(f.Ascent)-f.Scaled1000(f.Descent)+f.Scaled1000(f.LineGap)) / 1000 * size
 }

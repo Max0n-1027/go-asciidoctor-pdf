@@ -1,0 +1,30 @@
+page 1 419.53 595.28
+text 141.49 252.44 244.03 27 999999 NotoSerif "Themed Document"
+text 317.28 217.97 68.24 13 181818 NotoSerif "Doc Writer"
+page 2 419.53 595.28
+text 34.02 535.67 59.44 16 336699 NotoSerif-Bold "Section"
+stroke 34.02 531 167.25 0 999999 0.5
+text 34.02 509.95 167.25 9 333333 NotoSerif "Hyphenation splits extraordinarily"
+text 34.02 496.42 167.25 9 333333 NotoSerif "complicated terminology whenever"
+text 34.02 482.89 167.25 9 333333 NotoSerif "the available horizontal measurement"
+text 34.02 469.37 167.25 9 333333 NotoSerif "proves insufficient for uninterrupted"
+text 34.02 455.84 56.76 9 333333 NotoSerif "presentation."
+fill 34.02 425.58 167.25 14.99 EEEEEE
+text 99.55 429.21 36.18 9.98 333333 NotoSerif-Italic "Caption"
+fill 34.02 355.36 167.25 66.22 F5F5F5
+stroke 34.02 355.36 167.25 66.22 CCCCCC 0.75
+text 45.02 398.76 77 11 333333 mplus1mn-regular "def hello name"
+text 45.02 384.02 132 11 333333 mplus1mn-regular "\u00a0 puts \"Hello, #{name}!\""
+text 45.02 369.28 16.5 11 333333 mplus1mn-regular "end"
+text 34.02 319.34 99.29 18 336699 NotoSerif-Bold "Subsection"
+fill 34.02 246.22 167.25 57.06 F5F5F5
+text 40.02 282.47 101.36 13 333333 NotoSerif "A themed quote."
+text 40.02 255.49 41.51 9 999999 NotoSerif "— Author"
+text 44.06 223.96 2.75 9 336699 NotoSerif "•"
+text 52.02 223.96 17.66 9 333333 NotoSerif "first"
+text 44.06 204.44 2.75 9 336699 NotoSerif "•"
+text 52.02 204.44 29.82 9 333333 NotoSerif "second"
+text 34.02 575.56 63.27 7 333333 NotoSerif "Themed Document"
+text 361.27 575.56 24.24 7 333333 NotoSerif "Section"
+stroke 34.02 30 351.5 0 DDDDDD 0.25
+text 379.48 14.26 5.03 9 333333 NotoSerif "1"

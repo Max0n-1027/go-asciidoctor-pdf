@@ -9,7 +9,8 @@ import (
 )
 
 // ImportedPage は他の PDF から取り込んだページです。
-// 元のページの内容を Form XObject として包み、出力側のページに描画します (prawn-templates の import_page 相当)。
+// 上に何も描かないページは元の内容とリソースをそのままコピーし、描く場合は Form XObject として包んで配置します
+// (リソース名の衝突を避けるため)。
 type ImportedPage struct {
 	// MediaBox は元のページの MediaBox です ([左下 x, 左下 y, 右上 x, 右上 y])。
 	MediaBox [4]float64
@@ -19,6 +20,7 @@ type ImportedPage struct {
 
 	src       *Reader
 	content   []byte
+	streams   any
 	resources any
 	group     any
 	annots    []any
@@ -51,7 +53,7 @@ func (d *Document) ImportPage(r *Reader, index int) (*ImportedPage, error) {
 		return nil, fmt.Errorf("page %d not found", index+1)
 	}
 	pd := pages[index]
-	ip := &ImportedPage{src: r, Boxes: map[string][4]float64{}, resources: pd["Resources"], group: pd["Group"]}
+	ip := &ImportedPage{src: r, Boxes: map[string][4]float64{}, streams: pd["Contents"], resources: pd["Resources"], group: pd["Group"]}
 	mb, ok := r.rect(pd["MediaBox"])
 	if !ok {
 		mb = [4]float64{0, 0, 612, 792}
@@ -63,14 +65,29 @@ func (d *Document) ImportPage(r *Reader, index int) (*ImportedPage, error) {
 		}
 	}
 	ip.Rotate = ((r.intOf(pd["Rotate"], 0)%360)/90*90 + 360) % 360
-	switch c := r.resolve(pd["Contents"]).(type) {
+	content, err := r.pageContent(pd)
+	if err != nil {
+		return nil, err
+	}
+	ip.content = content
+	if annots, ok := r.resolve(pd["Annots"]).(Array); ok {
+		ip.annots = annots
+	}
+	ip.resName = d.AddResource("XObject", "Imp", func(b *Builder) int { return b.w.formXObject(ip) })
+	d.importCache[key] = ip
+	if r.version > d.Version && r.version <= "2.0" {
+		d.Version = r.version
+	}
+	return ip, nil
+}
+
+// pageContent はページの内容ストリームを復号し、分割されていればつないで返します。
+func (r *Reader) pageContent(page Dict) ([]byte, error) {
+	switch c := r.resolve(page["Contents"]).(type) {
 	case *Stream:
-		data, err := r.Decode(c)
-		if err != nil {
-			return nil, err
-		}
-		ip.content = data
+		return r.Decode(c)
 	case Array:
+		var content []byte
 		for _, e := range c {
 			s, ok := r.resolve(e).(*Stream)
 			if !ok {
@@ -80,22 +97,13 @@ func (d *Document) ImportPage(r *Reader, index int) (*ImportedPage, error) {
 			if err != nil {
 				return nil, err
 			}
-			ip.content = append(append(ip.content, data...), '\n')
+			content = append(append(content, data...), '\n')
 		}
+		return content, nil
 	case nil:
-	default:
-		return nil, errors.New("invalid page contents")
+		return nil, nil
 	}
-	if annots, ok := r.resolve(pd["Annots"]).(Array); ok {
-		ip.annots = annots
-	}
-	d.imports = append(d.imports, ip)
-	ip.resName = "Imp" + strconv.Itoa(len(d.imports))
-	d.importCache[key] = ip
-	if r.version > d.Version && r.version <= "2.0" {
-		d.Version = r.version
-	}
-	return ip, nil
+	return nil, errors.New("invalid page contents")
 }
 
 // copier は取り込み元の PDF のオブジェクトを出力側にコピーします。
@@ -146,17 +154,22 @@ func (cp *copier) flush() {
 		id := cp.ids[num]
 		switch obj := cp.r.get(num).(type) {
 		case *Stream:
-			dict := Dict{}
-			for k, v := range obj.Dict {
-				if k != "Length" {
-					dict[k] = v
-				}
-			}
-			cp.w.objs[id-1] = rawStream(strings.TrimSuffix(strings.TrimPrefix(cp.ser(dict), "<<"), ">>"), obj.Data)
+			cp.w.setRawStream(id, cp.streamDict(obj), obj.Data)
 		default:
 			cp.w.set(id, cp.ser(obj))
 		}
 	}
+}
+
+// streamDict はストリームの辞書の項目 (Length を除く) を書き出します。
+func (cp *copier) streamDict(s *Stream) string {
+	dict := Dict{}
+	for k, v := range s.Dict {
+		if k != "Length" {
+			dict[k] = v
+		}
+	}
+	return strings.TrimSuffix(strings.TrimPrefix(cp.ser(dict), "<<"), ">>")
 }
 
 func encodeName(n Name) string {
@@ -217,15 +230,7 @@ func (cp *copier) ser(v any) string {
 		return b.String()
 	case *Stream:
 		// ストリームは直接値にできないので間接オブジェクトとして書き出す
-		id := cp.w.alloc()
-		dict := Dict{}
-		for k, v := range x.Dict {
-			if k != "Length" {
-				dict[k] = v
-			}
-		}
-		cp.w.objs[id-1] = rawStream(strings.TrimSuffix(strings.TrimPrefix(cp.ser(dict), "<<"), ">>"), x.Data)
-		return strconv.Itoa(id) + " 0 R"
+		return strconv.Itoa(cp.w.addRawStream(cp.streamDict(x), x.Data)) + " 0 R"
 	}
 	return "null"
 }
@@ -262,36 +267,38 @@ func (cp *copier) annotation(v any) int {
 	return cp.w.add(cp.ser(out))
 }
 
-// writeImports は取り込んだページの Form XObject を書き出し、XObject リソースの項目を返します。
-func (d *Document) writeImports(w *writer) (string, map[*Reader]*copier) {
-	copiers := map[*Reader]*copier{}
-	used := map[*ImportedPage]bool{}
-	for _, p := range d.Pages {
-		if p.Import != nil {
-			used[p.Import] = true
-		}
+func (w *docWriter) copier(r *Reader) *copier {
+	cp := w.copiers[r]
+	if cp == nil {
+		cp = newCopier(w.writer, r)
+		w.copiers[r] = cp
 	}
-	var res strings.Builder
-	for _, ip := range d.imports {
-		if !used[ip] {
-			continue
-		}
-		cp := copiers[ip.src]
-		if cp == nil {
-			cp = newCopier(w, ip.src)
-			copiers[ip.src] = cp
-		}
-		resources := "<< >>"
-		if ip.resources != nil {
-			resources = cp.ser(ip.resources)
-		}
-		mb := ip.MediaBox
-		dict := fmt.Sprintf("/Type /XObject /Subtype /Form /FormType 1 /BBox [%s %s %s %s] /Resources %s", num(mb[0]), num(mb[1]), num(mb[2]), num(mb[3]), resources)
-		if ip.group != nil {
-			dict += " /Group " + cp.ser(ip.group)
-		}
-		id := w.addStream(dict, ip.content, true)
-		fmt.Fprintf(&res, "/%s %d 0 R ", ip.resName, id)
+	return cp
+}
+
+// serOr は値を書き出します。値がなければ空の辞書や配列などの def を返します。
+func (cp *copier) serOr(v any, def string) string {
+	if v == nil {
+		return def
 	}
-	return res.String(), copiers
+	return cp.ser(v)
+}
+
+// copyContents は取り込んだページの内容ストリームへの参照を配列として返します。
+func (w *docWriter) copyContents(ip *ImportedPage) string {
+	cp := w.copier(ip.src)
+	if streams, ok := ip.src.resolve(ip.streams).(Array); ok {
+		return cp.ser(streams)
+	}
+	return "[" + cp.serOr(ip.streams, "") + "]"
+}
+
+// formXObject は取り込んだページを Form XObject として書き出し、その番号を返します。
+func (w *docWriter) formXObject(ip *ImportedPage) int {
+	cp := w.copier(ip.src)
+	dict := fmt.Sprintf("/Type /XObject /Subtype /Form /FormType 1 /BBox %s /Resources %s", box(ip.MediaBox), cp.serOr(ip.resources, "<< >>"))
+	if ip.group != nil {
+		dict += " /Group " + cp.ser(ip.group)
+	}
+	return w.addStream(dict, ip.content, w.doc.Compress)
 }

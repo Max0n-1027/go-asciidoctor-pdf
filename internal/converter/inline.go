@@ -1,13 +1,14 @@
 package converter
 
 import (
-	"fmt"
+	"cmp"
 	"regexp"
-	"sort"
-	"strconv"
+	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/Max0n-1027/go-asciidoctor-pdf/internal/asciidoc"
+	"github.com/Max0n-1027/go-asciidoctor-pdf/internal/theme"
 )
 
 // ConvertInline はインライン要素を擬似 HTML に変換します (asciidoc.InlineConverter の実装)。
@@ -28,26 +29,13 @@ func (c *Converter) ConvertInline(n *asciidoc.Inline) string {
 		content := c.theme.StrOr("button_content", "%s")
 		return "<button>" + strings.Replace(content, "%s", n.Text, 1) + "</button>"
 	case "kbd":
-		if len(n.List) == 1 {
-			return "<kbd>" + n.List[0] + "</kbd>"
-		}
-		parts := make([]string, len(n.List))
-		for i, k := range n.List {
-			parts[i] = "<kbd>" + k + "</kbd>"
-		}
-		return strings.Join(parts, c.theme.Str("kbd_separator_content"))
+		return "<kbd>" + strings.Join(n.List, "</kbd>"+c.theme.Str("kbd_separator_content")+"<kbd>") + "</kbd>"
 	case "menu":
-		caret := c.theme.Str("menu_caret_content")
-		menu := n.Attrs["menu"]
-		item, hasItem := n.Attrs["menuitem"]
-		switch {
-		case len(n.List) > 0:
-			parts := append(append([]string{menu}, n.List...), item)
-			return "<menu>" + strings.Join(parts, caret) + "</menu>"
-		case hasItem:
-			return "<menu>" + menu + caret + item + "</menu>"
+		parts := append([]string{n.Attrs["menu"]}, n.List...)
+		if item, ok := n.Attrs["menuitem"]; ok {
+			parts = append(parts, item)
 		}
-		return "<menu>" + menu + "</menu>"
+		return "<menu>" + strings.Join(parts, c.theme.Str("menu_caret_content")) + "</menu>"
 	case "callout":
 		return c.inlineCallout(n)
 	case "indexterm":
@@ -56,50 +44,41 @@ func (c *Converter) ConvertInline(n *asciidoc.Inline) string {
 	return n.Text
 }
 
+// quotedTags は、書式の種類に対応するタグです。
+var quotedTags = map[string]string{"emphasis": "em", "strong": "strong", "monospaced": "code", "asciimath": "code", "latexmath": "code",
+	"superscript": "sup", "subscript": "sub", "mark": "mark"}
+
 func (c *Converter) inlineQuoted(n *asciidoc.Inline) string {
-	open, close := "", ""
-	isTag, quotes := false, false
-	switch n.Type {
-	case "emphasis":
-		open, close, isTag = "<em>", "</em>", true
-	case "strong":
-		open, close, isTag = "<strong>", "</strong>", true
-	case "monospaced", "asciimath", "latexmath":
-		open, close, isTag = "<code>", "</code>", true
-	case "superscript":
-		open, close, isTag = "<sup>", "</sup>", true
-	case "subscript":
-		open, close, isTag = "<sub>", "</sub>", true
-	case "double":
-		q := c.quotes()
-		open, close, quotes = q[0], q[1], true
-	case "single":
-		q := c.quotes()
-		open, close, quotes = q[2], q[3], true
-	case "mark":
-		open, close, isTag = "<mark>", "</mark>", true
-	}
-	inner := n.Text
-	if quotes && len(inner) > 3 && strings.HasSuffix(inner, "...") && !strings.HasSuffix(inner[:len(inner)-3], "\\") {
-		inner = inner[:len(inner)-3] + "&#8230;"
-	}
-	var out string
+	class := ""
 	if roles := n.Role(); roles != "" {
-		if isTag {
-			out = open[:len(open)-1] + ` class="` + roles + `">` + inner + close
-		} else {
-			out = `<span class="` + roles + `">` + open + inner + close + "</span>"
-		}
+		class = ` class="` + roles + `"`
+	}
+	text := n.Text
+	if tag, ok := quotedTags[n.Type]; ok {
+		text = "<" + tag + class + ">" + text + "</" + tag + ">"
 	} else {
-		out = open + inner + close
+		if n.Type == "double" || n.Type == "single" {
+			quotes := c.quotes()
+			open, close := quotes[0], quotes[1]
+			if n.Type == "single" {
+				open, close = quotes[2], quotes[3]
+			}
+			if rest, ok := strings.CutSuffix(text, "..."); ok && rest != "" && !strings.HasSuffix(rest, `\`) {
+				text = rest + "&#8230;"
+			}
+			text = open + text + close
+		}
+		if class != "" {
+			text = "<span" + class + ">" + text + "</span>"
+		}
 	}
 	if n.ID != "" {
-		return `<a id="` + c.deriveAnchorFromID(n.ID, "") + `">` + dummyText + "</a>" + out
+		return c.anchorElement(n.ID) + text
 	}
-	return out
+	return text
 }
 
-var uriBreakCharsRx = regexp.MustCompile(`(/|\?|&amp;|#)(.)`)
+var uriBreakCharsRx = regexp.MustCompile(`/|\?|&amp;|#`)
 
 // breakableURI は URI の区切り文字の後ろに改行可能位置 (ゼロ幅スペース) を挿入します。
 func breakableURI(uri string) string {
@@ -110,140 +89,132 @@ func breakableURI(uri string) string {
 	if address == "" {
 		return uri
 	}
-	for i := 0; i < 2; i++ {
-		address = uriBreakCharsRx.ReplaceAllString(address, "${1}"+zwsp+"${2}")
+	var b strings.Builder
+	pos := 0
+	for _, m := range uriBreakCharsRx.FindAllStringIndex(address, -1) {
+		b.WriteString(address[pos:m[1]])
+		// 区切りの後ろに 2 文字以上残るときだけ改行できるようにする
+		if utf8.RuneCountInString(address[m[1]:]) > 1 && address[m[1]] != '\n' {
+			b.WriteString(zwsp)
+		}
+		pos = m[1]
 	}
-	return scheme + address
+	return scheme + b.String() + address[pos:]
 }
 
 func (c *Converter) inlineAnchor(n *asciidoc.Inline) string {
-	doc := n.Doc
-	target := n.Target
 	switch n.Type {
 	case "link":
-		anchor := ""
-		if n.ID != "" {
-			anchor = `<a id="` + c.deriveAnchorFromID(n.ID, "") + `">` + dummyText + "</a>"
-		}
-		role := n.Role()
-		classAttr := ""
-		if role != "" {
-			classAttr = ` class="` + role + `"`
-		}
-		text := n.Text
-		bareTarget := target
-		media := doc.AttrOr("media", "screen")
-		if media != "screen" && strings.HasPrefix(target, "mailto:") {
-			if target[7:] == text {
-				if role != "" {
-					role += " bare"
-				} else {
-					role = "bare"
-				}
-			}
-			if doc.HasAttr("hide-uri-scheme") {
-				bareTarget = target[7:]
-			}
-		}
-		roles := strings.Fields(role)
-		isBare := false
-		noBreak := false
-		for _, r := range roles {
-			if r == "bare" {
-				isBare = true
-			}
-			if r == "nobreak" {
-				noBreak = true
-			}
-		}
-		switch {
-		case isBare:
-			if !noBreak {
-				text = breakableURI(text)
-			}
-			return anchor + `<a href="` + target + `"` + classAttr + ">" + text + "</a>"
-		case doc.HasAttr("show-link-uri") || (media != "screen" && doc.AttrUnspecified("show-link-uri")):
-			if doc.HasAttr("hide-uri-scheme") {
-				if i := strings.Index(bareTarget, "://"); i >= 0 {
-					bareTarget = bareTarget[i+3:]
-				}
-			}
-			return anchor + `<a href="` + target + `"` + classAttr + ">" + text + `</a> [<font size="0.85em">` + breakableURI(bareTarget) + "</font>&#93;"
-		}
-		return anchor + `<a href="` + target + `"` + classAttr + ">" + text + "</a>"
+		return c.inlineLink(n)
 	case "xref":
-		if path, ok := n.Attrs["path"]; ok {
-			text := n.Text
-			if !n.HasText {
-				text = path
-			}
-			return `<a href="` + target + `">` + text + "</a>"
-		}
-		if refid, ok := n.Attrs["refid"]; ok {
-			text, hasText := n.Text, n.HasText
-			anchor := ""
-			if !hasText && !c.resolvingXref {
-				if ref := doc.Ref(refid); ref != nil {
-					c.resolvingXref = true
-					xrefstyle := n.Attrs["xrefstyle"]
-					if xrefstyle == "" {
-						xrefstyle = doc.Attr("xrefstyle")
-					}
-					switch {
-					case ref.Block != nil:
-						text = ref.Block.Xreftext(xrefstyle)
-						hasText = text != ""
-					case ref.Inline != nil:
-						if ref.Reftext != "" {
-							text, hasText = ref.Reftext, true
-							if ref.Inline.Type == "bibref" {
-								text = "[" + text + "]"
-							}
-						} else if ref.Inline.Type == "bibref" {
-							text, hasText = "["+refid+"]", true
-						}
-						if ref.Inline.Type == "bibref" && c.scratch == 0 && !c.bibrefRefs[refid] {
-							c.bibrefRefs[refid] = true
-							anchor = `<a id="` + c.deriveAnchorFromID("_bibref_ref_"+refid, "") + `">` + dummyText + "</a>"
-						}
-					}
-					if strings.Contains(text, "<a") {
-						text = dropAnchorRx.ReplaceAllString(text, "")
-					}
-					c.resolvingXref = false
-				}
-			}
-			if !hasText {
-				text = "[" + refid + "]"
-			}
-			out := anchor + `<a anchor="` + c.deriveAnchorFromID(refid, "") + `">` + text + "</a>"
-			return strings.ReplaceAll(out, "]", "&#93;")
-		}
-		text := n.Text
-		if !n.HasText {
-			text = "[^top&#93;"
-		}
-		top := "top"
-		if si := c.sectInfo[c.rootDoc(doc).Block]; si != nil {
-			top = si.anchor
-		} else {
-			top = c.deriveAnchorFromID(c.rootDoc(doc).ID, "top")
-		}
-		return `<a anchor="` + top + `">` + text + "</a>"
+		return c.inlineXref(n)
 	case "ref":
-		return `<a id="` + c.deriveAnchorFromID(n.ID, "") + `">` + dummyText + "</a>"
+		return c.anchorElement(n.ID)
 	case "bibref":
-		reftext := "[" + n.ID + "]"
-		if n.Text != "" {
-			reftext = "[" + n.Text + "]"
-		}
+		reftext := "[" + cmp.Or(n.Text, n.ID) + "]"
 		if c.bibrefRefs[n.ID] {
-			reftext = `<a anchor="` + c.deriveAnchorFromID("_bibref_ref_"+n.ID, "") + `">` + reftext + "</a>"
+			reftext = `<a anchor="` + c.deriveAnchorFromID(bibrefBacklink(n.ID), "") + `">` + reftext + "</a>"
 		}
-		return `<a id="` + c.deriveAnchorFromID(n.ID, "") + `">` + dummyText + "</a>" + reftext
+		return c.anchorElement(n.ID) + reftext
 	}
 	c.logf("WARN", "unknown anchor type: %s", n.Type)
 	return ""
+}
+
+// anchorElement は、移動先を示す要素を返します。
+func (c *Converter) anchorElement(id string) string {
+	return `<a id="` + c.deriveAnchorFromID(id, "") + `">` + dummyText + "</a>"
+}
+
+// bibrefBacklink は、参考文献を最初に参照した場所の ID です。
+func bibrefBacklink(id string) string { return "_bibref_ref_" + id }
+
+// inlineLink は URL などへのリンクを変換します。印刷用の媒体では、リンク先を後ろに表示します。
+func (c *Converter) inlineLink(n *asciidoc.Inline) string {
+	doc, text, uri := n.Doc, n.Text, n.Target
+	anchor, class := "", ""
+	if n.ID != "" {
+		anchor = c.anchorElement(n.ID)
+	}
+	if role := n.Role(); role != "" {
+		class = ` class="` + role + `"`
+	}
+	roles := fields(n.Role())
+	bare := slices.Contains(roles, "bare")
+	printed := doc.AttrOr("media", "screen") != "screen"
+	hideScheme := doc.HasAttr("hide-uri-scheme")
+	if address, ok := strings.CutPrefix(n.Target, "mailto:"); ok && printed {
+		bare = bare || address == text
+		if hideScheme {
+			uri = address
+		}
+	}
+	suffix := ""
+	if bare {
+		if !slices.Contains(roles, "nobreak") {
+			text = breakableURI(text)
+		}
+	} else if doc.HasAttr("show-link-uri") || printed && doc.AttrUnspecified("show-link-uri") {
+		if hideScheme {
+			if _, address, ok := strings.Cut(uri, "://"); ok {
+				uri = address
+			}
+		}
+		suffix = ` [<font size="0.85em">` + breakableURI(uri) + "</font>&#93;"
+	}
+	return anchor + `<a href="` + n.Target + `"` + class + ">" + text + "</a>" + suffix
+}
+
+// inlineXref は相互参照を変換します。
+func (c *Converter) inlineXref(n *asciidoc.Inline) string {
+	if path, ok := n.Attrs["path"]; ok {
+		text := n.Text
+		if !n.HasText {
+			text = path
+		}
+		return `<a href="` + n.Target + `">` + text + "</a>"
+	}
+	refid, ok := n.Attrs["refid"]
+	if !ok {
+		return c.linkToTop(n)
+	}
+	text, hasText, anchor := n.Text, n.HasText, ""
+	if ref := n.Doc.Ref(refid); ref != nil && !hasText && !c.resolvingXref {
+		c.resolvingXref = true
+		text = c.referenceText(ref, cmp.Or(n.Attrs["xrefstyle"], n.Doc.Attr("xrefstyle")))
+		c.resolvingXref = false
+		hasText = text != ""
+		if ref.Inline != nil && ref.Inline.Type == "bibref" && c.scratch == 0 && !c.bibrefRefs[refid] {
+			c.bibrefRefs[refid] = true
+			anchor = c.anchorElement(bibrefBacklink(refid))
+		}
+	}
+	if !hasText {
+		text = "[" + refid + "]"
+	}
+	link := anchor + `<a anchor="` + c.deriveAnchorFromID(refid, "") + `">` + text + "</a>"
+	return strings.ReplaceAll(link, "]", "&#93;")
+}
+
+// referenceText は、参照先を表すテキストを、含まれるリンクを取り除いて返します。
+func (c *Converter) referenceText(ref *asciidoc.Ref, xrefstyle string) string {
+	text := ref.Reftext
+	if ref.Block != nil {
+		text = ref.Block.Xreftext(xrefstyle)
+	}
+	return dropAnchorRx.ReplaceAllString(text, "")
+}
+
+// linkToTop は文書の先頭へのリンクです。
+func (c *Converter) linkToTop(n *asciidoc.Inline) string {
+	text, top := n.Text, ""
+	if !n.HasText {
+		text = "[^top&#93;"
+	}
+	if info := c.sectInfo[n.Doc.Block]; info != nil {
+		top = info.anchor
+	}
+	return `<a anchor="` + top + `">` + text + "</a>"
 }
 
 func (c *Converter) rootDoc(doc *asciidoc.Document) *asciidoc.Document {
@@ -253,280 +224,60 @@ func (c *Converter) rootDoc(doc *asciidoc.Document) *asciidoc.Document {
 	return doc
 }
 
-func (c *Converter) inlineFootnote(n *asciidoc.Inline) string {
-	if idxStr, ok := n.Attrs["index"]; ok {
-		index, _ := strconv.Atoi(idxStr)
-		var fn *asciidoc.Footnote
-		for _, cand := range n.Doc.AllFootnotes() {
-			if cand.Index == index {
-				fn = cand
-				break
-			}
-		}
-		if fn != nil {
-			anchor := ""
-			if n.Type != "xref" {
-				anchor = `<a id="_footnoteref_` + idxStr + `">` + dummyText + "</a>"
-			}
-			label := strconv.Itoa(index - len(c.renderedFootnote))
-			for _, r := range c.renderedFootnote {
-				if r == fn {
-					label = fn.Label
-					if label == "" {
-						label = idxStr
-					}
-					break
-				}
-			}
-			return `<sup class="wj">` + anchor + `<a anchor="_footnotedef_` + idxStr + `">[` + label + "]</a></sup>"
-		}
-	}
-	if n.Type == "xref" {
-		return `<sup class="wj"><font color="` + c.theme.Str("role_unresolved_font_color") + `">[` + n.Text + "]</font></sup>"
-	}
-	c.logf("WARN", "unknown footnote type: %s", n.Type)
-	return ""
-}
-
-func (c *Converter) inlineCallout(n *asciidoc.Inline) string {
-	num, _ := strconv.Atoi(n.Text)
-	result := c.conumGlyphSafe(num)
-	if family := c.theme.Str("conum_font_family"); family != "" && family != c.fontFamily {
-		result = `<font name="` + family + `">` + result + "</font>"
-	}
-	if color := c.themeClr("conum_font_color"); color.set {
-		result = `<font color="` + color.String() + `">` + result + "</font>"
-	}
-	return result
-}
-
-func (c *Converter) conumGlyphSafe(n int) string {
-	if c.conumGlyphs == nil {
-		// 変換開始前 (パース中) に呼ばれた場合の既定値
-		if n >= 1 && n <= 20 {
-			return string(rune(0x2460 + n - 1))
-		}
-		return "(" + strconv.Itoa(n) + ")"
-	}
-	return c.conumGlyph(n)
-}
-
 func encodeQuotes(s string) string { return strings.ReplaceAll(s, `"`, "&quot;") }
 
+// inlineImage はインライン画像を、書式付きテキストの img 要素に変換します。使えない画像は代替テキストになります。
 func (c *Converter) inlineImage(n *asciidoc.Inline) string {
 	var img string
-	alt := n.Attrs["alt"]
 	if n.Type == "icon" {
 		img = c.inlineIcon(n)
 	} else {
-		path := c.resolveImagePath(n.Parent, n.Target, true)
-		li := c.loadImage(path, n.Target)
-		if li == nil {
-			img = "[" + alt + "&#93;"
+		format := imageFormat(n.Target, n.Attrs)
+		path := c.resolveImagePath(n.Parent, n.Target, imageBase{imagesdir: true})
+		if c.readable(path) {
+			img = c.imageElement(n, path, format)
 		} else {
-			classAttr, fitAttr := "", ""
-			if role := n.Role(); role != "" {
-				classAttr = ` class="` + role + `"`
+			if path != "" {
+				c.logf("WARN", "image to embed not found or not readable: %s", path)
 			}
-			if fit := n.Attrs["fit"]; fit != "" {
-				fitAttr = ` fit="` + fit + `"`
-			}
-			width := li.w * 0.75
-			if w, ok := c.explicitImageWidth(n.Attrs, 0, li, false); ok {
-				width = w
-			}
-			img = `<img src="` + path + `" format="` + li.format + `" alt="` + encodeQuotes(alt) + `" width="` + fmt.Sprintf("%.4f", width) + `"` + classAttr + fitAttr + ">"
+			img = "[" + n.Attrs["alt"] + "&#93;"
 		}
 	}
-	if link, ok := n.Attrs["link"]; ok && link != "" {
-		if link[0] == '#' {
-			return `<a anchor="` + link[1:] + `">` + img + "</a>"
+	link := n.Attrs["link"]
+	if link == "" {
+		return img
+	}
+	if anchor, ok := strings.CutPrefix(link, "#"); ok {
+		return `<a anchor="` + anchor + `">` + img + "</a>"
+	}
+	return `<a href="` + link + `">` + img + "</a>"
+}
+
+func (c *Converter) imageElement(n *asciidoc.Inline, path, format string) string {
+	width := "auto"
+	if w, ok := c.explicitImageWidth(n.Attrs, widthOpts{}); ok {
+		switch {
+		case w.unit == "iw" && c.fonts == nil:
+			// 変換を始める前なので、画像固有の幅に対する倍率として渡し、配置するときに計算する
+			width = "auto*" + theme.FormatNumber(w.value)
+		case w.unit == "iw":
+			width = theme.FormatFloat(w.of(c.intrinsicWidth(path, format)))
+		case w.unit == "%" && n.Parent != nil && n.Parent.Context == "table_cell":
+			width = theme.FormatNumber(w.value) + "%" + theme.FormatFloat(c.intrinsicWidth(path, format))
+		case w.unit != "":
+			width = theme.FormatNumber(w.value) + w.unit
+		default:
+			width = theme.FormatFloat(w.value)
 		}
-		return `<a href="` + link + `">` + img + "</a>"
+	} else if c.fonts != nil {
+		width = theme.FormatFloat(c.intrinsicWidth(path, format))
 	}
-	return img
-}
-
-// ---------------------------------------------------------------------------
-// 索引
-
-type indexTerm struct {
-	name     string
-	dests    []indexDest
-	subterms map[string]*indexTerm
-}
-
-type indexDest struct {
-	anchor string
-	page   int
-}
-
-type indexCatalog struct {
-	categories      map[string]*indexTerm
-	anchors         map[string]*indexDest
-	sequence        int
-	startPageNumber int
-}
-
-func newIndexCatalog() *indexCatalog {
-	return &indexCatalog{categories: map[string]*indexTerm{}, anchors: map[string]*indexDest{}, startPageNumber: 1}
-}
-
-func (ic *indexCatalog) empty() bool { return len(ic.categories) == 0 }
-
-func (ic *indexCatalog) nextAnchorName() string {
-	ic.sequence++
-	return fmt.Sprintf("__indexterm-%d", ic.sequence)
-}
-
-func (ic *indexCatalog) store(names []string, anchor string) {
-	if len(names) == 0 || names[0] == "" {
-		return
+	attrs := ""
+	if role := n.Role(); role != "" {
+		attrs += ` class="` + role + `"`
 	}
-	initial := strings.ToUpper(string([]rune(names[0])[:1]))
-	if initial[0] < 'A' || initial[0] > 'Z' {
-		initial = "@"
+	if fit := n.Attrs["fit"]; fit != "" {
+		attrs += ` fit="` + fit + `"`
 	}
-	cat := ic.categories[initial]
-	if cat == nil {
-		cat = &indexTerm{name: initial, subterms: map[string]*indexTerm{}}
-		ic.categories[initial] = cat
-	}
-	cur := cat
-	for i, name := range names {
-		if i >= 3 {
-			break
-		}
-		next := cur.subterms[name]
-		if next == nil {
-			next = &indexTerm{name: name, subterms: map[string]*indexTerm{}}
-			cur.subterms[name] = next
-		}
-		cur = next
-	}
-	cur.dests = append(cur.dests, indexDest{anchor: anchor})
-}
-
-func (ic *indexCatalog) linkDestToPage(anchor string, page int) {
-	for _, cat := range ic.categories {
-		var walk func(t *indexTerm)
-		walk = func(t *indexTerm) {
-			for i := range t.dests {
-				if t.dests[i].anchor == anchor {
-					t.dests[i].page = page
-				}
-			}
-			for _, s := range t.subterms {
-				walk(s)
-			}
-		}
-		walk(cat)
-	}
-}
-
-func (c *Converter) inlineIndexterm(n *asciidoc.Inline) string {
-	visible := n.Type == "visible"
-	if c.scratch > 0 || c.index == nil {
-		if visible {
-			return n.Text
-		}
-		return ""
-	}
-	name := c.index.nextAnchorName()
-	anchor := `<a id="` + name + `" type="indexterm">` + dummyText + "</a>"
-	if visible {
-		c.index.store([]string{sanitize(n.Text)}, name)
-		return anchor + n.Text
-	}
-	terms := make([]string, len(n.List))
-	for i, t := range n.List {
-		terms[i] = sanitize(t)
-	}
-	c.index.store(terms, name)
-	return anchor
-}
-
-func (c *Converter) indexPageLabel(page int) string {
-	virtual := page - (c.index.startPageNumber - 1)
-	if virtual < 1 {
-		return strings.ToLower(toRoman(page))
-	}
-	return strconv.Itoa(virtual)
-}
-
-func sortedTermNames(terms map[string]*indexTerm) []string {
-	names := make([]string, 0, len(terms))
-	for name := range terms {
-		names = append(names, name)
-	}
-	sort.Slice(names, func(i, j int) bool {
-		a, b := strings.ToLower(names[i]), strings.ToLower(names[j])
-		if a != b {
-			return a < b
-		}
-		return names[i] < names[j]
-	})
-	return names
-}
-
-func (c *Converter) convertIndexSection(node *Block) {
-	t := c.theme
-	columns := int(t.Float("index_columns", 1))
-	c.withColumns(columns, t.Float("index_column_gap", 0), func() {
-		var keys []string
-		for k := range c.index.categories {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
-		termSpacing := t.Float("description_list_term_spacing", 0)
-		needed := termSpacing + 2*c.heightOfTypesetText("A", prose{})
-		for _, k := range keys {
-			cat := c.index.categories[k]
-			if needed > c.cursor() {
-				c.advancePage()
-			}
-			o := prose{align: "left", plain: true, marginBottom: &termSpacing}
-			switch t.Str("description_list_term_font_style") {
-			case "bold":
-				o.bold = true
-			case "italic":
-				o.italic = true
-			case "bold_italic":
-				o.bold, o.italic = true, true
-			}
-			c.inkProse(cat.name, o)
-			for _, name := range sortedTermNames(cat.subterms) {
-				c.convertIndexTerm(cat.subterms[name])
-			}
-			if margin := t.Float("prose_margin_bottom", 0); margin > c.cursor() {
-				c.advancePage()
-			} else {
-				c.moveDown(margin)
-			}
-		}
-	})
-}
-
-func (c *Converter) convertIndexTerm(term *indexTerm) {
-	frags := []frag{{text: term.name}}
-	link := frag{}
-	link.apply(c.tagProps["link"])
-	for _, d := range term.dests {
-		if d.page == 0 {
-			continue
-		}
-		frags = append(frags, frag{text: ", "})
-		f := link
-		f.text, f.anchor = c.indexPageLabel(d.page), d.anchor
-		frags = append(frags, f)
-	}
-	subIndent := c.theme.Float("description_list_description_indent", 0)
-	c.typesetFragments(frags, c.calcLineMetrics(c.baseLineHeight), prose{align: "left", hangingIndent: subIndent * 2})
-	if len(term.subterms) > 0 {
-		c.indent(subIndent, 0, func() {
-			for _, name := range sortedTermNames(term.subterms) {
-				c.convertIndexTerm(term.subterms[name])
-			}
-		})
-	}
+	return `<img src="` + path + `" format="` + format + `" alt="` + encodeQuotes(n.Attrs["alt"]) + `" width="` + width + `"` + attrs + ">"
 }

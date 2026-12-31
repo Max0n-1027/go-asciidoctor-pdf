@@ -1,287 +1,359 @@
 package converter
 
 import (
-	"regexp"
+	"cmp"
+	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/alecthomas/chroma/v2"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
 
 	"github.com/Max0n-1027/go-asciidoctor-pdf/internal/asciidoc"
+	"github.com/Max0n-1027/go-asciidoctor-pdf/internal/highlight/coderay"
+	"github.com/Max0n-1027/go-asciidoctor-pdf/internal/highlight/rouge"
 )
 
-type tokenStyle struct {
-	fg, bg                  string
-	bold, italic, underline bool
-}
+const defaultHighlightColor = "FFFFCC"
 
-// rougeDefaultStyles は Asciidoctor PDF の Rouge 用既定テーマ (asciidoctor_pdf_default) の配色です。
-var rougeDefaultStyles = map[chroma.TokenType]tokenStyle{
-	chroma.Comment:               {fg: "888888"},
-	chroma.CommentPreproc:        {fg: "CC0000", bold: true},
-	chroma.CommentPreprocFile:    {fg: "CC0000", bold: true},
-	chroma.CommentSpecial:        {fg: "CC0000", bold: true},
-	chroma.Error:                 {fg: "A61717", bg: "E3D2D2"},
-	chroma.GenericError:          {fg: "AA0000"},
-	chroma.GenericHeading:        {fg: "333333"},
-	chroma.GenericSubheading:     {fg: "666666"},
-	chroma.GenericDeleted:        {fg: "000000", bg: "FFDDDD"},
-	chroma.GenericInserted:       {fg: "000000", bg: "DDFFDD"},
-	chroma.GenericEmph:           {italic: true},
-	chroma.GenericStrong:         {bold: true},
-	chroma.GenericOutput:         {fg: "888888"},
-	chroma.GenericPrompt:         {fg: "555555"},
-	chroma.GenericTraceback:      {fg: "AA0000"},
-	chroma.Keyword:               {fg: "008800", bold: true},
-	chroma.KeywordPseudo:         {fg: "008800"},
-	chroma.KeywordType:           {fg: "888888", bold: true},
-	chroma.LiteralNumber:         {fg: "0000DD", bold: true},
-	chroma.LiteralString:         {fg: "DD2200"},
-	chroma.LiteralStringEscape:   {fg: "0044DD"},
-	chroma.LiteralStringInterpol: {fg: "3333BB"},
-	chroma.LiteralStringOther:    {fg: "22BB22"},
-	chroma.LiteralStringRegex:    {fg: "008800"},
-	chroma.LiteralStringSymbol:   {fg: "AA6600"},
-	chroma.NameAttribute:         {fg: "336699"},
-	chroma.NameBuiltin:           {fg: "003388"},
-	chroma.NameClass:             {fg: "BB0066", bold: true},
-	chroma.NameConstant:          {fg: "003366", bold: true},
-	chroma.NameDecorator:         {fg: "555555"},
-	chroma.NameException:         {fg: "BB0066", bold: true},
-	chroma.NameFunction:          {fg: "0066BB", bold: true},
-	chroma.NameLabel:             {fg: "336699"},
-	chroma.NameNamespace:         {fg: "BB0066", bold: true},
-	chroma.NameProperty:          {fg: "336699", bold: true},
-	chroma.NameTag:               {fg: "BB0066", bold: true},
-	chroma.NameVariable:          {fg: "336699"},
-	chroma.NameVariableGlobal:    {fg: "DD7700"},
-	chroma.NameVariableInstance:  {fg: "3333BB"},
-	chroma.OperatorWord:          {fg: "008800"},
-}
-
-// highlighterName は有効なシンタックスハイライターの名前を返します (無効なら空文字列)。
-func highlighterName(doc *asciidoc.Document) string {
-	switch name := doc.Attr("source-highlighter"); name {
-	case "rouge", "coderay", "pygments":
-		return name
+// lineNumbering は、行番号を付けるときに最初の行の番号を返します。
+func lineNumbering(node *Block) (start int, ok bool) {
+	if !node.Option("linenums") && !node.HasAttr("linenums") {
+		return 0, false
 	}
-	return ""
+	return asciidoc.Int(cmp.Or(node.Attr("start"), "1")), true
 }
 
-func (c *Converter) styleForToken(style *chroma.Style, tt chroma.TokenType) tokenStyle {
-	if style == nil {
-		for _, cand := range []chroma.TokenType{tt, tt.SubCategory(), tt.Category()} {
-			if s, ok := rougeDefaultStyles[cand]; ok {
-				return s
+// linesToHighlight は highlight 属性で強調する行 (1 始まり) を返します。
+func linesToHighlight(source, spec string) []int {
+	var lines []int
+	spec = strings.ReplaceAll(spec, " ", "")
+	separator := ";"
+	if strings.Contains(spec, ",") {
+		separator = ","
+	}
+	for _, entry := range strings.Split(spec, separator) {
+		entry, negated := strings.CutPrefix(entry, "!")
+		delimiter := "-"
+		if strings.Contains(entry, "..") {
+			delimiter = ".."
+		}
+		first, last, isRange := strings.Cut(entry, delimiter)
+		from := asciidoc.Int(first)
+		to := from
+		if isRange {
+			if to = asciidoc.Int(last); last == "" || to < 0 {
+				to = strings.Count(source, "\n") + 1
 			}
 		}
-		return tokenStyle{}
-	}
-	entry := style.Get(tt)
-	var ts tokenStyle
-	if entry.Colour.IsSet() {
-		ts.fg = strings.ToUpper(strings.TrimPrefix(entry.Colour.String(), "#"))
-	}
-	if entry.Background.IsSet() {
-		if bg := style.Get(chroma.Background).Background; !bg.IsSet() || bg != entry.Background {
-			ts.bg = strings.ToUpper(strings.TrimPrefix(entry.Background.String(), "#"))
+		for n := from; n <= to; n++ {
+			if negated {
+				lines = slices.DeleteFunc(lines, func(line int) bool { return line == n })
+			} else if !slices.Contains(lines, n) {
+				lines = append(lines, n)
+			}
 		}
 	}
-	ts.bold = entry.Bold == chroma.Yes
-	ts.italic = entry.Italic == chroma.Yes
-	ts.underline = entry.Underline == chroma.Yes
-	return ts
+	return lines
 }
 
-var conumTailRx = regexp.MustCompile(`(?:(?://|#|--|;;) ?)?(\\)?<!?(--)?(\d+|\.)(--)?>$`)
+// ---------------------------------------------------------------------------
+// Rouge
 
-// extractConums はソースの各行末からコールアウト番号を取り除き、行番号との対応を返します。
-func extractConums(source string) (string, map[int][]int) {
-	if !strings.Contains(source, "<") {
-		return source, nil
+// rougeFormatter は、Rouge の字句を書式付きの断片に変換します。
+type rougeFormatter struct {
+	theme      rouge.Theme
+	background string
+	lineGap    float64
+	highlight  clr
+}
+
+// rougeStyle は書式の設定です。文書で最初に使われたテーマを、最後まで使います。
+func (c *Converter) rougeStyle(node *Block) *rougeFormatter {
+	if c.rouge == nil {
+		theme := rouge.FindTheme(node.Doc.Attr("rouge-style"))
+		if theme == nil {
+			theme = rouge.FindTheme("asciidoctor_pdf_default")
+		}
+		c.rouge = &rougeFormatter{theme: theme, background: theme.Style("Text").BG, lineGap: c.theme.Float("code_line_gap", 0),
+			highlight: c.themeClr("code_highlight_background_color")}
+		if !c.rouge.highlight.set {
+			c.rouge.highlight = hexClr(defaultHighlightColor)
+		}
 	}
-	mapping := map[int][]int{}
-	auto := 0
-	lines := strings.Split(source, "\n")
-	for i, line := range lines {
-		if !strings.Contains(line, "<") {
+	return c.rouge
+}
+
+func (c *Converter) highlightWithRouge(node *Block, source string, conums conumMap) codeBlock {
+	formatter := c.rougeStyle(node)
+	code := codeBlock{source: source}
+	if formatter.background != "" {
+		code.background = hexClr(formatter.background)
+	}
+	if source == "" && len(conums) == 0 {
+		return code
+	}
+	tokens, err := rougeLexer(node).Lex(source)
+	if err != nil {
+		code.frags = []frag{{text: source}}
+	} else {
+		start, numbered := lineNumbering(node)
+		var highlights []int
+		if spec, ok := node.Attrs["highlight"]; ok {
+			highlights = linesToHighlight(source, spec)
+		}
+		if numbered || len(highlights) > 0 {
+			code.frags = formatter.formatLines(tokens, numbered, max(start, 1), highlights)
+		} else {
+			code.frags = formatter.format(tokens)
+		}
+	}
+	if conums != nil {
+		code.frags = c.restoreConums(code.frags, conums, nil, nil)
+	}
+	return code
+}
+
+func rougeLexer(node *Block) *rouge.Lexer {
+	lexer := rouge.Find(node.Attr("language"))
+	if lexer == nil {
+		return rouge.PlainText()
+	}
+	if lexer.Tag() == "php" && !node.Option("mixed") && !lexer.HasOption("start_inline") {
+		lexer = lexer.With("start_inline", true)
+	}
+	return lexer
+}
+
+func (r *rougeFormatter) format(tokens []rouge.Token) []frag {
+	frags := make([]frag, 0, len(tokens))
+	lineStart := true
+	for _, token := range tokens {
+		text := token.Text
+		if strings.Trim(text, "\n") == "" {
+			lineStart = true
+			frags = append(frags, frag{text: text})
 			continue
 		}
-		var nums []string
-		cur := line
-		for {
-			m := conumTailRx.FindStringSubmatchIndex(cur)
-			if m == nil || (m[4] >= 0) != (m[8] >= 0) {
-				break
-			}
-			if m[2] >= 0 {
-				// エスケープされたコールアウトはバックスラッシュだけ取り除く
-				cur = cur[:m[2]] + cur[m[3]:]
-				break
-			}
-			nums = append([]string{cur[m[6]:m[7]]}, nums...)
-			cur = cur[:m[0]]
-			if trimmed := strings.TrimRight(cur, " "); trimmed != cur && conumTailRx.MatchString(trimmed) {
-				cur = trimmed
-			}
+		if lineStart && text[0] == ' ' {
+			text = nbsp + text[1:]
 		}
-		if len(nums) > 0 {
-			for _, n := range nums {
-				if n == "." {
-					auto++
-					mapping[i] = append(mapping[i], auto)
-				} else {
-					v, _ := strconv.Atoi(n)
-					mapping[i] = append(mapping[i], v)
-				}
-			}
-			cur = strings.TrimRight(cur, " ")
+		text = strings.ReplaceAll(text, "\n ", "\n"+nbsp)
+		f := frag{text: text}
+		if strings.TrimRight(text, rubySpace) != "" {
+			f = r.fragment(token.Type, text)
 		}
-		lines[i] = cur
+		// 改行で終わる字句は、行全体を表すものとみなす
+		if lineStart = strings.HasSuffix(text, "\n"); lineStart {
+			f.lineBg = true
+		}
+		frags = append(frags, f)
 	}
-	if len(mapping) == 0 {
-		return strings.Join(lines, "\n"), nil
-	}
-	return strings.Join(lines, "\n"), mapping
+	return frags
 }
 
-// highlightSource はソースコードをトークンに分けて色付けした断片を返します。
-// 2 番目の戻り値はコードブロックの背景色の上書き (スタイルが指定する場合) です。
-func (c *Converter) highlightSource(node *Block) ([]frag, clr, bool) {
-	doc := node.Doc
-	name := highlighterName(doc)
-	if name == "" || node.Style != "source" {
-		return nil, clr{}, false
-	}
-	var subs []string
-	callouts := false
-	for _, s := range node.Subs {
-		switch s {
-		case "specialcharacters", "highlight":
-		case "callouts":
-			callouts = true
-		default:
-			subs = append(subs, s)
+// formatLines は、行番号や強調する行の印を付けながら変換します。
+func (r *rougeFormatter) formatLines(tokens []rouge.Token, numbered bool, number int, highlights []int) []frag {
+	var frags []frag
+	lineStart := false
+	beginLine := func() {
+		if numbered {
+			f := r.fragment("Generic.Lineno", strconv.Itoa(number)+" ")
+			f.linenum = true
+			frags = append(frags, f)
+		} else {
+			lineStart = true
+		}
+		if slices.Contains(highlights, number) {
+			frags = append(frags, highlightMark(r.highlight, r.lineGap))
 		}
 	}
-	source := node.Source()
-	if len(subs) > 0 {
-		source = doc.ApplySubs(source, subs, node)
+	guard := func(text string) string {
+		if lineStart && strings.HasPrefix(text, " ") {
+			text = nbsp + text[1:]
+		}
+		lineStart = false
+		return text
 	}
-	source = strings.ReplaceAll(source, "\t", "    ")
-	var conums map[int][]int
-	if callouts {
-		source, conums = extractConums(source)
+	beginLine()
+	for _, token := range tokens {
+		if token.Text == "\n" {
+			frags = append(frags, frag{text: "\n"})
+			number++
+			beginLine()
+			continue
+		}
+		wholeLines := strings.HasSuffix(token.Text, "\n")
+		for _, line := range strings.SplitAfter(token.Text, "\n") {
+			if line == "" {
+				continue
+			}
+			f := r.fragment(token.Type, guard(line))
+			f.lineBg = f.lineBg || wholeLines
+			frags = append(frags, f)
+			if strings.HasSuffix(line, "\n") {
+				number++
+				beginLine()
+			}
+		}
 	}
-	if source == "" {
-		return []frag{}, clr{}, true
+	if digits := len(strconv.Itoa(number)); numbered && digits > 1 {
+		for i := range frags {
+			if f := &frags[i]; f.linenum {
+				f.text = strings.Repeat(nbsp, digits+1-utf8.RuneCountInString(f.text)) + f.text
+			}
+		}
 	}
-	var lexer chroma.Lexer
-	if lang := node.Attr("language"); lang != "" {
-		lexer = lexers.Get(lang)
+	return frags
+}
+
+// lineOriented は、背景を行全体に付ける字句の種類です。
+var lineOriented = []string{"Generic.Inserted", "Generic.Deleted", "Generic.Heading", "Generic.Subheading"}
+
+func (r *rougeFormatter) fragment(kind, text string) frag {
+	style := r.theme.Style(kind)
+	f := frag{text: text, bold: style.Bold, italic: style.Italic}
+	f.underline = style.Underline
+	if style.BG != "" && style.BG != r.background {
+		f.bg, f.lineGap = hexClr(style.BG), r.lineGap
+		if slices.Contains(lineOriented, kind) {
+			f.lineBg, f.extend = true, true
+		}
 	}
+	if style.FG != "" {
+		f.color = hexClr(style.FG)
+	}
+	return f
+}
+
+// ---------------------------------------------------------------------------
+// Pygments
+
+// highlightWithPygments は、Pygments から移植された chroma を使って色を付けます。
+func (c *Converter) highlightWithPygments(node *Block, source string, conums conumMap) codeBlock {
+	style := styles.Registry[node.Doc.Attr("pygments-style")]
+	if style == nil {
+		style = styles.Get("pastie")
+	}
+	base := style.Get(chroma.Background)
+	code := codeBlock{source: source, background: hexClr("FFFFFF")}
+	if base.Background.IsSet() {
+		code.background = chromaColor(base.Background)
+	}
+	if base.Colour.IsSet() {
+		code.color = chromaColor(base.Colour)
+	}
+	if source == "" && len(conums) == 0 {
+		return code
+	}
+	lexer := lexers.Get(node.Attr("language"))
 	if lexer == nil {
 		lexer = lexers.Fallback
 	}
-	lexer = chroma.Coalesce(lexer)
-	var style *chroma.Style
-	styleAttr := doc.Attr(name + "-style")
-	if styleAttr != "" && styleAttr != "asciidoctor_pdf_default" {
-		if s, ok := styles.Registry[strings.ToLower(styleAttr)]; ok {
-			style = s
+	if lexer.Config().Name == "PHP" && node.Option("mixed") {
+		if mixed := lexers.Get("phtml"); mixed != nil {
+			lexer = mixed
 		}
 	}
-	var bgOverride clr
-	if style != nil {
-		if bg := style.Get(chroma.Background).Background; bg.IsSet() {
-			bgOverride = hexClr(strings.ToUpper(strings.TrimPrefix(bg.String(), "#")))
-		}
-	}
-	it, err := lexer.Tokenise(nil, source)
+	tokens, err := chroma.Tokenise(chroma.Coalesce(lexer), nil, source)
 	if err != nil {
-		return nil, clr{}, false
+		tokens = []chroma.Token{{Type: chroma.Text, Value: source}}
 	}
-	linenums := node.Option("linenums") || node.HasAttr("linenums")
-	start := 1
-	if v, err := strconv.Atoi(node.Attr("start")); err == nil && v > 0 {
-		start = v
+	for _, token := range tokens {
+		entry := style.Get(token.Type)
+		f := frag{text: token.Value, bold: entry.Bold == chroma.Yes, italic: entry.Italic == chroma.Yes}
+		f.underline = entry.Underline == chroma.Yes
+		if entry.Colour.IsSet() && entry.Colour != base.Colour {
+			f.color = chromaColor(entry.Colour)
+		}
+		if entry.Background.IsSet() && entry.Background != base.Background {
+			f.bg = chromaColor(entry.Background)
+		}
+		code.frags = append(code.frags, f)
 	}
-	numLines := strings.Count(source, "\n") + 1
-	pad := len(strconv.Itoa(start + numLines - 1))
-	linenumColor := hexClr("888888")
-	var frags []frag
-	lineIdx := 0
-	startOfLine := true
-	beginLine := func() {
-		if linenums {
-			num := strconv.Itoa(start + lineIdx)
-			frags = append(frags, frag{text: strings.Repeat(nbsp, pad-len(num)) + num + " ", color: linenumColor})
-			startOfLine = false
+	// 字句解析器が末尾に付けた改行を取り除く
+	if n := len(code.frags); n > 0 && !strings.HasSuffix(source, "\n") {
+		code.frags[n-1].text = strings.TrimSuffix(code.frags[n-1].text, "\n")
+	}
+
+	highlights := map[int]clr{}
+	if spec, ok := node.Attrs["highlight"]; ok {
+		color := hexClr(defaultHighlightColor)
+		if style.Has(chroma.LineHighlight) {
+			color = chromaColor(style.Get(chroma.LineHighlight).Background)
+		}
+		for _, line := range linesToHighlight(source, spec) {
+			highlights[line] = color
 		}
 	}
-	_ = numLines
-	endLine := func() {
-		if nums := conums[lineIdx]; len(nums) > 0 {
-			glyphs := make([]string, len(nums))
-			for i, n := range nums {
-				glyphs[i] = c.conumGlyph(n)
+	var numbers *lineNumbers
+	if start, ok := lineNumbering(node); ok {
+		numbers = &lineNumbers{start: start, color: c.themeClr("code_linenum_font_color")}
+	}
+	if numbers != nil || conums != nil || len(highlights) > 0 {
+		code.frags = c.restoreConums(code.frags, conums, numbers, highlights)
+	}
+	code.frags = guardFragments(code.frags)
+	return code
+}
+
+func chromaColor(color chroma.Colour) clr {
+	return hexClr(strings.ToUpper(strings.TrimPrefix(color.String(), "#")))
+}
+
+// ---------------------------------------------------------------------------
+// CodeRay
+
+// codeRayColors は、CodeRay の字句の種類ごとの文字の色です。
+var codeRayColors = map[string]string{
+	"annotation": "9999FF", "attribute_name": "4F9FCF", "attribute_value": "D44950", "class": "00AA88", "class_variable": "003333",
+	"color": "FF6600", "comment": "999999", "constant": "336600", "directive": "006699", "doctype": "009999", "entity": "999999",
+	"float": "FF6600", "function": "CC00FF", "important": "9999FF", "inline_delimiter": "EF804F", "instance_variable": "003333",
+	"integer": "FF6600", "key": "006699", "keyword": "006699", "method": "CC00FF", "namespace": "00CCFF", "predefined_type": "007788",
+	"regexp": "33AAAA", "string": "CC3300", "symbol": "FFCC33", "tag": "2F6F9F", "type": "007788", "value": "336600",
+}
+
+const codeRayDefaultColor = "333333"
+
+func (c *Converter) highlightWithCodeRay(node *Block, source string, conums conumMap) codeBlock {
+	language, ok := node.Attrs["language"]
+	if !ok {
+		language = "text"
+	}
+	code := codeBlock{source: source}
+	tokens, err := coderay.Tokenize(source, strings.TrimPrefix(language, "html+"))
+	if err != nil {
+		tokens = []coderay.Token{{Text: source}}
+	}
+	var open []string
+	lineStart := true
+	for _, token := range tokens {
+		switch token.Action {
+		case coderay.BeginGroup:
+			open = append(open, token.Kind)
+		case coderay.EndGroup:
+			open = open[:max(len(open)-1, 0)]
+		case coderay.Text:
+			f := frag{text: token.Text}
+			if lineStart && strings.HasPrefix(f.text, " ") {
+				f.text = nbsp + f.text[1:]
 			}
-			f := frag{text: strings.Join(glyphs, " ")}
-			if col := c.themeClr("conum_font_color"); col.set {
-				f.color = col
+			f.text = strings.ReplaceAll(f.text, "\n ", "\n"+nbsp)
+			if strings.TrimRight(f.text, rubySpace) != "" {
+				group := ""
+				if len(open) > 0 {
+					group = open[len(open)-1]
+				}
+				f.color = hexClr(cmp.Or(codeRayColors[token.Kind], codeRayColors[group], codeRayDefaultColor))
 			}
-			if family := c.theme.Str("conum_font_family"); family != "" {
-				f.family = family
-			}
-			frags = append(frags, frag{text: " "}, f)
+			lineStart = strings.HasSuffix(f.text, "\n")
+			code.frags = append(code.frags, f)
 		}
 	}
-	needNum := true
-	for tok := it(); tok != chroma.EOF; tok = it() {
-		ts := c.styleForToken(style, tok.Type)
-		parts := strings.Split(tok.Value, "\n")
-		for i, part := range parts {
-			if i > 0 {
-				if needNum {
-					beginLine()
-				}
-				endLine()
-				frags = append(frags, frag{text: "\n"})
-				lineIdx++
-				startOfLine = true
-				needNum = true
-			}
-			if part == "" {
-				continue
-			}
-			if needNum {
-				beginLine()
-				needNum = false
-			}
-			if startOfLine && part[0] == ' ' {
-				part = nbsp + part[1:]
-			}
-			startOfLine = false
-			f := frag{text: part}
-			if strings.TrimSpace(part) != "" {
-				if ts.fg != "" {
-					f.color = hexClr(ts.fg)
-				}
-				if ts.bg != "" {
-					f.bg = hexClr(ts.bg)
-				}
-				f.bold, f.italic, f.underline = ts.bold, ts.italic, ts.underline
-			}
-			frags = append(frags, f)
-		}
+	if conums != nil {
+		code.frags = c.restoreConums(code.frags, conums, nil, nil)
 	}
-	// 字句解析器が末尾に付ける改行を取り除く
-	for len(frags) > 0 && frags[len(frags)-1].text == "\n" {
-		frags = frags[:len(frags)-1]
-		lineIdx--
-	}
-	endLine()
-	return frags, bgOverride, true
+	return code
 }
